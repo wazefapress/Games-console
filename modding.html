@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية المعرفة لتعديل أجهزة ألعاب الفيديو (Modchip & Softmod)</title>
+
+    <!-- كود تحسين محركات البحث (SEO) -->
+    <meta name="description" content="منصة تعليمية وتفاعلية متكاملة لتعديل أجهزة ألعاب الفيديو Modchip و Softmod لكافة إصدارات PlayStation (PS1/PS2/PS3/PS4/PS5) و Xbox (Original/360) و Nintendo Switch (V1/V2/Lite/OLED) تشمل 15 وحدة تعليمية، محاكيات، بطاقات تعليمية، اختبارات، وشهادة إتمام.">
+    <meta name="keywords" content="Modchip, Softmod, Picofly, RP2040, Atmosphere, Hekate, GoldHEN, PS3HEN, Evilnat, RGH3, PicoFlasher, FreeMcBoot, xStation, Kamikaze OLED, DAT0, Exosphere, DNS MITM">
+    <meta name="author" content="هيثم زيدان">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#4f46e5">
+
+    <!-- Tailwind CSS + الخطوط + الأيقونات -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Cairo', 'Tajawal', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff', 100: '#e0e7ff', 400: '#818cf8',
+                            500: '#6366f1', 600: '#4f46e5', 700: '#4338ca',
+                            800: '#3730a3', 900: '#312e81'
+                        },
+                        cyber: {
+                            400: '#22d3ee', 500: '#06b6d4', 600: '#0891b2'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', 'Tajawal', sans-serif; scroll-behavior: smooth; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-modal, #certificate-modal * { visibility: visible; }
+            #certificate-modal { position: fixed; inset: 0; background: white !important; padding: 0 !important; }
+            .no-print { display: none !important; }
+        }
+        .support-section { background: linear-gradient(to left, #eef2ff, #ecfeff, #f8fafc); border-top: 1px solid #e2e8f0; }
+        .dark .support-section { background: linear-gradient(to left, #1e1b4b, #0f172a, #020617); border-top-color: #1e293b; }
+        .support-card { background-color: rgba(255,255,255,0.95); border: 1px solid rgba(199,210,254,0.85); border-radius: 1.5rem; }
+        .dark .support-card { background-color: rgba(15,23,42,0.9); border-color: rgba(51,65,85,0.8); }
+        .support-heart-icon { width: 48px; height: 48px; border-radius: 1rem; background: linear-gradient(135deg, #06b6d4, #4f46e5); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+        .btn-patreon { background: linear-gradient(to left, #ff424d, #e63946); color: #fff !important; border-radius: 1rem; padding: 0.85rem 1.5rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+        @keyframes pulse-led {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.92); }
+        }
+        .led-pulse { animation: pulse-led 1.1s infinite ease-in-out; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800" aria-label="القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-600 via-violet-600 to-cyber-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-brand-500/20">
+                    <i class="fa-solid fa-microchip text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">أكاديمية المعرفة</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">تعديل أجهزة الألعاب (Modchip & Softmod)</p>
+                </div>
+            </div>
+
+            <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+                <input type="text" id="global-search" placeholder="ابحث في الدروس، (Picofly, RGH3, GoldHEN, FMCB, DAT0)..." class="w-full pr-10 pl-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-2.5 text-slate-400 text-sm"></i>
+                <div id="search-results" class="hidden absolute top-full mt-2 w-full bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 max-h-80 overflow-y-auto z-50 p-2"></div>
+            </div>
+
+            <div class="flex items-center gap-2 order-2 md:order-3">
+                <div class="hidden xl:flex flex-col items-end min-w-[135px]">
+                    <div class="flex items-center justify-between w-full text-xs font-bold mb-1">
+                        <span>التقدم العام</span>
+                        <span id="progress-text" class="text-brand-600 dark:text-brand-400">0% (0/15)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-cyber-400 via-violet-500 to-brand-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <button onclick="shareApp()" class="px-3 py-2 rounded-xl bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-share-nodes"></i><span class="hidden sm:inline">مشاركة</span></button>
+                <button onclick="installApp()" class="px-3 py-2 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-download"></i><span class="hidden sm:inline">تثبيت</span></button>
+                <button onclick="openCertificateModal()" class="px-3 py-2 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-award"></i><span class="hidden md:inline">الشهادة</span></button>
+                <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800" title="الوضع الليلي/النهاري">
+                    <i class="fa-solid fa-moon dark:hidden"></i><i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-[1600px] mx-auto w-full px-3 sm:px-6 pt-3">
+        <a href="https://electronics.haythamzeidan.workers.dev/" class="inline-flex items-center gap-2 text-xs font-bold text-brand-700 dark:text-brand-400 hover:underline">
+            <i class="bi bi-arrow-right-circle-fill text-sm"></i><span>العودة إلى الصفحة الرئيسية</span>
+        </a>
+    </div>
+
+    <!-- المحتوى الرئيسي والقائمة الجانبية -->
+    <div class="flex-1 max-w-[1600px] w-full mx-auto flex relative">
+        <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+        <aside id="sidebar" class="fixed lg:sticky top-[65px] right-0 z-30 w-80 h-[calc(100vh-65px)] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 overflow-y-auto transition-transform duration-300 translate-x-full lg:translate-x-0 shrink-0 flex flex-col justify-between">
+            <div class="p-4 space-y-6">
+                <div>
+                    <h2 class="text-xs font-extrabold text-brand-700 dark:text-brand-400 mb-2.5 px-2">القسم الأول: الأساسيات، PlayStation و Xbox</h2>
+                    <nav id="nav-part-1" class="space-y-1.5"></nav>
+                </div>
+                <div>
+                    <h2 class="text-xs font-extrabold text-cyber-600 dark:text-cyber-400 mb-2.5 pt-2 border-t border-slate-200 dark:border-slate-800 px-2">القسم الثاني: Nintendo Switch والمهارات المتقدمة</h2>
+                    <nav id="nav-part-2" class="space-y-1.5"></nav>
+                </div>
+            </div>
+            <div class="p-4 m-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-xs space-y-1">
+                <p class="font-bold">إعداد: فني مهندس/ هيثم زيدان</p>
+                <p class="text-slate-500 dark:text-slate-400">طولكرم - فلسطين • جوال: 0599827982</p>
+                <button onclick="resetProgress()" class="mt-2 text-[11px] text-rose-600 dark:text-rose-400 hover:underline font-semibold">إعادة تعيين التقدم المحفوظ</button>
+            </div>
+        </aside>
+
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div class="space-y-2 max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="lesson-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-300">الدرس 1 من 15</span>
+                            <span id="lesson-part-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800">القسم الأول</span>
+                            <span id="lesson-status-badge" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">✓ مكتمل</span>
+                        </div>
+                        <h2 id="lesson-title" class="text-xl sm:text-2xl lg:text-3xl font-black"></h2>
+                        <p id="lesson-subtitle" class="text-sm sm:text-base text-slate-600 dark:text-slate-400"></p>
+                    </div>
+                    <button id="complete-lesson-btn" onclick="toggleLessonComplete()" class="px-4 py-2.5 rounded-2xl font-bold text-sm transition flex items-center gap-2 shrink-0"></button>
+                </div>
+
+                <!-- التبويبات الأربعة -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+                    <button onclick="switchTab('summary')" id="tab-summary" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">📖 الملخص التفاعلي</button>
+                    <button onclick="switchTab('sim')" id="tab-sim" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🔬 الرسوم والمحاكيات</button>
+                    <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🗂️ البطاقات التعليمية</button>
+                    <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🎯 الاختبار القصير</button>
+                </div>
+            </div>
+
+            <div id="tab-content" class="space-y-6"></div>
+
+            <div class="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <button id="prev-lesson-btn" onclick="navigateLesson(-1)" class="px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold text-sm disabled:opacity-40">→ الدرس السابق</button>
+                <button id="next-lesson-btn" onclick="navigateLesson(1)" class="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm disabled:opacity-40">الدرس التالي ←</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- نافذة الشهادة القابلة للطباعة -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 bg-slate-900/75 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white text-slate-900 max-w-3xl w-full rounded-3xl p-6 sm:p-10 shadow-2xl border-8 border-double border-brand-600 relative my-auto text-center space-y-4">
+            <button onclick="closeCertificateModal()" class="no-print absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 font-bold">✕</button>
+            <i class="fa-solid fa-microchip text-5xl text-brand-600"></i>
+            <p class="text-sm font-bold text-brand-700">أكاديمية المعرفة لتعديل أجهزة ألعاب الفيديو</p>
+            <h2 class="text-3xl font-black">شهادة إتمام دورة تدريبية متخصصة</h2>
+            <input type="text" id="student-name-input" placeholder="اكتب اسمك الكامل هنا للطباعة..." class="max-w-md w-full text-center text-xl font-black text-brand-700 border-b-2 border-dashed border-brand-500 focus:outline-none py-1 bg-transparent">
+            <p class="text-sm text-slate-700 max-w-2xl mx-auto">قد أتم بنجاح البرنامج التدريبي في تعديل أجهزة ألعاب الفيديو (Modchip & Softmod) لكافة إصدارات PlayStation و Xbox و Nintendo Switch.</p>
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t text-xs sm:text-sm">
+                <div><p class="text-slate-500">نسبة الإنجاز</p><p id="cert-progress" class="font-black text-brand-600 text-base">0%</p></div>
+           <div><p class="text-slate-500">إشراف واعتماد</p><p class="font-black"> </p></div>
+                <div><p class="text-slate-500">تاريخ الإصدار</p><p id="cert-date" class="font-bold"></p></div>
+            </div>
+            <div class="no-print pt-4 flex justify-center gap-3">
+                <button onclick="window.print()" class="px-6 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm">🖨️ طباعة / حفظ PDF</button>
+                <button onclick="closeCertificateModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 font-bold text-sm">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl text-sm font-semibold"></div>
+
+    <!-- قسم الدعم -->
+    <section class="support-section py-4 px-3 sm:px-6">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="support-card p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="support-heart-icon"><i class="fa-solid fa-heart"></i></div>
+                    <p class="font-bold text-sm">إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد:</p>
+                </div>
+                <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                    <i class="fa-brands fa-patreon text-lg"></i><span>ادعم المحتوى على Patreon</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="no-print bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="text-center sm:text-right space-y-1">
+                <p class="font-extrabold">أكاديمية المعرفة لتعديل أجهزة ألعاب الفيديو (Modchip & Softmod)</p>
+                <p class="text-slate-500 dark:text-slate-400">جميع الحقوق محفوظة © <span id="footer-year">2026</span> — تطوير وتصميم: <strong>هيثم زيدان</strong></p>
+            </div>
+            <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white font-bold">
+                <i class="fa-brands fa-github text-lg"></i><span>GitHub • wazefapress</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        const lessonsData = [
+            // القسم الأول: الأساسيات، Softmod، وأجهزة PlayStation و Xbox الكلاسيكية
+            {
+                id: 1, part: 1,
+                title: "أساسيات تعديل الأجهزة (Modchip vs Softmod)",
+                subtitle: "الفرق بين التعديل العتادي (Modchip) والبرمجي (Softmod)، المخاطر (Brick / Ban)، وأدوات اللحام الدقيقة.",
+                safetyWarning: "تنبيه سلامة: قبل أي تعديل برمجي أو عتادي، خذ نسخة احتياطية (NAND/BIOS Backup). في اللحام الدقيق افصل الطاقة وارتدِ سوار ESD واستخدم شفاط دخان.",
+                sections: [
+                    { title: "1. Modchip مقابل Softmod", icon: "⚖️", symptoms: "تختلف الأجهزة في مدى حمايتها البرمجية والعتادية.", diagnosis: "Softmod يعتمد على ثغرة برمجية (مثل GoldHEN أو FMCB) دون فتح الجهاز؛ Modchip يزرع شريحة (مثل Picofly أو RGH3) لحقن Glitch أو تخطي الحماية.", repair: "اختر الطريقة الأقل مخاطرة والأكثر ثباتاً حسب موديل وإصدار الجهاز.", verification: "إقلاع سليم وتشغيل Homebrew بأمان." },
+                    { title: "2. المخاطر وأدوات اللحام الدقيقة", icon: "🛠️", symptoms: "خطر الـ Brick (توقف الإقلاع) أو Ban (حظر الشبكة).", diagnosis: "تلف المسارات الدقيقة بسبب حرارة زائدة أو غياب الفلكس.", repair: "استخدم مجهر، كاوية Micro-soldering، قصدير 63/37، فلكس عالي الجودة، وشريط Kapton للعزل.", verification: "فحص الممانعات قبل توصيل الطاقة." }
+                ],
+                dtcTable: [
+                    { code: "Softmod", meaning: "تعديل برمجي", cause: "بدون لحام • يعتمد على ثغرة Firmware" },
+                    { code: "Modchip", meaning: "تعديل عتادي", cause: "يتطلب Micro-soldering • يعمل على أحدث الأنظمة" },
+                    { code: "Brick", meaning: "تلف برمجي/عتادي", cause: "يمنع الجهاز من الإقلاع تماماً" },
+                    { code: "63/37", meaning: "قصدير لحام مثالي", cause: "ينصهر عند 183°C بانصهار مباشر" }
+                ],
+                simType: "compatibility",
+                flashcards: [
+                    { q: "ما الفرق الرئيسي بين Modchip و Softmod؟", a: "Softmod يعتمد على ثغرة برمجية دون فتح الجهاز، بينما Modchip يتطلب لحام شريحة داخلية." },
+                    { q: "ماذا يعني مصطلح Brick في عالم التعديل؟", a: "توقف الجهاز عن الإقلاع كلياً بسبب فساد النظام أو خطأ في تعديل الـ NAND/BIOS." },
+                    { q: "ما أفضل سبيكة قصدير لأعمال اللحام الدقيق (Micro-soldering)؟", a: "قصدير 63/37 لأنه ينصهر ويتصلب فوراً عند 183°C." },
+                    { q: "كيف نتجنب الحظر (Ban) عند تعديل أجهزة الأونلاين؟", a: "باستخدام EmuNAND مع حظر خوادم الشركة (DNS MITM) وإخفاء الرقم التسلسلي." }
+                ],
+                quiz: [
+                    { q: "تعديل يعتمد على ثغرة برمجية دون فتح الجهاز؟", options: ["Modchip", "Softmod", "Reballing", "Kamikaze"], correct: 1, exp: "Softmod يتم برمجياً بالكامل." },
+                    { q: "ما المقصود بمصطلح Brick؟", options: ["سرعة الألعاب", "توقف الجهاز عن الإقلاع", "تحديث النظام", "زيادة السعة"], correct: 1, exp: "يصبح الجهاز كقطعة طوب لا تقلع." },
+                    { q: "درجة انصهار قصدير 63/37؟", options: ["100°C", "183°C", "350°C", "450°C"], correct: 1, exp: "نقطة انصهار مثالية تمنع اللحام البارد." },
+                    { q: "شريط يُستخدم لعزل المكونات المجاورة أثناء اللحام؟", options: ["Kapton Tape", "ورق عادي", "شريط كهرباء بلاستيكي", "قماش"], correct: 0, exp: "Kapton يقاوم درجات الحرارة العالية." },
+                    { q: "أهم إجراء وقائي قبل تعديل أي نظام؟", options: ["مسح الجهاز", "أخذ نسخة احتياطية (Backup)", "إزالة المروحة", "الاتصال بالإنترنت"], correct: 1, exp: "النسخة الاحتياطية هي طوق النجاة عند الخطأ." }
+                ]
+            },
+            {
+                id: 2, part: 1,
+                title: "PlayStation 1 (PSX / PSone)",
+                subtitle: "شرائح Mayumi v4 و MM3، محاكي الأقراص xStation (ODE)، والتعديل البرمجي Tonyhax / FreePSXBoot.",
+                safetyWarning: "انتبه لترتيب الأسلاك وقصر طولها عند تركيب شرائح Mayumi v4 أو MM3 لتفادي التداخل الكهرومغناطيسي (Noise).",
+                sections: [
+                    { title: "1. شرائح Mayumi v4 و MM3", icon: "🎮", symptoms: "عدم تشغيل النسخ الاحتياطية أو تفعيل حماية Anti-Mod.", diagnosis: "توافق الشريحة مع لوحات PU-7 إلى PU-23 و PM-41.", repair: "لحام الأسلاك الـ 7 أو الـ 8 (بما فيها سلك الكلوك CLK في Mayumi v4).", verification: "إقلاع الألعاب فوراً دون تعليق على شعار PS." },
+                    { title: "2. xStation (ODE) و FreePSXBoot", icon: "💾", symptoms: "ضعف عدسة الليزر أو الرغبة في تعديل بدون لحام.", diagnosis: "xStation يستبدل قارئ الأقراص ببطاقة SD؛ Tonyhax/FreePSXBoot يعمل عبر بطاقة الذاكرة.", repair: "في xStation يتم رفع أرجل معينة من شريحة CD-ROM ولحام كابل QSB.", verification: "قائمة اختيار الألعاب تعمل بسرعة وثبات." }
+                ],
+                dtcTable: [
+                    { code: "Mayumi v4", meaning: "شريحة Stealthed", cause: "تستخدم كلوك الجهاز الداخلي • ممتازة" },
+                    { code: "MM3", meaning: "شريحة قياسية", cause: "تدعم جميع الموديلات وتحتاج 7-8 أسلاك" },
+                    { code: "xStation", meaning: "محاكي أقراص ODE", cause: "تشغيل الألعاب من MicroSD بدقة 100%" },
+                    { code: "FreePSXBoot", meaning: "Softmod عبر الميموري", cause: "يعمل بدون فتح الجهاز" }
+                ],
+                simType: "compatibility",
+                flashcards: [
+                    { q: "ما أفضل حل عند تلف عدسة الليزر في PS1 نهائياً؟", a: "تركيب محاكي الأقراص الضوئية xStation (ODE)." },
+                    { q: "كيف يتم تعديل PS1 بدون أي لحام؟", a: "باستخدام FreePSXBoot أو Tonyhax على بطاقة الذاكرة (Memory Card)." },
+                    { q: "ما ميزة شريحة Mayumi v4 عن الشرائح القديمة؟", a: "تعتمد على إشارة Clock من اللوحة الأم نفسها مما يزيد من استقرارها." },
+                    { q: "هل يدعم xStation جهاز PSone الصغير؟", a: "لا، xStation مخصص لموديلات PS1 Fat (PU-7/PU-8/PU-18 فقط)." }
+                ],
+                quiz: [
+                    { q: "محاكي أقراص ضوئية (ODE) شهير لـ PS1؟", options: ["GoldHEN", "xStation", "Picofly", "RGH3"], correct: 1, exp: "يستبدل قارئ الأقراص ببطاقة MicroSD." },
+                    { q: "تعديل PS1 برمجياً عبر بطاقة الذاكرة؟", options: ["MM3", "FreePSXBoot / Tonyhax", "Modbo 5.0", "Evilnat"], correct: 1, exp: "لا يتطلب فتح الجهاز أو لحام." },
+                    { q: "ميزة Mayumi v4 الأساسية؟", options: ["تشغيل PS2", "استخدام Clock الداخلي للوحة", "إضافة HDMI", "دعم Wi-Fi"], correct: 1, exp: "يجعلها أكثر استقراراً وأقل تأثراً بالتشويش." },
+                    { q: "أهم نصيحة عند لحام أسلاك Modchip في PS1؟", options: ["إطالة الأسلاك قدر الإمكان", "إبقاؤها قصيرة ومرتبة", "استخدام أسلاك كهرباء سميكة", "لحامها بدون فلكس"], correct: 1, exp: "لتقليل التشويش واستقرار الإشارة." },
+                    { q: "موديلات PS1 المدعومة من xStation؟", options: ["PSone فقط", "بعض لوحات PS1 Fat مثل PU-18", "PS2 Slim", "PS3"], correct: 1, exp: "يدعم PU-7 و PU-8 و PU-18." }
+                ]
+            },
+            {
+                id: 3, part: 1,
+                title: "PlayStation 2 (Fat & Slim)",
+                subtitle: "تعديل FreeMcBoot (FMCB) و Fortuna/FunTuna، تشغيل الألعاب عبر OPL، وشرائح Modbo 4.0/5.0 و MechaPwn.",
+                safetyWarning: "في أجهزة PS2 Slim (موديل 9000x) لا يعمل FreeMcBoot التقليدي؛ استخدم Fortuna أو FunTuna بدلاً منه.",
+                sections: [
+                    { title: "1. FreeMcBoot / FunTuna و OPL", icon: "💿", symptoms: "الحاجة لتشغيل الألعاب من USB أو القرص الصلب (Fat) أو الشبكة SMB.", diagnosis: "موديلات Fat و Slim (7000x-7900x) تقبل FMCB؛ موديلات 9000x تتطلب Fortuna/FunTuna.", repair: "تثبيت بطاقة الذاكرة المعدلة وإعداد برنامج OPL (Open PS2 Loader).", verification: "ظهور قائمة OPL وتشغيل الألعاب بسلاسة." },
+                    { title: "2. شرائح Modbo 4.0/5.0 و MechaPwn", icon: "⚙️", symptoms: "تعديل دائم يعمل مباشرة مع الإقلاع وتجاوز قيود المنطقة (Region Free).", diagnosis: "Modbo (Matrix Infinity) تتطلب نحو 18-20 نقطة لحام دقيقة.", repair: "لحام نقاط BIOS و CD/DVD Controller أو استخدام MechaPwn برمجياً في موديلات 5000x+.", verification: "ظهور شعار Matrix عند التشغيل." }
+                ],
+                dtcTable: [
+                    { code: "FMCB", meaning: "FreeMcBoot", cause: "لـ PS2 Fat و Slim حتى 7900x" },
+                    { code: "FunTuna", meaning: "تعديل لموديل 9000x", cause: "يعمل عبر ثغرة OSD/Fortuna" },
+                    { code: "OPL", meaning: "Open PS2 Loader", cause: "تشغيل ISO عبر HDD/USB/MX4SIO/SMB" },
+                    { code: "Modbo 5.0", meaning: "شريحة Matrix Infinity", cause: "تدعم الإقلاع المباشر من USB (DEV1/2)" }
+                ],
+                simType: "compatibility",
+                flashcards: [
+                    { q: "أي تعديل يُستخدم لموديل PS2 Slim 9000x؟", a: "Fortuna أو FunTuna (لأن FMCB لا يعمل عليه بسبب إغلاق الثغرة)." },
+                    { q: "ما البرنامج الأساسي لتشغيل ألعاب PS2 من HDD أو USB؟", a: "OPL (Open PS2 Loader)." },
+                    { q: "ما هي ميزة قطعة MX4SIO؟", a: "تشغيل ألعاب PS2 من بطاقة MicroSD عبر منفذ Memory Card بسرعة أعلى من USB 1.1." },
+                    { q: "ما هي وظيفة MechaPwn؟", a: "تعديل برمجي لمتحكم الأقراص (MechaCon) في موديلات 5000x فأحدث لجعله Region-Free." }
+                ],
+                quiz: [
+                    { q: "تعديل برمجي مناسب لـ PS2 Slim 9000x؟", options: ["FMCB العادي", "FunTuna / Fortuna", "RGH3", "GoldHEN"], correct: 1, exp: "موديل 9000x أغلق ثغرة FMCB." },
+                    { q: "أفضل برنامج لتحميل ألعاب PS2 عبر الشبكة أو القرص الصلب؟", options: ["OPL", "Xell", "Hekate", "Tonyhax"], correct: 0, exp: "Open PS2 Loader هو المعيار الذهبي." },
+                    { q: "أبطأ منفذ لتشغيل الألعاب في PS2؟", options: ["HDD الداخلي", "الشبكة SMB", "منفذ USB 1.1", "MX4SIO"], correct: 2, exp: "بسبب سرعة USB 1.1 المحدودة." },
+                    { q: "Modbo 5.0 مبنية على نظام؟", options: ["Matrix Infinity", "Atmosphere", "Evilnat", "OpenXenium"], correct: 0, exp: "تعد أشهر شريحة Modchip لـ PS2." },
+                    { q: "أين يتم تركيب بطاقة MX4SIO؟", options: ["منفذ HDMI", "منفذ بطاقة الذاكرة", "منفذ الشبكة", "مدخل الطاقة"], correct: 1, exp: "تستغل سرعة ناقل بطاقة الذاكرة." }
+                ]
+            },
+            {
+                id: 4, part: 1,
+                title: "PlayStation 3 (Fat, Slim, Super Slim)",
+                subtitle: "الفرق بين CFW (Evilnat) و HEN (PS3HEN)، استخدام bgtoolset، وفحص توافق الموديلات.",
+                safetyWarning: "لا تحاول أبداً تثبيت CFW (مثل Evilnat) على جهاز غير متوافق (Slim 30xx أو Super Slim 40xx) وإلا سيحدث Brick فوري!",
+                sections: [
+                    { title: "1. CFW (Evilnat) للأجهزة المتوافقة", icon: "👑", symptoms: "جميع أجهزة Fat وكل Slim 20xx/21xx ومعظم 25xx (تصنيع قبل منتصف 2011).", diagnosis: "يتم فحص التوافق عبر أداة MinVerChk (يجب أن يكون أقل إصدار مصنعي 3.55 أو أقل).", repair: "ترقيع الفلاش عبر PS3 Toolset (bgtoolset) ثم تثبيت Evilnat CFW.", verification: "إقلاع دائم بصلاحيات كاملة (CFW)." },
+                    { title: "2. PS3HEN لجميع الأجهزة", icon: "🥚", symptoms: "أجهزة Slim 30xx وبعض 25xx وجميع Super Slim 40xx.", diagnosis: "لا تقبل CFW بسبب تحديث مفاتيح التشفير المصنعية (metldr2).", repair: "تثبيت HFW (Hybrid Firmware) ثم تفعيل PS3HEN من المتصفح.", verification: "ظهور أيقونة Enable HEN بعد كل تشغيل." }
+                ],
+                dtcTable: [
+                    { code: "CECH-A..Q", meaning: "PS3 Fat (الكل)", cause: "يدعم CFW (Evilnat) الكامل" },
+                    { code: "CECH-20/21", meaning: "PS3 Slim (مبكر)", cause: "يدعم CFW (Evilnat) الكامل" },
+                    { code: "CECH-25xx", meaning: "PS3 Slim (انتقالي)", cause: "افحص بـ MinVerChk (≤ 3.56 يقبل CFW)" },
+                    { code: "CECH-30/40", meaning: "Slim 30xx & Super Slim", cause: "يدعم HEN (PS3HEN) فقط — لا تثبت CFW!" }
+                ],
+                simType: "compatibility",
+                flashcards: [
+                    { q: "ما الأداة المستخدمة لفحص أقل إصدار مصنعي لـ PS3 قبل CFW؟", a: "MinVerChk." },
+                    { q: "ما هو التعديل الوحيد المتاح لـ PS3 Super Slim (CECH-40xx)؟", a: "PS3HEN عبر HFW." },
+                    { q: "ما هي ميزة CFW (Evilnat) عن HEN؟", a: "دائم مع التشغيل، تحكم أعمق بالنظام، ودعم كامل لتشغيل PS2 ISO." },
+                    { q: "ما اسم الموقع/الأداة المستخدمة لترقيع الذاكرة قبل تثبيت CFW؟", a: "PS3 Toolset (bgtoolset)." }
+                ],
+                quiz: [
+                    { q: "تثبيت CFW على PS3 Super Slim 40xx يؤدي إلى؟", options: ["أداء أفضل", "Brick (توقف الجهاز)", "تفعيل HEN", "تحسين الصورة"], correct: 1, exp: "Super Slim لا يدعم CFW نهائياً." },
+                    { q: "أداة فحص قابلية PS3 Slim 25xx لـ CFW؟", options: ["MinVerChk", "GoldHEN", "RGH3", "Hekate"], correct: 0, exp: "يجب أن يكون الإصدار المصنعي 3.56 أو أقل." },
+                    { q: "أي نوع تعديل يحتاج تفعيل بعد كل إعادة تشغيل؟", options: ["CFW Evilnat", "PS3HEN", "Modbo", "xStation"], correct: 1, exp: "HEN هو تعديل غير دائم (Tethered)." },
+                    { q: "الأداة المستخدمة لعمل Patch لـ NAND/NOR في PS3؟", options: ["bgtoolset", "OPL", "PicoFlasher", "Exosphere"], correct: 0, exp: "PS3 Toolset (bgtoolset)." },
+                    { q: "ماذا يُثبت أولاً قبل تفعيل PS3HEN؟", options: ["HFW (Hybrid Firmware)", "OFW 1.0", "Atmosphere", "FreeMcBoot"], correct: 0, exp: "يوفر ثغرة WebKit المطلوبة لتفعيل HEN." }
+                ]
+            },
+            {
+                id: 5, part: 1,
+                title: "PlayStation 4 (Fat, Slim, Pro)",
+                subtitle: "تعديل GoldHEN عبر ثغرات WebKit و PPPwn و BD-JB، وأهمية إصدار النظام (5.05 / 6.72 / 9.00 / 11.00).",
+                safetyWarning: "قم دائماً بتعطيل التحديثات التلقائية واستخدم DNS مانع لتحديثات سوني حتى لا تفقد الإصدار القابل للتعديل!",
+                sections: [
+                    { title: "1. الإصدارات الذهبية والثغرات", icon: "⚡", symptoms: "تعديل PS4 يعتمد بالكامل على رقم إصدار النظام (Firmware).", diagnosis: "5.05 و 6.72 و 9.00 تستخدم WebKit (مع USB في 9.00)؛ 11.00 تستخدم PPPwn عبر منفذ الشبكة Ethernet.", repair: "تشغيل الثغرة المناسبة لتحميل GoldHEN وتشغيل التطبيقات والنسخ الاحتياطية.", verification: "ظهور إشعار GoldHEN وتفعيل Debug Settings." },
+                    { title: "2. التعديل الدائم؟ (Tethered Jailbreak)", icon: "🔄", symptoms: "يُفقد التعديل عند إطفاء الجهاز كلياً.", diagnosis: "يمكن استخدام وضع السكون (Rest Mode) للحفاظ على GoldHEN مفعلاً.", repair: "إيقاف التحديثات التلقائية واستخدام أدوات Disable Updates.", verification: "بقاء GoldHEN نشطاً بعد الخروج من Rest Mode." }
+                ],
+                dtcTable: [
+                    { code: "FW 5.05", meaning: "الأكثر استقراراً", cause: "WebKit فقط • لا يحتاج USB" },
+                    { code: "FW 9.00", meaning: "شائع جداً ومستقر", cause: "WebKit + USB Flash (exfathax)" },
+                    { code: "FW 11.00", meaning: "ثغرة PPPwn", cause: "عبر كابل Ethernet (كمبيوتر أو Luckfox)" },
+                    { code: "GoldHEN", meaning: "الـ Payload الأساسي", cause: "يتيح Debug Settings و FTP و Package Installer" }
+                ],
+                simType: "compatibility",
+                flashcards: [
+                    { q: "ما هي الثغرة المستخدمة لتعديل PS4 على إصدار 11.00؟", a: "ثغرة PPPwn عبر منفذ الشبكة (Ethernet)." },
+                    { q: "ما اسم الـ Payload الرئيسي في تعديل PS4؟", a: "GoldHEN." },
+                    { q: "هل يعمل تعديل PS4 على آخر إصدار رسمي من سوني؟", a: "لا، يتوقف التعديل عند الإصدارات التي تتوفر لها ثغرة Kernel." },
+                    { q: "كيف تحافظ على تفعيل GoldHEN دون إعادة تشغيل الثغرة؟", a: "باستخدام وضع السكون (Rest Mode)." }
+                ],
+                quiz: [
+                    { q: "ثغرة تعديل PS4 إصدار 11.00 عبر الإيثرنت؟", options: ["PPPwn", "RCM", "JTAG", "FMCB"], correct: 0, exp: "تستغل ثغرة في بروتوكول PPPoE." },
+                    { q: "الإصدار الذي يحتاج USB (exfathax) مع WebKit؟", options: ["5.05", "9.00", "11.00", "12.00"], correct: 1, exp: "9.00 يعتمد على صورة قرص USB صغيرة." },
+                    { q: "اسم الـ Payload المسؤول عن تفعيل Debug Settings؟", options: ["GoldHEN", "Evilnat", "Hekate", "OPL"], correct: 0, exp: "GoldHEN هو الأساس في تعديل PS4." },
+                    { q: "الأداة المدمجة لتثبيت ملفات PKG بعد التعديل؟", options: ["Package Installer", "Disk Utility", "Terminal", "Safe Mode"], correct: 0, exp: "تظهر داخل قائمة Debug Settings / GoldHEN." },
+                    { q: "أهم نصيحة بعد تعديل PS4؟", options: ["تحديث النظام فوراً", "حظر التحديثات التلقائية", "حذف GoldHEN", "تغيير المعجون فقط"], correct: 1, exp: "التحديث يغلق الثغرة نهائياً." }
+                ]
+            },
+            {
+                id: 6, part: 1,
+                title: "PlayStation 5 (Standard, Digital, Slim)",
+                subtitle: "حالة الـ Softmod و etaHEN ومحدودية الإصدارات، ومستقبل تعديل القارئ والمحاكيات.",
+                safetyWarning: "إصدارات PS5 القابلة للتعديل نادرة جداً؛ حافظ على الجهاز غير متصل بخوادم سوني ولا تحدثه أبداً.",
+                sections: [
+                    { title: "1. حالة تعديل PS5 و etaHEN", icon: "🚀", symptoms: "المشهد في تطور مستمر ومحصور في إصدارات Firmware القديمة.", diagnosis: "تستخدم ثغرات WebKit و BD-JB (قرص Blu-ray) مع kstuff و etaHEN.", repair: "تشغيل etaHEN لتفعيل قائمة Debug Settings ودعم بعض الألعاب و PS4 FPKGs.", verification: "ظهور شعار etaHEN على الشاشة." }
+                ],
+                dtcTable: [
+                    { code: "etaHEN", meaning: "الـ HEN الأساسي لـ PS5", cause: "يوفر Debug Settings و FTP و Itemzflow" },
+                    { code: "BD-JB", meaning: "ثغرة قرص Blu-ray", cause: "لا تعمل على نسخة Digital لغياب القارئ" },
+                    { code: "kstuff", meaning: "تفعيل FPKGs", cause: "ضروري لتشغيل ألعاب PS4 المعدلة على PS5" }
+                ],
+                simType: "compatibility",
+                flashcards: [
+                    { q: "ما اسم الـ HEN الأساسي في أجهزة PS5 المعدلة؟", a: "etaHEN." },
+                    { q: "ما هو العائق الرئيسي في استخدام BD-JB على PS5 Digital؟", a: "عدم وجود قارئ أقراص Blu-ray." },
+                    { q: "ما وظيفة إضافة kstuff على PS5؟", a: "تمكين تشغيل ملفات FPKG الخاصة بـ PS4 على نظام PS5." },
+                    { q: "ما هو تطبيق مدير الألعاب الشهير على PS5؟", a: "Itemzflow." }
+                ],
+                quiz: [
+                    { q: "الـ Payload الرئيسي في تعديل PS5؟", options: ["etaHEN", "RGH3", "Modbo", "Atmosphere"], correct: 0, exp: "etaHEN هو البديل الموازي لـ GoldHEN." },
+                    { q: "ثغرة BD-JB تتطلب وجود؟", options: ["منفذ SD", "قارئ أقراص Blu-ray", "شريحة RP2040", "كابل SATA"], correct: 1, exp: "لذا لا تعمل على نسخة Digital." },
+                    { q: "ميزة kstuff على PS5؟", options: ["تحسين التبريد", "دعم تشغيل PS4 FPKGs", "تغيير اللون", "تحديث النظام"], correct: 1, exp: "ضروري جداً لتوافق ملفات PKG." },
+                    { q: "القاعدة الذهبية للاحتفاظ بقابلية تعديل PS5؟", options: ["التحديث الدائم", "عدم التحديث وحظر خوادم سوني", "فتح القارئ", "شراء يد جديدة"], correct: 1, exp: "كل تحديث جديد يغلق الثغرات." },
+                    { q: "تطبيق إدارة وتشغيل النسخ على PS5؟", options: ["Itemzflow", "OPL", "Xell", "Hekate"], correct: 0, exp: "يدير الألعاب والإعدادات بواجهة حديثة." }
+                ]
+            },
+            {
+                id: 7, part: 1,
+                title: "أجهزة Xbox الكلاسيكية (Original Xbox)",
+                subtitle: "Softmod عبر Rocky5، TSOP Flash، شرائح OpenXenium / Aladdin XT، واستبدال مكثف الساعة.",
+                safetyWarning: "تنبيه حرج: في إصدارات 1.0 إلى 1.4 قم بإزالة مكثف الساعة (Clock Capacitor) فوراً لأنه يسرب الأسيد ويتلف اللوحة الأم!",
+                sections: [
+                    { title: "1. مكثف الساعة و Softmod Rocky5", icon: "⏰", symptoms: "تسرب سائل كيميائي يتلف مسارات التشغيل (Power/Eject Traces).", diagnosis: "فحص الموديل: 1.0-1.4 أزل المكثف ونظف المنطقة؛ 1.6 يحتاج استبداله فقط.", repair: "إزالة المكثف وتنظيف اللوحة بـ IPA 99%؛ استخدام Rocky5 لتعديل السوفتوير.", verification: "إقلاع سليم وتشغيل UnleashX / XBMC4Gamers." },
+                    { title: "2. TSOP Flash و Modchip", icon: "🧩", symptoms: "الحاجة لتبديل القرص الصلب بسهولة وتجاوز قيود EEPROM.", diagnosis: "إصدارات 1.0-1.4 تقبل TSOP Flash؛ إصدار 1.6 يحتاج Modchip (مثل OpenXenium أو Aladdin XT).", repair: "قفل نقاط TSOP أو تركيب شريحة عبر منفذ LPC.", verification: "إقلاع على BIOS معدل مثل Cerbios." }
+                ],
+                dtcTable: [
+                    { code: "Clock Cap", meaning: "مكثف الساعة 1.0-1.4", cause: "يسرب الأسيد — يجب إزالته فوراً!" },
+                    { code: "Rocky5", meaning: "أفضل Softmod", cause: "حديث ومستقر ومزود بحماية EEPROM" },
+                    { code: "OpenXenium", meaning: "Modchip متطورة", cause: "تدعم بنوك BIOS متعددة و Cerbios" },
+                    { code: "TSOP Flash", meaning: "تفليش BIOS الداخلي", cause: "يعمل على 1.0-1.4 فقط" }
+                ],
+                simType: "compatibility",
+                flashcards: [
+                    { q: "ما هو أخطر مكثف في أجهزة Original Xbox (1.0 - 1.4)؟", a: "مكثف الساعة (Clock Capacitor) بسبب تسريبه للسائل الكاوي." },
+                    { q: "ما هو أفضل Softmod لأجهزة Xbox الكلاسيكية؟", a: "Rocky5 Xbox Softmodding Tool." },
+                    { q: "هل يعمل TSOP Flash على موديل 1.6؟", a: "لا، موديل 1.6 يستخدم شريحة Xcalibur/LPC ويحتاج Modchip." },
+                    { q: "ما اسم أفضل BIOS حديث لـ Original Xbox؟", a: "Cerbios." }
+                ],
+                quiz: [
+                    { q: "الإجراء الواجب مع مكثف الساعة في إصدارات 1.0-1.4؟", options: ["تركه كما هو", "إزالته وتنظيف المنطقة", "تبريده", "توصيله بـ 12V"], correct: 1, exp: "لمنع تآكل مسارات اللوحة الأم." },
+                    { q: "تعديل برمجي شهير لـ Original Xbox؟", options: ["Rocky5", "GoldHEN", "RGH3", "Atmosphere"], correct: 0, exp: "الأكثر استقراراً وأماناً." },
+                    { q: "إصدار يحتاج Modchip ولا يقبل TSOP Flash؟", options: ["1.0", "1.1", "1.4", "1.6"], correct: 3, exp: "موديل 1.6 لا يحتوي على شريحة TSOP قابلة للكتابة." },
+                    { q: "شريحة Modchip حديثة ومتقدمة لـ Original Xbox؟", options: ["OpenXenium", "Modbo 5.0", "Picofly", "MM3"], correct: 0, exp: "تدعم Cerbios وإدارة متقدمة." },
+                    { q: "BIOS حديث يدعم UDMA5 وملفات ISO المضغوطة؟", options: ["Cerbios", "Xell", "Hekate", "Evilnat"], correct: 0, exp: "رفع أداء القرص الصلب بشكل هائل." }
+                ]
+            },
+            {
+                id: 8, part: 1,
+                title: "أجهزة Xbox 360 (Phat, Slim, E)",
+                subtitle: "تعديل RGH3 (اللا شريحي)، RGH1.2، JTAG، قراءة/كتابة NAND عبر PicoFlasher، واستخراج CPU Key عبر Xell.",
+                safetyWarning: "في RGH3 استخدم المقاومة المناسبة (مثل 1kΩ-10kΩ في Slim و 22kΩ في Phat) ولا تسحب سلك PLL_BYPASS بعنف لتجنب تلف اللوحة!",
+                sections: [
+                    { title: "1. RGH3 مقابل RGH1.2", icon: "⚡", symptoms: "أسرع إقلاع (Insta-boot) بأقل عدد أسلاك.", diagnosis: "RGH3 يحتاج سلكين ومقاومة فقط في Trinity و Corona و Jasper/Falcon.", repair: "قراءة نسختين متطابقتين من NAND عبر PicoFlasher، كتابة ECC، استخراج CPU Key عبر Xell، ثم بناء وكتابة XeBuild.", verification: "إقلاع فوري على Aurora Dashboard." },
+                    { title: "2. قراءة NAND و Corona Postfix", icon: "💻", symptoms: "بعض لوحات Corona (v3/v4/v5/v6) تفتقد مسار POST_OUT.", diagnosis: "استخدام قطعة Postfix Adapter للوصول لنقطة الكرة أسفل المعالج.", repair: "الاعتماد على برنامج J-Runner with Extras.", verification: "مطابقة قراءتي NAND قبل أي كتابة." }
+                ],
+                dtcTable: [
+                    { code: "RGH3", meaning: "Reset Glitch Hack 3", cause: "سلكان فقط + مقاومة • إقلاع فوري" },
+                    { code: "PicoFlasher", meaning: "مبرمجة NAND اقتصادية", cause: "مبنية على Raspberry Pi Pico" },
+                    { code: "Xell", meaning: "Linux Bootloader", cause: "يُظهر CPU Key على الشاشة عند الضغط على Eject" },
+                    { code: "Postfix", meaning: "محول Corona v3-v6", cause: "يصل لنقطة POST أسفل APU" }
+                ],
+                simType: "compatibility",
+                flashcards: [
+                    { q: "كم عدد الأسلاك المستخدمة في تعديل RGH3؟", a: "سلكان فقط (مع مقاومة مدمجة على مسار PLL)." },
+                    { q: "ما هي المبرمجة الاقتصادية الشهيرة لقراءة NAND في Xbox 360؟", a: "PicoFlasher (المبنية على Raspberry Pi Pico)." },
+                    { q: "كيف نصل إلى شاشة Xell لاستخراج CPU Key؟", a: "بالضغط على زر Eject لإقلاع الجهاز." },
+                    { q: "متى نحتاج إلى تركيب قطعة Postfix Adapter؟", a: "في لوحات Corona v3 و v4 و v5 و v6 لغياب مسار POST على السطح." }
+                ],
+                quiz: [
+                    { q: "تعديل Xbox 360 لا يحتاج إلى شريحة خارجية (Glitch Chip)؟", options: ["RGH3", "RGH1.2", "Modbo", "OpenXenium"], correct: 0, exp: "RGH3 يعتمد على المعالج نفسه مع سلكين ومقاومة." },
+                    { q: "البرنامج الأساسي لإدارة تعديل Xbox 360؟", options: ["J-Runner with Extras", "OPL", "bgtoolset", "Hekate"], correct: 0, exp: "يدعم PicoFlasher و RGH3." },
+                    { q: "ما هي أهمية استخراج CPU Key؟", options: ["فك تشفير NAND وبناء صورة XeBuild", "تغيير لون الضوء", "تنظيف المروحة", "تقوية HDMI"], correct: 0, exp: "فريد لكل معالج ولا يقلع النظام المعدل بدونه." },
+                    { q: "مبرمجة NAND شهيرة تعتمد على RP2040؟", options: ["PicoFlasher", "Postfix", "MM3", "xStation"], correct: 0, exp: "سريعة ورخيصة وموثوقة." },
+                    { q: "الزر المستخدم للإقلاع على Xell؟", options: ["Power", "Eject", "Sync", "Home"], correct: 1, exp: "يعرض CPU Key وعنوان IP." }
+                ]
+            },
+
+            // القسم الثاني: تعديل Nintendo Switch (كافة الإصدارات) والمهارات المتقدمة
+            {
+                id: 9, part: 2,
+                title: "Nintendo Switch V1 (Unpatched)",
+                subtitle: "ثغرة RCM (Fusée Gelée)، استخدام RCM Jig و Payload Injector، نظام Hekate و Atmosphere، و SysNAND vs EmuNAND.",
+                safetyWarning: "تجنب استخدام AutoRCM إذا كان لديك Jig لتفادي استنزاف البطارية، واحرص على أخذ نسخة NAND Backup قبل إنشاء EmuNAND.",
+                sections: [
+                    { title: "1. ثغرة RCM و Payload Injector", icon: "🔴", symptoms: "تعديل برمجي/شبه دائم لأجهزة V1 المصنعة قبل منتصف 2018.", diagnosis: "فحص الرقم التسلسلي (Serial Number) للتحقق من أنها Unpatched.", repair: "تركيب RCM Jig في سكة Joy-Con اليمنى، الضغط على Vol+ و Power، ثم حقن hekate.bin.", verification: "ظهور واجهة Hekate على الشاشة." },
+                    { title: "2. Atmosphere و SysNAND مقابل EmuNAND", icon: "🌌", symptoms: "خطر الحظر عند استخدام CFW على النظام الأصلي.", diagnosis: "SysNAND هي الذاكرة الداخلية الأصلية؛ EmuNAND (EmuMMC) نسخة معزولة على بطاقة MicroSD.", repair: "إنشاء EmuMMC (Partition-based) واستخدام Atmosphere عليه مع حظر خوادم نينتندو.", verification: "حرف E بجوار إصدار النظام يعني الإقلاع على EmuNAND." }
+                ],
+                dtcTable: [
+                    { code: "Fusée Gelée", meaning: "ثغرة BootROM", cause: "لا يمكن ترقيعها بتحديث في أجهزة V1 Unpatched" },
+                    { code: "Hekate", meaning: "محمل الإقلاع (Bootloader)", cause: "للنسخ الاحتياطي وتقسيم SD وإقلاع Atmosphere" },
+                    { code: "SysNAND (S)", meaning: "النظام الأصلي", cause: "يُترك نظيفاً للأونلاين الشرعي" },
+                    { code: "EmuNAND (E)", meaning: "النظام المحاكي المعزول", cause: "للتعديل والألعاب دون لمس النظام الأصلي" }
+                ],
+                simType: "sdCalc",
+                flashcards: [
+                    { q: "ما هي الثغرة المستخدمة في أجهزة Switch V1 Unpatched؟", a: "ثغرة RCM (Fusée Gelée)." },
+                    { q: "ماذا يعني وجود حرف (E) بجوار إصدار النظام في الإعدادات؟", a: "أنك تعمل على EmuNAND (النسخة المعزولة على بطاقة SD)." },
+                    { q: "أين يُركب الـ RCM Jig؟", a: "في سكة يد الـ Joy-Con اليمنى." },
+                    { q: "ما هي الأداة الأساسية لإنشاء EmuMMC وعمل Backup؟", a: "محمل الإقلاع Hekate." }
+                ],
+                quiz: [
+                    { q: "الطريقة الصحيحة للدخول إلى وضع RCM؟", options: ["Vol- و Power", "Vol+ و Power مع وجود Jig", "Home فقط", "Eject"], correct: 1, exp: "يقصر طرفين في سكة Joy-Con اليمنى." },
+                    { q: "نظام يُستخدم لحماية الجهاز من الحظر عن طريق عزله على SD؟", options: ["EmuNAND (EmuMMC)", "SysNAND", "AutoRCM", "OFW"], correct: 0, exp: "يبقي الذاكرة الأصلية نظيفة." },
+                    { q: "اسم حزمة الـ CFW الأساسية لـ Nintendo Switch؟", options: ["Atmosphere", "GoldHEN", "Evilnat", "OPL"], correct: 0, exp: "Atmosphere هو النظام المعدل القياسي." },
+                    { q: "الحرف الذي يظهر بجانب الإصدار للدلالة على SysNAND؟", options: ["S", "E", "N", "X"], correct: 0, exp: "S لـ SysNAND و E لـ EmuNAND." },
+                    { q: "لماذا لا يمكن لنينتندو ترقيع Fusée Gelée برمجياً؟", a: "", options: ["لأنها في BootROM للقراءة فقط", "لأنها في الشاشة", "لأنها في البطارية", "لأنها في الواي فاي"], correct: 0, exp: "تم إغلاقها عتادياً فقط في إصدارات V2 وما بعدها." }
+                ]
+            },
+            {
+                id: 10, part: 2,
+                title: "Nintendo Switch V2 (Mariko) و Switch Lite",
+                subtitle: "تركيب شرائح Modchip (Picofly RP2040 / HWFLY / Instinct-NX)، ونقاط اللحام الدقيقة DAT0 و CMD و CLK و RST.",
+                safetyWarning: "افصل البطارية تماماً قبل أي عمل! استخدم فلكس وسلك معزول 36AWG أو Flex Cable مخصص.",
+                sections: [
+                    { title: "1. شرائح Picofly RP2040", icon: "🔩", symptoms: "أجهزة Mariko (V2 و Lite) مغلقة ضد ثغرة RCM.", diagnosis: "تتطلب Glitch عتادي عبر وحدة تحكم دقيقة (RP2040).", repair: "لحام الـ Flex Cable على مكثفات APU ثم نقاط 3.3V و GND و RST و CMD و CLK و DAT0.", verification: "وميض أبيض ثم أصفر قصير فنجاح الإقلاع على No SD." }
+                ],
+                dtcTable: [
+                    { code: "RP2040", meaning: "شريحة Picofly", cause: "الأكثر انتشاراً واقتصادية وموثوقة" },
+                    { code: "3.3V / GND", meaning: "تغذية الشريحة", cause: "افحص عدم وجود قصر قبل التشغيل" },
+                    { code: "CLK/CMD/DAT0", meaning: "إشارات eMMC", cause: "حساسة جداً وتتطلب دقة ومجهر" }
+                ],
+                simType: "diodeMode",
+                flashcards: [
+                    { q: "ما هي الشريحة الأكثر شيوعاً والأرخص لتعديل V2 و Lite؟", a: "Picofly المبنية على RP2040." },
+                    { q: "ما هو أول شيء يجب فصله قبل لمس لوحة Switch؟", a: "كابل البطارية." },
+                    { q: "أين يُلحم الـ Flex Cable الرئيسي في V2 و Lite؟", a: "على مكثفات التصفية حول معالج APU (SP1 / SP2)." },
+                    { q: "ماذا يظهر على الشاشة عند نجاح تركيب Picofly بدون بطاقة SD؟", a: "شعار No SD (صاروخ Picofly)." }
+                ],
+                quiz: [
+                    { q: "المعالج المستخدم في شريحة Picofly؟", options: ["RP2040", "ARM9", "AMD Jaguar", "Snapdragon"], correct: 0, exp: "شريحة Raspberry Pi RP2040." },
+                    { q: "لماذا لا تعمل ثغرة RCM على Switch V2 و Lite؟", options: ["بسبب ترقيع BootROM عتادياً", "بسبب حجم الشاشة", "بسبب البطارية", "بسبب SD"], correct: 0, exp: "تحتاج Glitch Modchip." },
+                    { q: "أهم نقطتي لحام فوق مكثفات APU؟", options: ["SP1 و SP2", "USB و HDMI", "L و R", "Fan و LED"], correct: 0, exp: "لنقل نبضة الـ Glitch." },
+                    { q: "ما الذي يجب فعله بعد الانتهاء من اللحام وقبل التشغيل؟", options: ["قياس الممانعات (Diode Mode)", "تركيب الغلاف بسرعة", "تحديث النظام", "حذف SD"], correct: 0, exp: "للتأكد من عدم وجود قصر أو لحام بارد." },
+                    { q: "لون الشاشة/الشعار عند نجاح Picofly بدون بطاقة SD؟", options: ["No SD", "شاشة زرقاء", "شاشة حمراء", "لا شيء"], correct: 0, exp: "دليل نجاح الـ Glitch وإقلاع الشريحة." }
+                ]
+            },
+            {
+                id: 11, part: 2,
+                title: "Nintendo Switch OLED",
+                subtitle: "تحديات لحام Kamikaze / DAT0 Adapter، نقطة CLK أسفل الطبقة العازلة، وقياس الممانعات (Diode Mode).",
+                safetyWarning: "تنبيه شديد: عند حفر نقطة CLK أو Kamikaze DAT0 استخدم إبرة دقيقة تحت المجهر وبخفة متناهية حتى لا تقطع مساراً في الطبقة التالية!",
+                sections: [
+                    { title: "1. تحدي نقطة DAT0 (Adapter vs Kamikaze)", icon: "🔬", symptoms: "نقطة DAT0 تقع أسفل شريحة eMMC مباشرة في نسخة OLED.", diagnosis: "DAT0 Adapter حل سريع لكنه قد يتحرك مع الحرارة/الوقت؛ Kamikaze حفر مجهري دائم.", repair: "إظهار النقطة، لحامها بثبات، ثم قياس ممانعتها (~0.500V-0.750V) بوضع الدايود.", verification: "ثبات الممانعة وعدم تغيرها مع الضغط الخفيف." },
+                    { title: "2. نقطة CLK و CMD و RST", icon: "📏", symptoms: "انقطاع خط CLK يمنع الجهاز من الإقلاع تماماً (Black Screen).", diagnosis: "كشط الطبقة العازلة الخضراء (Solder Mask) بحذر شديد.", repair: "تثبيت السلك بـ UV Solder Mask لمنع حركته أو تلفه.", verification: "قياس ممانعات سليمة على جميع النقاط." }
+                ],
+                dtcTable: [
+                    { code: "DAT0", meaning: "0.500 - 0.850 V", cause: "ممانعة طبيعية في Diode Mode" },
+                    { code: "CLK", meaning: "0.500 - 0.850 V", cause: "إذا كانت OL أو 0.00 فهناك قطع أو قصر" },
+                    { code: "CMD", meaning: "0.500 - 0.850 V", cause: "مسار حساس جداً بجوار eMMC" },
+                    { code: "3.3V", meaning: "0.600 - 0.900 V", cause: "خط تغذية الشريحة الرئيسي" }
+                ],
+                simType: "diodeMode",
+                flashcards: [
+                    { q: "ما هي الطريقة الدائمة والأكثر موثوقية للوصول لنقطة DAT0 في OLED؟", a: "طريقة Kamikaze (الحفر المجهري)." },
+                    { q: "ما هي المادة المستخدمة لتثبيت أسلاك اللحام الدقيقة بعد الانتهاء؟", a: "UV Solder Mask (مصباح UV)." },
+                    { q: "في وضع Diode Mode، أين نضع المجس الأحمر؟", a: "على الأرضي (GND)، والمجس الأسود على النقطة المراد قياسها." },
+                    { q: "ماذا تعني القراءة 0.000V على نقطة CLK؟", a: "قصر صريح (Short) مع الأرضي." }
+                ],
+                quiz: [
+                    { q: "أفضل طريقة دائمة لتثبيت نقطة DAT0 في OLED؟", options: ["Kamikaze", "شريط لاصق", "غراء عادي", "بدون توصيل"], correct: 0, exp: "تمنع انفصال النقطة مع الوقت." },
+                    { q: "أين يوضع المجس الأحمر عند قياس الممانعة (Diode Mode)؟", options: ["على الأرضي GND", "على 3.3V", "على CLK", "على البطارية"], correct: 0, exp: "الطريقة القياسية للقياس العكسي." },
+                    { q: "مادة تُصلب بضوء UV لحماية نقاط اللحام المكشوفة؟", options: ["UV Solder Mask", "IPA", "معجون حراري", "زيت"], correct: 0, exp: "تمنع التأكسد والحركة." },
+                    { q: "ماذا تعني القراءة (OL) على نقطة DAT0 بعد تركيب Adapter؟", options: ["ممتاز", "عدم تلامس المحول بالكرة", "قصر", "بطارية ممتلئة"], correct: 1, exp: "يعني أن المحول لم يلامس النقطة." },
+                    { q: "أكبر خطر عند كشط نقطة CLK؟", options: ["قطع المسار الدقيق", "بطء SD", "انخفاض الصوت", "تغير اللغة"], correct: 0, exp: "يتطلب صبراً ومجهراً عالي الدقة." }
+                ]
+            },
+            {
+                id: 12, part: 2,
+                title: "أنظمة الحماية وتجنب الحظر (Ban Protection)",
+                subtitle: "إعداد ملفات DNS MITM و Exosphere لإخفاء الرقم التسلسلي، وأهمية عمل NAND & Prod.keys Backup.",
+                safetyWarning: "لا تتصل أبداً بشبكة Wi-Fi على EmuNAND قبل التحقق من فعالية Exosphere و DNS MITM!",
+                sections: [
+                    { title: "1. Exosphere & DNS MITM", icon: "🛡️", symptoms: "حظر الجهاز نهائياً (CDN Ban) عند الاتصال بخوادم نينتندو.", diagnosis: "وجود الرقم التسلسلي الأصلي في EmuNAND بدون حجب.", repair: "تفعيل blank_prodinfo_emummc=1 في exosphere.ini وإضافة ملف default.txt في مجلد hosts.", verification: "ظهور الرقم التسلسلي XAW00000000000 في الإعدادات." },
+                    { title: "2. النسخة الاحتياطية (NAND & Prod.keys)", icon: "💾", symptoms: "فقدان إمكانية استرجاع الجهاز عند الكوارث.", diagnosis: "عمل نسخة rawnand.bin + BOOT0/BOOT1 عبر Hekate.", repair: "استخراج Prod.keys عبر Lockpick_RCM وحفظ النسخة في مكان آمن خارج البطاقة.", verification: "التحقق من حجم rawnand (~29GB أو ~58GB في OLED)." }
+                ],
+                dtcTable: [
+                    { code: "XAW00000000000", meaning: "Exosphere نشط", cause: "الرقم التسلسلي مخفي بأمان" },
+                    { code: "DNS MITM", meaning: "حظر خوادم نينتندو", cause: "يُوضع في atmosphere/hosts/default.txt" },
+                    { code: "Prod.keys", meaning: "مفاتيح التشفير", cause: "تُستخرج بأداة Lockpick_RCM" }
+                ],
+                simType: "sdCalc",
+                flashcards: [
+                    { q: "ما الذي يؤكد أن Exosphere يعمل بنجاح؟", a: "تحول الرقم التسلسلي في الإعدادات إلى XAW00000000000." },
+                    { q: "ما هي وظيفة ملف DNS MITM (default.txt)؟", a: "إعادة توجيه وحظر جميع اتصالات الجهاز بخوادم نينتندو." },
+                    { q: "ما الأداة المستخدمة لاستخراج مفاتيح Prod.keys؟", a: "Lockpick_RCM." },
+                    { q: "أين يجب حفظ نسخة rawnand.bin الاحتياطية؟", a: "على جهاز كمبيوتر أو سحابة آمنة خارج بطاقة MicroSD." }
+                ],
+                quiz: [
+                    { q: "شكل الرقم التسلسلي عند تفعيل Exosphere بنجاح؟", options: ["XAW00000000000", "1234567890", "ERROR", "OLED-2026"], correct: 0, exp: "يخفي رقمك الحقيقي تماماً." },
+                    { q: "ملف حظر خوادم نينتندو (DNS MITM) يوضع في؟", options: ["atmosphere/hosts/", "Nintendo/", "switch/", "emuMMC/"], correct: 0, exp: "باسم default.txt." },
+                    { q: "الأداة المخصصة لاستخراج Prod.keys؟", options: ["Lockpick_RCM", "GoldHEN", "OPL", "PicoFlasher"], correct: 0, exp: "ضرورية لاستعادة الجهاز مستقبلاً." },
+                    { q: "أفضل مكان لحفظ نسخة NAND Backup؟", options: ["حذفها بعد دقيقة", "على حاسوب خارجي", "مشاركتها علناً", "داخل لعبة"], correct: 1, exp: "لا تنشرها لأنها تحمل هويتك." },
+                    { q: "لتلعب أونلاين بأمان بألعابك الأصلية ادخل على؟", options: ["SysNAND (نظيف)", "EmuNAND", "AutoRCM", "No SD"], correct: 0, exp: "مع بقاء التعديل محصوراً في EmuNAND." }
+                ]
+            },
+            {
+                id: 13, part: 2,
+                title: "تشخيص أعطال ما بعد التركيب (Troubleshooting)",
+                subtitle: "رموز أخطاء وميض LED في شريحة Picofly (الومضات القصيرة والطويلة)، ومشاكل الشاشة الزرقاء أو السوداء.",
+                safetyWarning: "افهم رمز الوميض أولاً قبل إعادة التسخين؛ التسخين العشوائي يفاقم الأعطال!",
+                sections: [
+                    { title: "1. مفسر ومضات LED في Picofly", icon: "💡", symptoms: "عدم إقلاع الشريحة أو تكرار الوميض الأصفر.", diagnosis: "استخدم نمط الومضات (طويلة = = ، قصيرة *) لتحديد المسار المقطوع.", repair: "راجع محاكي Picofly في تبويب المحاكيات لتحديد الخطأ بدقة.", verification: "ظهور ومضة خضراء/بيضاء سريعة وإقلاع الجهاز." }
+                ],
+                dtcTable: [
+                    { code: "* = (أصفر)", meaning: "مشكلة في DAT0", cause: "عدم اتصال أو ممانعة خاطئة" },
+                    { code: "= = (أصفر)", meaning: "مشكلة في CMD", cause: "تحقق من اتصال المقاومة والنقطة" },
+                    { code: "= * (أصفر)", meaning: "مشكلة في CLK", cause: "انقطاع المسار أو لحام بارد" },
+                    { code: "أخضر قصير", meaning: "نجاح الإقلاع", cause: "تم الـ Glitch بنجاح" }
+                ],
+                simType: "picoflyLed",
+                flashcards: [
+                    { q: "ماذا يعني الوميض الأصفر المتكرر في Picofly؟", a: "كود خطأ يحدد النقطة غير المتصلة (مثل DAT0 أو CMD أو CLK)." },
+                    { q: "ما السبب الأشهر للشاشة الزرقاء (Blue Screen) في Switch بعد اللحام؟", a: "مشكلة في مسار ذاكرة RAM أو المعالج أو ضغط زائد/تلف نقطة." },
+                    { q: "ماذا يعني عدم إضاءة LED في Picofly مطلقاً؟", a: "غياب تغذية 3.3V أو قصر على GND." },
+                    { q: "ماذا تعني الومضة الزرقاء ثم الخضراء السريعة؟", a: "الشريحة تقوم بالـ Glitch وتنجح في الإقلاع." }
+                ],
+                quiz: [
+                    { q: "رمز وميض أصفر (* =) في Picofly يشير عادة إلى؟", options: ["مشكلة DAT0", "بطارية فارغة", "نجاح الإقلاع", "عطل الصوت"], correct: 0, exp: "راجع النقطة وممانعتها." },
+                    { q: "رمز (= *) يشير عادة إلى؟", options: ["مشكلة CLK", "مشكلة SD", "عطل الشاشة", "نجاح التعديل"], correct: 0, exp: "مسار الكلوك يحتاج فحصاً." },
+                    { q: "إذا لم يضئ LED الشريحة نهائياً؟", options: ["افحص 3.3V و GND", "استبدل بطاقة SD", "أعد تشغيل الراوتر", "اضغط Vol+"], correct: 0, exp: "لا تصل تغذية للشريحة." },
+                    { q: "اللون الذي يدل على نجاح Glitch؟", options: ["الأخضر (ثم إيقاف)", "الأحمر المستمر", "الأصفر المستمر", "الأرجواني"], correct: 0, exp: "يدخل بعدها على No SD أو Hekate." },
+                    { q: "الخطوة الأولى عند رؤية شاشة سوداء بعد التعديل؟", options: ["قراءة وميض LED وفحص الممانعات", "إلقاء الجهاز", "وضع ماء", "شراء شاحن آخر"], correct: 0, exp: "التشخيص المنهجي يوفر الوقت واللوحة." }
+                ]
+            },
+            {
+                id: 14, part: 2,
+                title: "وسادات التبريد والاختبار الحراري بعد التعديل",
+                subtitle: "ضبط المعجون الحراري، فحص خطوط 3.3V و 1.8V، وضمان استقرار الإقلاع والأداء.",
+                safetyWarning: "لا تبالغ في شد براغي المشتت الحراري أو درع الـ APU لتجنب الضغط الزائد على شريحة Picofly.",
+                sections: [
+                    { title: "1. تجديد المعجون الحراري", icon: "❄️", symptoms: "ارتفاع صوت المروحة أو انطفاء حراري بعد التعديل.", diagnosis: "جفاف المعجون أثناء الفك واللحام.", repair: "تنظيف المعجون القديم بـ IPA 99% ووضع طبقة متساوية من معجون عالي الجودة.", verification: "حرارة مستقرة تحت 55°C-60°C أثناء اللعب." }
+                ],
+                dtcTable: [
+                    { code: "3.3V", meaning: "تغذية الشريحة", cause: "يجب أن تكون مستقرة بدون هبوط" },
+                    { code: "1.8V", meaning: "خطوط المنطق", cause: "خاصة بدوائر eMMC و الذاكرة" }
+                ],
+                simType: "diodeMode",
+                flashcards: [
+                    { q: "بماذا ننظف سطح معالج Switch قبل وضع المعجون الجديد؟", a: "بكحول IPA 99% وقطن لا يترك أليافاً." },
+                    { q: "أين تقع خطورة إهمال عزل الشريحة بدرع الـ APU؟", a: "ملامسة الشريحة للمعدن قد تسبب قصراً كهربائياً." },
+                    { q: "ما الجهد القياسي لخط تغذية شريحة Picofly؟", a: "3.3V DC." },
+                    { q: "ما هو المؤشر الحراري السليم لـ Switch تحت الحمل؟", a: "دوران مروحة هادئ وحرارة مستقرة حول 50-60°C." }
+                ],
+                quiz: [
+                    { q: "مادة تنظيف المعجون الحراري؟", options: ["IPA 99%", "الماء", "البنزين", "المناديل المبللة"], correct: 0, exp: "يتبخر سريعاً ولا يترك رواسب." },
+                    { q: "الجهد الرئيسي لتغذية شريحة Picofly؟", options: ["3.3V", "12V", "24V", "19V"], correct: 0, exp: "خط آمن ومناسب لـ RP2040." },
+                    { q: "خطر عدم وضع شريط عازل فوق الشريحة قبل إغلاق الدرع؟", options: ["قصر كهربائي (Short)", "بطء الألعاب", "تغير اللغة", "لا خطر"], correct: 0, exp: "يجب عزل كافة النقاط بـ Kapton." },
+                    { q: "علامة سلامة التبريد بعد الإغلاق؟", options: ["هدوء المروحة واستقرار الحرارة", "ارتفاع صوت المروحة فوراً", "رائحة احتراق", "انطفاء متكرر"], correct: 0, exp: "تأكد من تلامس المشتت." },
+                    { q: "شد البراغي على درع المعالج يكون؟", options: ["بالتدريج وبقوة متوازنة", "بأقصى قوة ممكنة", "تركها مفكوكة", "برغي واحد يكفي"], correct: 0, exp: "لمنع تقوس اللوحة." }
+                ]
+            },
+            {
+                id: 15, part: 2,
+                title: "بروتوكول الفحص النهائي والتسليم",
+                subtitle: "اختبار الإقلاع السليم، فحص البطارية والشحن، التحقق من عزل EmuNAND، وتوثيق التسليم.",
+                safetyWarning: "لا تسلّم أي جهاز للعميل قبل التحقق من عزل EmuNAND عن خوادم الشركة وتسليمه نسخة NAND Backup.",
+                sections: [
+                    { title: "1. قائمة التحقق للتسليم", icon: "✅", symptoms: "عودة العميل بسبب مشكلة بسيطة في الإعدادات.", diagnosis: "إهمال اختبار الشحن السريع، الصوت، أزرار Joy-Con، أو قراءة بطاقة SD.", repair: "إجراء فحص شامل لمدة 20-30 دقيقة وتوثيق الملاحظات.", verification: "اجتياز جميع بنود القائمة وتسليم دليل استخدام مبسط." }
+                ],
+                dtcTable: [
+                    { code: "PD Charge", meaning: "شحن USB-C", cause: "اختبر الشحن بالجهتين (Flip Cable)" },
+                    { code: "90DNS Test", meaning: "اختبار الحجب", cause: "تحقق من عدم وصول EmuNAND للخوادم" }
+                ],
+                simType: "sdCalc",
+                flashcards: [
+                    { q: "كيف تتأكد من سلامة منفذ الشحن USB-C قبل التسليم؟", a: "بتجربة الشاحن على الوجهين والتأكد من الشحن السريع." },
+                    { q: "ماذا تسلم للعميل مع الجهاز المعدل؟", a: "نسخة NAND Backup و Prod.keys وإرشادات التحديث الآمن." },
+                    { q: "ماذا تختبر في EmuNAND قبل التسليم؟", a: "رقم تسلسلي XAW00000000000 وتجربة الاتصال بالشبكة دون حظر." },
+                    { q: "كم مدة الاختبار الموصى بها بعد التعديل؟", a: "20 إلى 30 دقيقة مع عدة إعادات تشغيل للتأكد من ثبات الـ Glitch." }
+                ],
+                quiz: [
+                    { q: "إجراء مهم قبل تسليم Switch معدل؟", options: ["اختبار عدة إعادات تشغيل", "حذف Hekate", "تعطيل Exosphere", "مسح البطاقة"], correct: 0, exp: "للتأكد من استقرار سرعة الإقلاع." },
+                    { q: "اختبار منفذ الشحن USB-C بشكل سليم؟", options: ["وجه واحد يكفي", "اختباره على الوجهين", "لا يلزم", "إدخال قطعة معدنية"], correct: 1, exp: "لفحص خطوط البيانات والشحن على الجهتين." },
+                    { q: "أهم ملفات يجب تسليمها للعميل؟", options: ["NAND Backup و Prod.keys", "صور عشوائية", "لا شيء", "ملفات النظام القديمة"], correct: 0, exp: "لضمان حقه وسلامة جهازه مستقبلاً." },
+                    { q: "الرقم التسلسلي الذي يؤكد نجاح العزل في EmuNAND؟", options: ["XAW00000000000", "الرقم الحقيقي", "0001", "غير مهم"], correct: 0, exp: "دليل عمل Exosphere." },
+                    { q: "ما أهمية إرشاد العميل حول التحديثات؟", options: ["تجنب تعطل Atmosphere عند التحديث العشوائي", "غير مهمة", "لتقوية الواي فاي", "لتنظيف الشاشة"], correct: 0, exp: "يوفر الكثير من المشاكل بعد البيع." }
+                ]
+            }
+        ];
+
+        const STORAGE_KEY = 'haitham_modding_academy_v1';
+        let appState = { currentLessonId: 1, activeTab: 'summary', completedLessons: [], quizScores: {}, studentName: '', darkMode: false };
+        let deferredInstallPrompt = null, currentQuizAnswers = {};
+
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+        window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; showToast('✅ تم تثبيت التطبيق بنجاح!'); });
+
+        async function shareApp() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            if (navigator.share) {
+                try { await navigator.share({ title: 'أكاديمية المعرفة - تعديل أجهزة الألعاب', text: lesson.title, url: location.href }); return; } catch (e) {}
+            }
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = location.href;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('🔗 تم نسخ رابط التطبيق');
+            } catch (e) {}
+        }
+
+        async function installApp() {
+            if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; return; }
+            showToast('💡 استخدم قائمة المتصفح لاختيار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".');
+        }
+
+        function loadState() {
+            try { const s = localStorage.getItem(STORAGE_KEY); if (s) appState = { ...appState, ...JSON.parse(s) }; } catch (e) {}
+            document.documentElement.classList.toggle('dark', appState.darkMode);
+        }
+        function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {} updateProgressUI(); }
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg; box.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        function renderSidebar() {
+            const n1 = document.getElementById('nav-part-1'), n2 = document.getElementById('nav-part-2');
+            n1.innerHTML = ''; n2.innerHTML = '';
+            lessonsData.forEach(l => {
+                const active = l.id === appState.currentLessonId, done = appState.completedLessons.includes(l.id);
+                const b = document.createElement('button');
+                b.onclick = () => { appState.currentLessonId = l.id; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); closeMobileSidebar(); };
+                b.className = `w-full text-right p-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between gap-2 ${active ? 'bg-brand-600 text-white shadow-sm' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+                b.innerHTML = `<span class="truncate">${l.id}. ${l.title}</span>${done ? '<span>✓</span>' : ''}`;
+                (l.part === 1 ? n1 : n2).appendChild(b);
+            });
+        }
+
+        function updateProgressUI() {
+            const total = lessonsData.length, done = appState.completedLessons.length, pct = Math.round((done / total) * 100);
+            document.getElementById('progress-text').textContent = `${pct}% (${done}/${total})`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        function renderLesson() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            const isCompleted = appState.completedLessons.includes(lesson.id);
+            document.getElementById('lesson-badge').textContent = `الدرس ${lesson.id} من ${lessonsData.length}`;
+            document.getElementById('lesson-part-badge').textContent = lesson.part === 1 ? 'القسم الأول' : 'القسم الثاني';
+            document.getElementById('lesson-title').textContent = lesson.title;
+            document.getElementById('lesson-subtitle').textContent = lesson.subtitle;
+            document.getElementById('lesson-status-badge').classList.toggle('hidden', !isCompleted);
+
+            const btn = document.getElementById('complete-lesson-btn');
+            btn.className = isCompleted
+                ? 'px-4 py-2.5 rounded-2xl font-bold text-sm bg-emerald-600 text-white'
+                : 'px-4 py-2.5 rounded-2xl font-bold text-sm bg-slate-100 dark:bg-slate-800';
+            btn.textContent = isCompleted ? '✓ تم إكمال الدرس' : '○ تحديد كمكتمل';
+
+            document.getElementById('prev-lesson-btn').disabled = lesson.id === 1;
+            document.getElementById('next-lesson-btn').disabled = lesson.id === lessonsData.length;
+
+            ['summary', 'sim', 'flashcards', 'quiz'].forEach(t => {
+                document.getElementById(`tab-${t}`).className = `tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold transition ${t === appState.activeTab ? 'bg-brand-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700'}`;
+            });
+
+            const c = document.getElementById('tab-content');
+            if (appState.activeTab === 'summary') renderSummaryTab(lesson, c);
+            else if (appState.activeTab === 'sim') renderSimTab(lesson, c);
+            else if (appState.activeTab === 'flashcards') renderFlashcardsTab(lesson, c);
+            else renderQuizTab(lesson, c);
+        }
+
+        function switchTab(t) { appState.activeTab = t; saveState(); renderLesson(); }
+        function toggleLessonComplete() {
+            const id = appState.currentLessonId;
+            appState.completedLessons = appState.completedLessons.includes(id)
+                ? appState.completedLessons.filter(x => x !== id)
+                : [...appState.completedLessons, id];
+            saveState(); renderSidebar(); renderLesson();
+        }
+        function navigateLesson(d) {
+            const n = appState.currentLessonId + d;
+            if (n >= 1 && n <= lessonsData.length) { appState.currentLessonId = n; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); scrollTo({ top: 0, behavior: 'smooth' }); }
+        }
+
+        function renderSummaryTab(lesson, c) {
+            c.innerHTML = `
+                <div class="p-4 rounded-3xl bg-amber-50 dark:bg-amber-950/40 border border-amber-400/60 text-xs sm:text-sm font-semibold">⚠️ ${lesson.safetyWarning}</div>
+                ${lesson.sections.map(s => `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+                        <h4 class="font-extrabold text-base sm:text-lg">${s.icon} ${s.title}</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                            <div class="p-3.5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30"><strong>التحدي/الأعراض:</strong> ${s.symptoms}</div>
+                            <div class="p-3.5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30"><strong>التشخيص/المبدأ:</strong> ${s.diagnosis}</div>
+                            <div class="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30"><strong>الطريقة/الإصلاح:</strong> ${s.repair}</div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-emerald-700 dark:text-emerald-300 font-bold">✅ التحقق: ${s.verification}</p>
+                    </div>
+                `).join('')}
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+                    <table class="w-full text-right text-xs sm:text-sm">
+                        <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-3">المصطلح / الكود</th><th class="p-3">المعنى / النوع</th><th class="p-3">الملاحظة الهندسية</th></tr></thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                            ${(lesson.dtcTable || []).map(r => `<tr><td class="p-3 font-mono font-black text-brand-600 dark:text-brand-400">${r.code}</td><td class="p-3 font-bold">${r.meaning}</td><td class="p-3">${r.cause}</td></tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
+        }
+
+        // ==================== المحاكيات التفاعلية الأربعة ====================
+        function renderSimTab(lesson, c) {
+            if (lesson.simType === 'compatibility') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">🔍 محاكي فحص توافق تعديل الأجهزة (Compatibility Checker)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر الجهاز والموديل أو الإصدار لمعرفة نوع التعديل الأنسب (Softmod أو Modchip) والأدوات المطلوبة.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <select id="compat-console" onchange="updateCompatModels()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                            <option value="ps2">PlayStation 2</option>
+                            <option value="ps3">PlayStation 3</option>
+                            <option value="ps4">PlayStation 4</option>
+                            <option value="xbox360">Xbox 360</option>
+                            <option value="switch">Nintendo Switch</option>
+                        </select>
+                        <select id="compat-model" onchange="showCompatResult()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm"></select>
+                    </div>
+                    <div id="compat-result" class="p-5 rounded-2xl bg-brand-50 dark:bg-brand-950/30 border border-brand-200 dark:border-brand-800 space-y-2 text-sm"></div>
+                </div>`;
+                updateCompatModels();
+                return;
+            }
+
+            if (lesson.simType === 'picoflyLed') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">💡 محاكي ومفسر ومضات LED في شريحة Picofly (RP2040)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر لون ونمط الوميض لتحديد العطل وطريقة الإصلاح فوراً.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <div id="led-bulb" class="w-14 h-14 rounded-full bg-amber-400 shadow-lg shadow-amber-400/50 led-pulse shrink-0 border-4 border-white dark:border-slate-800"></div>
+                        <select id="led-pattern" onchange="updateLedSim()" class="flex-1 min-w-[220px] p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                            <option value="green">أخضر قصير (ومضة واحدة ثم ينطفئ)</option>
+                            <option value="yellow_short_long" selected>أصفر: * = (قصيرة ثم طويلة)</option>
+                            <option value="yellow_long_long">أصفر: = = (طويلتان)</option>
+                            <option value="yellow_long_short">أصفر: = * (طويلة ثم قصيرة)</option>
+                            <option value="yellow_long_short_short">أصفر: = * * (طويلة ثم قصيرتان)</option>
+                            <option value="blue_infinite">أزرق مستمر / لا يتوقف</option>
+                            <option value="off">لا يوجد ضوء نهائياً (Off)</option>
+                        </select>
+                    </div>
+                    <div id="led-result" class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1 text-sm"></div>
+                </div>`;
+                updateLedSim();
+                return;
+            }
+
+            if (lesson.simType === 'diodeMode') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">📏 محاكي فحص الممانعات (Diode Mode) لـ Switch OLED & Lite</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">ضع المجس الأحمر على الأرضي (GND) والأسود على النقطة المحددة ثم قارن القراءة.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <select id="diode-point" onchange="updateDiodeSim()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                            <option value="DAT0">DAT0</option>
+                            <option value="CLK">CLK</option>
+                            <option value="CMD">CMD</option>
+                            <option value="RST">RST</option>
+                            <option value="3V3">3.3V</option>
+                        </select>
+                        <select id="diode-state" onchange="updateDiodeSim()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                            <option value="ok">قراءة طبيعية (سليم)</option>
+                            <option value="ol">قراءة OL (قطع / عدم تلامس)</option>
+                            <option value="short">قراءة 0.000V (قصر صريح Short)</option>
+                        </select>
+                    </div>
+                    <div id="diode-out" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                    <div id="diode-note" class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-bold"></div>
+                </div>`;
+                updateDiodeSim();
+                return;
+            }
+
+            // sdCalc
+            c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                <div>
+                    <h3 class="font-black text-lg">💾 حاسبة تقسيم بطاقة MicroSD لـ EmuMMC (Hekate / Atmosphere)</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">احسب المساحة المتبقية للألعاب والـ Homebrew بعد خصم قسم EmuMMC المعزول.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <select id="sd-size" onchange="calcSdSplit()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="128">128 GB MicroSD</option>
+                        <option value="256" selected>256 GB MicroSD</option>
+                        <option value="512">512 GB MicroSD</option>
+                        <option value="1024">1 TB MicroSD</option>
+                    </select>
+                    <select id="sd-console" onchange="calcSdSplit()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="32" selected>Switch V1 / V2 / Lite (32GB EmuMMC)</option>
+                        <option value="64">Switch OLED (64GB EmuMMC)</option>
+                    </select>
+                </div>
+                <div id="sd-out" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-xs sm:text-sm font-semibold">
+                    📌 تأكد من تهيئة القسم الأساسي للبطاقة بصيغة <strong>FAT32</strong> (موصى به جداً لمنع فساد الملفات مع Atmosphere).
+                </div>
+            </div>`;
+            calcSdSplit();
+        }
+
+        const compatData = {
+            ps2: [
+                { k: "fat", n: "PS2 Fat (SCPH-3000x - 5000x)", t: "Softmod / HDD", d: "FreeMcBoot (FMCB) + OPL عبر القرص الصلب الداخلي (أفضل أداء) أو MechaPwn (5000x)." },
+                { k: "slim7", n: "PS2 Slim (SCPH-7000x - 7900x)", t: "Softmod", d: "FreeMcBoot (FMCB) + OPL عبر الشبكة SMB أو MX4SIO أو USB." },
+                { k: "slim9", n: "PS2 Slim (SCPH-9000x)", t: "Softmod / Modchip", d: "Fortuna أو FunTuna (FMCB لا يعمل) أو شريحة Modbo 5.0." }
+            ],
+            ps3: [
+                { k: "fat", n: "PS3 Fat / Slim 20xx & 21xx", t: "CFW (دائم)", d: "متوافق مع CFW (Evilnat) عبر أداة PS3 Toolset (bgtoolset)." },
+                { k: "s25", n: "PS3 Slim 25xx", t: "افحص MinVerChk", d: "إذا كان أقل إصدار مصنعي ≤ 3.56 يقبل CFW، وإلا يقبل PS3HEN فقط." },
+                { k: "s3040", n: "PS3 Slim 30xx & Super Slim 40xx", t: "HEN فقط", d: "PS3HEN عبر HFW فقط — تحذير: تثبيت CFW يسبب Brick!" }
+            ],
+            ps4: [
+                { k: "fw505", n: "PS4 Firmware 5.05 / 6.72", t: "Softmod (WebKit)", d: "GoldHEN مستقر جداً عبر المتصفح فقط دون USB." },
+                { k: "fw900", n: "PS4 Firmware 9.00", t: "Softmod (WebKit + USB)", d: "GoldHEN عبر ثغرة WebKit وفلاشة USB صغيرة (exfathax)." },
+                { k: "fw1100", n: "PS4 Firmware 11.00", t: "Softmod (PPPwn)", d: "GoldHEN عبر كابل Ethernet من كمبيوتر أو جهاز Luckfox." }
+            ],
+            xbox360: [
+                { k: "phat", n: "Xbox 360 Phat (Jasper / Falcon)", t: "Modchip (RGH3 / RGH1.2)", d: "RGH3 بسلكين ومقاومة 22kΩ أو RGH1.2 باستخدام PicoFlasher." },
+                { k: "trinity", n: "Xbox 360 Slim (Trinity)", t: "Modchip (RGH3)", d: "RGH3 (مقاومة 3kΩ-10kΩ) إقلاع فوري وممتاز." },
+                { k: "corona", n: "Xbox 360 Slim / E (Corona)", t: "Modchip (RGH3)", d: "RGH3 (قد تحتاج Postfix Adapter في v3-v6)." }
+            ],
+            switch: [
+                { k: "v1u", n: "Switch V1 (Unpatched)", t: "Softmod (RCM)", d: "Fusée Gelée عبر RCM Jig و Payload Injector -> Hekate + Atmosphere." },
+                { k: "v2lite", n: "Switch V2 (Mariko) / Lite", t: "Modchip (Picofly)", d: "تركيب شريحة Picofly RP2040 + لحام Flex Cable ونقاط CLK/CMD/DAT0/RST." },
+                { k: "oled", n: "Switch OLED", t: "Modchip (Picofly)", d: "شريحة Picofly RP2040 + طريقة Kamikaze أو DAT0 Adapter و UV Mask." }
+            ]
+        };
+
+        function updateCompatModels() {
+            const con = document.getElementById('compat-console').value;
+            const modSel = document.getElementById('compat-model');
+            modSel.innerHTML = compatData[con].map(m => `<option value="${m.k}">${m.n}</option>`).join('');
+            showCompatResult();
+        }
+        function showCompatResult() {
+            const con = document.getElementById('compat-console').value;
+            const mk = document.getElementById('compat-model').value;
+            const item = compatData[con].find(x => x.k === mk);
+            document.getElementById('compat-result').innerHTML = `
+                <span class="inline-block px-3 py-1 rounded-full bg-brand-600 text-white text-xs font-bold mb-1">${item.t}</span>
+                <p class="font-extrabold text-base">${item.n}</p>
+                <p class="text-slate-700 dark:text-slate-300 font-semibold">${item.d}</p>
+            `;
+        }
+
+        function updateLedSim() {
+            const p = document.getElementById('led-pattern').value;
+            const bulb = document.getElementById('led-bulb');
+            const out = document.getElementById('led-result');
+            const map = {
+                green: { c: 'bg-emerald-500 shadow-emerald-500/60', t: 'نجاح الإقلاع (Success)', d: 'الشريحة قامت بتنفيذ الـ Glitch بنجاح وستقلع الآن إلى شعار No SD أو Hekate.' },
+                yellow_short_long: { c: 'bg-amber-400 shadow-amber-400/60', t: 'خطأ (* =): مشكلة في DAT0', d: 'لا يوجد اتصال سليم بنقطة DAT0. افحص محول DAT0 أو لحام Kamikaze وقس الممانعة.' },
+                yellow_long_long: { c: 'bg-amber-400 shadow-amber-400/60', t: 'خطأ (= =): مشكلة في CMD', d: 'خط CMD مقطوع أو به مقاومة عالية. تحقق من اللحام والنقطة تحت المجهر.' },
+                yellow_long_short: { c: 'bg-amber-400 shadow-amber-400/60', t: 'خطأ (= *): مشكلة في CLK', d: 'انقطاع أو لحام بارد في مسار CLK. قد لا يقلع الجهاز أصلاً حتى إصلاحها.' },
+                yellow_long_short_short: { c: 'bg-amber-400 shadow-amber-400/60', t: 'خطأ (= * *): خطأ قراءة eMMC', d: 'الشريحة لا تستطيع التحدث مع eMMC. تحقق من سلامة DAT0 و CMD و CLK معاً.' },
+                blue_infinite: { c: 'bg-sky-500 shadow-sky-500/60', t: 'أزرق مستمر: جاري محاولة Glitch', d: 'إذا لم يتوقف الأزرق فهناك مشكلة في نقاط SP1/SP2 فوق المعالج أو الـ Flex Cable.' },
+                off: { c: 'bg-slate-600 shadow-none', t: 'LED مطفأ تماماً', d: 'لا تصل تغذية 3.3V للشريحة أو يوجد قصر (Short) على GND.' }
+            };
+            const cur = map[p];
+            bulb.className = `w-14 h-14 rounded-full ${cur.c} shadow-lg shrink-0 border-4 border-white dark:border-slate-800 ${p === 'off' ? '' : 'led-pulse'}`;
+            out.innerHTML = `<p class="font-black text-base text-brand-700 dark:text-brand-400">${cur.t}</p><p class="font-semibold text-slate-700 dark:text-slate-300">${cur.d}</p>`;
+        }
+
+        function updateDiodeSim() {
+            const pt = document.getElementById('diode-point').value;
+            const st = document.getElementById('diode-state').value;
+            const ref = { DAT0: '0.500 - 0.850 V', CLK: '0.500 - 0.850 V', CMD: '0.500 - 0.850 V', RST: '0.500 - 0.850 V', '3V3': '0.600 - 0.900 V' };
+            const val = st === 'ok' ? '0.680 V' : (st === 'ol' ? 'OL (مفتوح)' : '0.000 V');
+            const cls = st === 'ok' ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-400 text-emerald-700 dark:text-emerald-300' : 'bg-rose-50 dark:bg-rose-950/30 border-rose-400 text-rose-700 dark:text-rose-300';
+            document.getElementById('diode-out').innerHTML = `
+                <div class="p-4 rounded-2xl border-2 text-center bg-slate-50 dark:bg-slate-800 border-slate-300 dark:border-slate-700">
+                    <p class="text-xs font-bold text-slate-500">القيمة المرجعية الطبيعية (${pt})</p>
+                    <p class="font-mono text-lg font-black mt-1">${ref[pt]}</p>
+                </div>
+                <div class="p-4 rounded-2xl border-2 text-center ${cls}">
+                    <p class="text-xs font-bold">قراءة جهازك الحالية</p>
+                    <p class="font-mono text-lg font-black mt-1">${val}</p>
+                </div>`;
+            document.getElementById('diode-note').textContent = st === 'ok'
+                ? '✅ القراءة ضمن النطاق السليم. يمكنك المتابعة بأمان.'
+                : (st === 'ol' ? '⚠️ هناك انقطاع أو عدم تلامس. أعد تثبيت السلك أو المحول.' : '🔥 قصر صريح (Short) مع الأرضي! لا توصل البطارية حتى إزالة القصر.');
+        }
+
+        function calcSdSplit() {
+            const total = parseInt(document.getElementById('sd-size').value, 10);
+            const emu = parseInt(document.getElementById('sd-console').value, 10);
+            const real = Math.round(total * 0.931);
+            const games = Math.max(0, real - emu - 2);
+            document.getElementById('sd-out').innerHTML = `
+                <div class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/30 border border-brand-300 text-center">
+                    <p class="text-xs font-bold text-slate-500">السعة الفعلية للبطاقة</p>
+                    <p class="font-mono text-xl font-black text-brand-700 dark:text-brand-400 mt-1">~${real} GB</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 text-center">
+                    <p class="text-xs font-bold text-slate-500">مساحة قسم EmuMMC</p>
+                    <p class="font-mono text-xl font-black text-amber-700 dark:text-amber-400 mt-1">${emu} GB</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 text-center">
+                    <p class="text-xs font-bold text-slate-500">المساحة المتاحة للألعاب</p>
+                    <p class="font-mono text-xl font-black text-emerald-700 dark:text-emerald-400 mt-1">~${games} GB</p>
+                </div>`;
+        }
+
+        function renderFlashcardsTab(lesson, c) {
+            c.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">انقر على أي بطاقة لعرض الإجابة</p>
+                    <span class="px-3 py-1 rounded-full text-xs font-black bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-300">${lesson.flashcards.length} بطاقات تعليمية</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">${lesson.flashcards.map((fc, i) => `
+                <div onclick="this.querySelector('.fc-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-48 cursor-pointer">
+                    <div class="fc-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+                        <div class="absolute inset-0 backface-hidden rounded-3xl p-6 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-center font-extrabold">س${i+1}: ${fc.q}</div>
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl p-6 bg-gradient-to-br from-brand-600 to-violet-700 text-white flex items-center justify-center text-center font-bold">${fc.a}</div>
+                    </div>
+                </div>`).join('')}</div>`;
+        }
+
+        function renderQuizTab(lesson, c) {
+            currentQuizAnswers = {};
+            c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                ${lesson.quiz.map((q, qi) => `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2">
+                    <p class="font-extrabold">${qi+1}. ${q.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.options.map((o, oi) => `<button onclick="selOpt(${qi},${oi})" class="q-opt-${qi} p-3 rounded-xl text-right text-xs sm:text-sm bg-white dark:bg-slate-900 border">${o}</button>`).join('')}</div>
+                    <div id="exp-${qi}" class="hidden text-xs sm:text-sm font-bold pt-1"></div>
+                </div>`).join('')}
+                <button onclick="submitQuiz(${lesson.id})" class="px-6 py-3 rounded-2xl bg-brand-600 text-white font-extrabold text-sm">✓ تصحيح الاختبار</button>
+                <div id="quiz-final-result" class="font-black"></div>
+            </div>`;
+        }
+        function selOpt(qi, oi) {
+            currentQuizAnswers[qi] = oi;
+            document.querySelectorAll(`.q-opt-${qi}`).forEach((b, i) => b.className = `q-opt-${qi} p-3 rounded-xl text-right text-xs sm:text-sm border ${i === oi ? 'bg-brand-600 text-white border-brand-600' : 'bg-white dark:bg-slate-900'}`);
+        }
+        function submitQuiz(id) {
+            const l = lessonsData.find(x => x.id === id);
+            if (Object.keys(currentQuizAnswers).length < l.quiz.length) return showToast('⚠️ أجب عن جميع الأسئلة أولاً');
+            let score = 0;
+            l.quiz.forEach((q, qi) => {
+                const ok = currentQuizAnswers[qi] === q.correct; if (ok) score++;
+                const exp = document.getElementById(`exp-${qi}`); exp.classList.remove('hidden');
+                exp.textContent = (ok ? '✅ ' : '❌ ') + q.exp;
+            });
+            appState.quizScores[id] = Math.max(score, appState.quizScores[id] || 0);
+            if (score >= 3 && !appState.completedLessons.includes(id)) appState.completedLessons.push(id);
+            saveState(); renderSidebar();
+            document.getElementById('quiz-final-result').textContent = `النتيجة: ${score} / ${l.quiz.length}`;
+        }
+
+        document.getElementById('global-search').addEventListener('input', e => {
+            const q = e.target.value.trim().toLowerCase(), box = document.getElementById('search-results');
+            if (!q) return box.classList.add('hidden');
+            const m = lessonsData.filter(l => (l.title + l.subtitle).toLowerCase().includes(q));
+            box.innerHTML = m.length ? m.map(x => `<button onclick="jumpLesson(${x.id})" class="w-full text-right p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 block text-xs font-bold">${x.id}. ${x.title}</button>`).join('') : '<p class="p-2 text-xs text-center">لا نتائج</p>';
+            box.classList.remove('hidden');
+        });
+        function jumpLesson(id) { document.getElementById('search-results').classList.add('hidden'); appState.currentLessonId = id; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); }
+
+        function openCertificateModal() {
+            document.getElementById('cert-progress').textContent = `${Math.round((appState.completedLessons.length / lessonsData.length) * 100)}%`;
+            document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ar-EG');
+            const inp = document.getElementById('student-name-input'); inp.value = appState.studentName || '';
+            inp.oninput = e => { appState.studentName = e.target.value; saveState(); };
+            document.getElementById('certificate-modal').classList.remove('hidden'); document.getElementById('certificate-modal').classList.add('flex');
+        }
+        function closeCertificateModal() { document.getElementById('certificate-modal').classList.add('hidden'); document.getElementById('certificate-modal').classList.remove('flex'); }
+
+        document.getElementById('theme-toggle').addEventListener('click', () => { appState.darkMode = !appState.darkMode; saveState(); document.documentElement.classList.toggle('dark', appState.darkMode); });
+        const sidebar = document.getElementById('sidebar'), overlay = document.getElementById('sidebar-overlay');
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => { sidebar.classList.toggle('translate-x-full'); overlay.classList.toggle('hidden'); });
+        function closeMobileSidebar() { sidebar.classList.add('translate-x-full'); overlay.classList.add('hidden'); }
+        overlay.addEventListener('click', closeMobileSidebar);
+        function resetProgress() { localStorage.removeItem(STORAGE_KEY); appState.completedLessons = []; appState.quizScores = {}; appState.currentLessonId = 1; saveState(); renderSidebar(); renderLesson(); showToast('تمت إعادة التعيين'); }
+
+        window.onload = () => { loadState(); updateProgressUI(); renderSidebar(); renderLesson(); };
+    </script>
+</body>
+</html>
