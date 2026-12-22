@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية المعرفة لصيانة يد التحكم لـ Xbox بكافة إصداراتها</title>
+
+    <!-- كود تحسين محركات البحث (SEO) -->
+    <meta name="description" content="منصة تعليمية وتفاعلية متكاملة لصيانة وتشخيص وإصلاح أيادي التحكم لـ Xbox بكافة إصداراتها (360, 1537, 1697, 1708, 1914, Elite 1698, Elite 2 1797) تشمل 15 وحدة، محاكيات، بطاقات تعليمية، اختبارات، وشهادة إتمام.">
+    <meta name="keywords" content="صيانة يد Xbox, إصلاح يد Xbox Series, Stick Drift, Hall Effect, TMR, ALPS, Model 1537, 1697, 1708, 1914, Elite 1698, Elite 1797, LB RB, USB-C">
+    <meta name="author" content="هيثم زيدان">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#107C10">
+
+    <!-- Tailwind CSS + الخطوط + الأيقونات -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Cairo', 'Tajawal', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4', 100: '#dcfce7', 500: '#22c55e',
+                            600: '#107C10', 700: '#0e6b0e', 800: '#0b530b', 900: '#073b07'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', 'Tajawal', sans-serif; scroll-behavior: smooth; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-modal, #certificate-modal * { visibility: visible; }
+            #certificate-modal { position: fixed; inset: 0; background: white !important; padding: 0 !important; }
+            .no-print { display: none !important; }
+        }
+        .support-section { background: linear-gradient(to left, #f0fdf4, #ecfdf5, #f8fafc); border-top: 1px solid #e2e8f0; }
+        .dark .support-section { background: linear-gradient(to left, #052e16, #0f172a, #020617); border-top-color: #1e293b; }
+        .support-card { background-color: rgba(255,255,255,0.95); border: 1px solid rgba(187,247,208,0.8); border-radius: 1.5rem; }
+        .dark .support-card { background-color: rgba(15,23,42,0.9); border-color: rgba(51,65,85,0.8); }
+        .support-heart-icon { width: 48px; height: 48px; border-radius: 1rem; background: linear-gradient(135deg, #22c55e, #107C10); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+        .btn-patreon { background: linear-gradient(to left, #ff424d, #e63946); color: #fff !important; border-radius: 1rem; padding: 0.85rem 1.5rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800" aria-label="القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-600 to-emerald-800 text-white flex items-center justify-center shrink-0">
+                    <i class="fa-brands fa-xbox text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">أكاديمية المعرفة</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">صيانة يد التحكم لـ Xbox بكافة إصداراتها</p>
+                </div>
+            </div>
+
+            <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+                <input type="text" id="global-search" placeholder="ابحث في الدروس، الموديلات (1537, 1708, 1914, 1797)، أو Hall Effect..." class="w-full pr-10 pl-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <div id="search-results" class="hidden absolute top-full mt-2 w-full bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 max-h-80 overflow-y-auto z-50 p-2"></div>
+            </div>
+
+            <div class="flex items-center gap-2 order-2 md:order-3">
+                <div class="hidden xl:flex flex-col items-end min-w-[135px]">
+                    <div class="flex items-center justify-between w-full text-xs font-bold mb-1">
+                        <span>التقدم العام</span>
+                        <span id="progress-text" class="text-brand-600 dark:text-brand-500">0% (0/15)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-emerald-400 to-brand-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <button onclick="shareApp()" class="px-3 py-2 rounded-xl bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-share-nodes"></i><span class="hidden sm:inline">مشاركة</span></button>
+                <button onclick="installApp()" class="px-3 py-2 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-download"></i><span class="hidden sm:inline">تثبيت</span></button>
+                <button onclick="openCertificateModal()" class="px-3 py-2 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-award"></i><span class="hidden md:inline">الشهادة</span></button>
+                <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800" title="الوضع الليلي/النهاري">
+                    <i class="fa-solid fa-moon dark:hidden"></i><i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-[1600px] mx-auto w-full px-3 sm:px-6 pt-3">
+        <a href="https://electronics.haythamzeidan.workers.dev/" class="inline-flex items-center gap-2 text-xs font-bold text-brand-700 dark:text-brand-500 hover:underline">
+            <i class="bi bi-arrow-right-circle-fill text-sm"></i><span>العودة إلى الصفحة الرئيسية</span>
+        </a>
+    </div>
+
+    <!-- المحتوى الرئيسي والقائمة الجانبية -->
+    <div class="flex-1 max-w-[1600px] w-full mx-auto flex relative">
+        <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+        <aside id="sidebar" class="fixed lg:sticky top-[65px] right-0 z-30 w-80 h-[calc(100vh-65px)] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 overflow-y-auto transition-transform duration-300 translate-x-full lg:translate-x-0 shrink-0 flex flex-col justify-between">
+            <div class="p-4 space-y-6">
+                <div>
+                    <h2 class="text-xs font-extrabold text-brand-700 dark:text-brand-500 mb-2.5 px-2">القسم الأول: الأساسيات والفحص والأعطال الشائعة</h2>
+                    <nav id="nav-part-1" class="space-y-1.5"></nav>
+                </div>
+                <div>
+                    <h2 class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 mb-2.5 pt-2 border-t border-slate-200 dark:border-slate-800 px-2">القسم الثاني: الأعطال المتقدمة، الأنالوج والـ Elite</h2>
+                    <nav id="nav-part-2" class="space-y-1.5"></nav>
+                </div>
+            </div>
+            <div class="p-4 m-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-xs space-y-1">
+                <p class="font-bold">إعداد: فني مهندس/ هيثم زيدان</p>
+                <p class="text-slate-500 dark:text-slate-400">طولكرم - فلسطين • جوال: 0599827982</p>
+                <button onclick="resetProgress()" class="mt-2 text-[11px] text-rose-600 dark:text-rose-400 hover:underline font-semibold">إعادة تعيين التقدم المحفوظ</button>
+            </div>
+        </aside>
+
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div class="space-y-2 max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="lesson-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-500">الدرس 1 من 15</span>
+                            <span id="lesson-part-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800">القسم الأول</span>
+                            <span id="lesson-status-badge" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">✓ مكتمل</span>
+                        </div>
+                        <h2 id="lesson-title" class="text-xl sm:text-2xl lg:text-3xl font-black"></h2>
+                        <p id="lesson-subtitle" class="text-sm sm:text-base text-slate-600 dark:text-slate-400"></p>
+                    </div>
+                    <button id="complete-lesson-btn" onclick="toggleLessonComplete()" class="px-4 py-2.5 rounded-2xl font-bold text-sm transition flex items-center gap-2 shrink-0"></button>
+                </div>
+
+                <!-- التبويبات الأربعة -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+                    <button onclick="switchTab('summary')" id="tab-summary" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">📖 الملخص التفاعلي</button>
+                    <button onclick="switchTab('sim')" id="tab-sim" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🔬 الرسوم والمحاكيات</button>
+                    <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🗂️ البطاقات التعليمية</button>
+                    <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🎯 الاختبار القصير</button>
+                </div>
+            </div>
+
+            <div id="tab-content" class="space-y-6"></div>
+
+            <div class="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <button id="prev-lesson-btn" onclick="navigateLesson(-1)" class="px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold text-sm disabled:opacity-40">→ الدرس السابق</button>
+                <button id="next-lesson-btn" onclick="navigateLesson(1)" class="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm disabled:opacity-40">الدرس التالي ←</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- نافذة الشهادة القابلة للطباعة -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 bg-slate-900/75 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white text-slate-900 max-w-3xl w-full rounded-3xl p-6 sm:p-10 shadow-2xl border-8 border-double border-brand-600 relative my-auto text-center space-y-4">
+            <button onclick="closeCertificateModal()" class="no-print absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 font-bold">✕</button>
+            <i class="fa-brands fa-xbox text-5xl text-brand-600"></i>
+            <p class="text-sm font-bold text-brand-700">أكاديمية المعرفة لصيانة يد التحكم لـ Xbox</p>
+            <h2 class="text-3xl font-black">شهادة إتمام دورة تدريبية متخصصة</h2>
+            <input type="text" id="student-name-input" placeholder="اكتب اسمك الكامل هنا للطباعة..." class="max-w-md w-full text-center text-xl font-black text-brand-700 border-b-2 border-dashed border-brand-500 focus:outline-none py-1 bg-transparent">
+            <p class="text-sm text-slate-700 max-w-2xl mx-auto">قد أتم بنجاح البرنامج التدريبي في صيانة وإصلاح أيادي التحكم لـ Xbox بكافة إصداراتها (360 / 1537 / 1697 / 1708 / 1914 / Elite 1698 / Elite 2 1797).</p>
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t text-xs sm:text-sm">
+                <div><p class="text-slate-500">نسبة الإنجاز</p><p id="cert-progress" class="font-black text-brand-600 text-base">0%</p></div>
+                <div><p class="text-slate-500">إشراف واعتماد</p><p class="font-black">م. هيثم زيدان</p></div>
+                <div><p class="text-slate-500">تاريخ الإصدار</p><p id="cert-date" class="font-bold"></p></div>
+            </div>
+            <div class="no-print pt-4 flex justify-center gap-3">
+                <button onclick="window.print()" class="px-6 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm">🖨️ طباعة / حفظ PDF</button>
+                <button onclick="closeCertificateModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 font-bold text-sm">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl text-sm font-semibold"></div>
+
+    <!-- قسم الدعم -->
+    <section class="support-section py-4 px-3 sm:px-6">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="support-card p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="support-heart-icon"><i class="fa-solid fa-heart"></i></div>
+                    <p class="font-bold text-sm">إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد:</p>
+                </div>
+                <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                    <i class="fa-brands fa-patreon text-lg"></i><span>ادعم المحتوى على Patreon</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="no-print bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="text-center sm:text-right space-y-1">
+                <p class="font-extrabold">أكاديمية المعرفة لصيانة يد التحكم لـ Xbox بكافة إصداراتها</p>
+                <p class="text-slate-500 dark:text-slate-400">جميع الحقوق محفوظة © <span id="footer-year">2026</span> — تطوير وتصميم: <strong>هيثم زيدان</strong></p>
+            </div>
+            <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white font-bold">
+                <i class="fa-brands fa-github text-lg"></i><span>GitHub • wazefapress</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        const lessonsData = [
+            {
+                id: 1, part: 1,
+                title: "الفروق المعمارية بين كافة إصدارات يد التحكم Xbox",
+                subtitle: "مقارنة شاملة بين Xbox 360 و 1537 و 1697 و 1708 و 1914 و Elite 1698 و Elite 2 1797.",
+                safetyWarning: "تنبيه: تختلف أماكن البراغي ومقاسات التبويب (LB/RB) ومنفذ الشحن (Micro-USB مقابل USB-C) بين الإصدارات؛ تأكد دائماً من رقم الموديل أسفل ملصق البطارية قبل طلب قطع الغيار.",
+                sections: [
+                    { title: "1. Xbox 360 (السلكية واللاسلكية)", icon: "🎮", symptoms: "لوحة أم واحدة سميكة، بطارية AA في حافظة خلفية منفصلة.", diagnosis: "تستخدم براغي Torx T8 Security، مع زناد بمقاومة متغيرة (Potentiometer) وليس Hall Effect.", repair: "أعطال شائعة في عصي الأنالوج وحافظة البطارية.", verification: "تأكد من عدم وجود أكسدة على نوابض البطارية." },
+                    { title: "2. Xbox One (1537 / 1697 / 1708)", icon: "📦", symptoms: "1537 (2013): بدون منفذ 3.5mm. 1697 (2015): إضافة 3.5mm وتحسين LB/RB. 1708 (2016): بلوتوث وواجهة أمامية قطعة واحدة.", diagnosis: "جميعها تعمل ببطاريات AA ومنفذ Micro-USB، وتتكون من لوحتين (Mainboard و Daughterboard).", repair: "عدم الخلط بين أزرار LB/RB لموديل 1537/1697 وموديل 1708.", verification: "مطابقة الرقم المرجعي 1537 أو 1697 أو 1708." },
+                    { title: "3. Xbox Series X|S (1914) و Elite (1698 / 1797)", icon: "✨", symptoms: "1914 (2020+): USB-C، زر Share، D-Pad هجين، و BLE. Elite 1698: أذرع خلفية معدنية. Elite 2 (1797): بطارية مدمجة، USB-C، شد عصي قابل للتعديل.", diagnosis: "يدعم كل من 1914 و 1797 أداة معايرة الأنالوج الرسمية في تطبيق Xbox Accessories.", repair: "الحذر من الكيبل الشريطي في Elite 2 ومنفذ USB-C الدقيق.", verification: "التحقق من رقم الموديل داخل حيز البطارية أو أسفل اليد." }
+                ],
+                dtcTable: [
+                    { code: "1537 / 1697", meaning: "Xbox One Original / Rev 1", cause: "Micro-USB • بدون بلوتوث • 1697 أضاف منفذ 3.5mm" },
+                    { code: "1708", meaning: "Xbox One S Rev 2", cause: "Micro-USB • بلوتوث • واجهة أمامية قطعة واحدة" },
+                    { code: "1914", meaning: "Xbox Series X|S", cause: "USB-C • زر Share • BLE • D-Pad هجين" },
+                    { code: "1698 / 1797", meaning: "Elite Series 1 / Series 2", cause: "أذرع خلفية • 1797 ببطارية مدمجة و USB-C" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "أي موديل أضاف منفذ السماعة 3.5mm لأول مرة؟", a: "Xbox One Rev 1 (Model 1697) عام 2015." },
+                    { q: "ما أول يد Xbox قياسية تدعم Bluetooth؟", a: "Xbox One S Rev 2 (Model 1708)." },
+                    { q: "ما أبرز إضافات Model 1914 (Series X|S)؟", a: "منفذ USB-C، زر Share، D-Pad هجين، ودعم BLE مع DLI." },
+                    { q: "ما الفرق الأساسي بين Elite 1698 و Elite 2 (1797)؟", a: "Elite 2 يضيف بطارية داخلية قابلة للشحن، USB-C، وتحكم في شد العصي (Tension)." }
+                ],
+                quiz: [
+                    { q: "أي موديل لا يحتوي على منفذ سماعة 3.5mm؟", options: ["1537", "1697", "1708", "1914"], correct: 0, exp: "موديل الإطلاق 1537 (2013) يحتاج محول Stereo Headset Adapter." },
+                    { q: "موديل يد Xbox Series X|S القياسية؟", options: ["1708", "1914", "1698", "1537"], correct: 1, exp: "الموديل الرسمي هو 1914." },
+                    { q: "منفذ الشحن في Elite Series 2 (1797)؟", options: ["Micro-USB", "USB-C", "Mini-USB", "Lightning"], correct: 1, exp: "1914 و 1797 يستخدمان منفذ USB-C." },
+                    { q: "أي إصدار يمتلك بطارية مدمجة غير قابلة للإزالة؟", options: ["1708", "1914", "1797 (Elite 2)", "1697"], correct: 2, exp: "Elite Series 2 فقط يأتي ببطارية ليثيوم داخلية." },
+                    { q: "أي إصدار يمتلك D-Pad هجين وزر Share؟", options: ["360", "1537", "1708", "1914"], correct: 3, exp: "هذه الميزة أُضيفت في يد Series X|S (1914)." }
+                ]
+            },
+            {
+                id: 2, part: 1,
+                title: "الأدوات الأساسية ومعدات ورشة صيانة أيادي Xbox",
+                subtitle: "Torx T8/T6 Security، أدوات الفتح البلاستيكية، شفاط/فتيل القصدير، وقصدير Low-Melt.",
+                safetyWarning: "لا تحاول استخدام مفك T8 عادي غير مثقوب (غير Security) لأن البراغي الخارجية تحتوي على دبوس حماية أوسط.",
+                sections: [
+                    { title: "1. أدوات الفك الميكانيكي", icon: "🧰", symptoms: "خدش القبضات البلاستيكية أو تلف رؤوس البراغي.", diagnosis: "توفر Torx T8 Security (TR8) و Torx T6 Security و Spudger بلاستيكي.", repair: "فك المقابض برفق بدءاً من الأسفل دون استخدام أدوات معدنية.", verification: "فك آمن دون أثر على الهيكل." },
+                    { title: "2. أدوات اللحام وتبديل الأنالوج", icon: "🔥", symptoms: "اقتلاع مسارات (Pads) عصا الأنالوج أثناء الفك.", diagnosis: "لوحة يد Xbox متعددة الطبقات وتمتص الحرارة بسرعة كبيرة.", repair: "استخدام قصدير منخفض الانصهار (Low-Melt Solder)، فتيل نحاس (Wick)، فلكس، ومضخة شفط قوية.", verification: "خروج مجس ALPS بسلاسة دون حرق المسارات." }
+                ],
+                dtcTable: [
+                    { code: "TR8 / TR6", meaning: "Torx Security", cause: "مفكات مثقوبة لفك البراغي الخارجية والداخلية" },
+                    { code: "Low-Melt", meaning: "قصدير منخفض الانصهار", cause: "يسهّل فك الـ 14 رجلاً لمجس الأنالوج بأمان" }
+                ],
+                simType: "buttonMatrix",
+                flashcards: [
+                    { q: "ما مقاس المفك الخارجي في أيادي Xbox؟", a: "Torx T8 Security (TR8)." },
+                    { q: "ما مقاس المفك الداخلي لتثبيت اللوحات؟", a: "Torx T6 (أو TR6)." },
+                    { q: "لماذا يُنصح بـ Low-Melt Solder عند فك الأنالوج؟", a: "لأنه يخفض درجة انصهار القصدير الأصلي الخالي من الرصاص ويحمي الـ Pads." },
+                    { q: "أفضل أداة لفتح مقابض اليد دون خدش؟", a: "Spudger بلاستيكي أو مضرب جيتار (Pry Tool)." }
+                ],
+                quiz: [
+                    { q: "مقاس مفك البراغي أسفل مقابض اليد؟", options: ["Phillips #2", "Torx T8 Security (TR8)", "Flathead", "Hex 5mm"], correct: 1, exp: "جميع براغي الهيكل الخارجي من نوع TR8." },
+                    { q: "فائدة قصدير Low-Melt؟", options: ["زيادة المتانة", "تسهيل فك القصدير الخالي من الرصاص", "تنظيف الربرات", "تقوية البطارية"], correct: 1, exp: "يمنع تلف المسارات النحاسية أثناء السحب." },
+                    { q: "أفضل أداة لرفع المشابك البلاستيكية؟", options: ["مفك عادي معدني", "Spudger بلاستيكي", "سكين", "زرادية"], correct: 1, exp: "لا يترك خدوشاً على البلاستيك." },
+                    { q: "كم عدد أرجل لحام مجس الأنالوج القياسي؟", options: ["4 أرجل", "8 أرجل", "14 رجلاً", "24 رجلاً"], correct: 2, exp: "4 أرجل تثبيت + 6 أرجل للمحورين + 4 أرجل للزر (L3/R3)." },
+                    { q: "مادة تنظيف اللوحة بعد اللحام؟", options: ["ماء", "IPA 99%", "زيت", "بنزين"], correct: 1, exp: "يزيل بقايا الفلكس بسرعة دون أكسدة." }
+                ]
+            },
+            {
+                id: 3, part: 1,
+                title: "التفكيك والتنظيف الآمن (إخفاء البراغي والقبضات)",
+                subtitle: "أماكن البراغي الـ 5 أسفل القبضات والملصق الأوسط، والحذر من أسلاك محركات الاهتزاز.",
+                safetyWarning: "في جميع موديلات Xbox One و Series، يوجد برغي مخفي أسفل الملصق داخل حيز البطارية. لا تسحب الغلاف بقوة قبل فكه!",
+                sections: [
+                    { title: "1. فك القبضات والبراغي الخارجية", icon: "🔩", symptoms: "انكسار مشابك القبضات أو كسر الغلاف الخلفي.", diagnosis: "هناك 4 براغي TR8 تحت القبضات الجانبية وبرغي واحد TR8 خلف الملصق.", repair: "تحرير القبضات من الحافة السفلية، ثم فك البراغي الـ 5 بالكامل.", verification: "انفصال الغلاف الأمامي والخلفي بسلاسة." },
+                    { title: "2. تحرير اللوحتين وأسلاك الاهتزاز", icon: "🧹", symptoms: "انقطاع سلك محرك الاهتزاز أو الـ Trigger Rumble.", diagnosis: "الأسلاك رفيعة جداً وملحومة مباشرة على اللوحة.", repair: "تعامل برفق مع اللوحة وتجنب ثنيها قبل فك براغي T6 الداخلية.", verification: "سلامة جميع الأسلاك الملونة قبل إعادة التجميع." }
+                ],
+                dtcTable: [
+                    { code: "5x TR8", meaning: "براغي الهيكل الخارجي", cause: "2 يمين + 2 يسار + 1 تحت الملصق الأوسط" },
+                    { code: "TR6", meaning: "براغي اللوحة الداخلية", cause: "تثبّت الـ Mainboard و Daughterboard" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "كم عدد براغي TR8 الخارجية في يد Xbox One/Series؟", a: "5 براغي (4 تحت القبضات و1 خلف الملصق)." },
+                    { q: "ما أكثر خطأ يقع فيه المبتدئ عند فتح اليد؟", a: "نسيان البرغي الخامس خلف ملصق البطارية أو قطع أسلاك الاهتزاز." },
+                    { q: "كيف نفك Elite 2 (1797) مقارنة بـ 1914؟", a: "في Elite 2 لا يوجد حيز بطارية AA، وتُفك الواجهة الأمامية بمشابك محكمة حول الحواف." },
+                    { q: "بماذا يُنظف الغبار وبقايا الجلد داخل الأزرار؟", a: "بفرشاة ناعمة وكحول IPA 99%." }
+                ],
+                quiz: [
+                    { q: "أين يختبئ البرغي الخامس في يد 1914؟", options: ["تحت زر Xbox", "خلف ملصق حيز البطارية", "داخل منفذ USB-C", "تحت الأنالوج"], correct: 1, exp: "يجب ثقبه أو رفع الملصق للوصول إليه." },
+                    { q: "ما المكونات الأكثر حساسية للشد أثناء الفك؟", options: ["الأزرار البلاستيكية", "أسلاك محركات الاهتزاز", "الهيكل", "الربرات"], correct: 1, exp: "تنقطع بسهولة من نقطة اللحام." },
+                    { q: "ما الذي يختلف في فتح يد 1708 عن 1537؟", options: ["لا يوجد براغي", "الواجهة الأمامية في 1708 قطعة واحدة حول زر Xbox", "تستخدم غراء بالكامل", "تفتح من الأعلى فقط"], correct: 1, exp: "كما في 1914 أيضاً." },
+                    { q: "هل يوجد برغي مخفي تحت ملصق في Elite 2 (1797)؟", options: ["نعم", "لا، تأتي بواجهة أمامية مشبكة بالكامل", "في منفذ السماعة", "تحت الذراع الأيمن"], correct: 1, exp: "تحتاج Spudger بلاستيكي بحذر شديد." },
+                    { q: "بماذا ننظف لوحة الأزرار؟", options: ["ماء وصابون", "IPA 99%", "زيت", "كلور"], correct: 1, exp: "يجف سريعاً ولا يسبب تآكلاً." }
+                ]
+            },
+            {
+                id: 4, part: 1,
+                title: "تشخيص أعطال الباور وعدم التشغيل",
+                subtitle: "دائرة بطاريات AA، الأكسدة، شرائح الباور، وفيوزات الحماية على اللوحتين.",
+                safetyWarning: "قبل الشك في اللوحة الأم، جرب تشغيل اليد مباشرة عبر كابل USB-C / Micro-USB بدون بطاريات AA.",
+                sections: [
+                    { title: "1. فحص التغذية الأولية", icon: "🔋", symptoms: "اليد لا تعمل أو وميض متقطع ثم انطفاء.", diagnosis: "أكسدة على أقطاب بطارية AA أو بطارية ضعيفة.", repair: "تنظيف الأقطاب بـ IPA أو استبدال الزنبرك المتآكل.", verification: "ثبات جهد 3.0V على أطراف البطارية." },
+                    { title: "2. التشغيل عبر USB وأعطال شريحة الباور", icon: "⚡", symptoms: "تعمل بالكابل فقط أو ميتة تماماً.", diagnosis: "قياس خرج منظم الجهد (3.3V / 1.8V) وفحص فيوز الدخل.", repair: "فحص الموصل البيني بين Mainboard و Daughterboard أو استبدال العنصر التالف.", verification: "إقلاع طبيعي وإضاءة زر Xbox." }
+                ],
+                dtcTable: [
+                    { code: "3.0V DC", meaning: "دخل بطاريتين AA", cause: "مصدر التغذية القياسي" },
+                    { code: "5.0V DC", meaning: "دخل كابل USB", cause: "يتحول داخلياً إلى 3.3V و 1.8V" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "أول خطوة لتشخيص يد لا تعمل نهائياً؟", a: "فصل البطاريات وتجربتها بكابل USB مباشر على الكمبيوتر أو الجهاز." },
+                    { q: "ما الجهد الطبيعي لبطاريتين AA جديدتين؟", a: "حوالي 3.0V إلى 3.2V." },
+                    { q: "ما سبب عمل اليد بالكابل فقط؟", a: "أكسدة أطراف البطارية أو عطل في مسار/دايود التحويل من AA إلى اللوحة." },
+                    { q: "ماذا يسبب قصر خط 3.3V في اللوحة؟", a: "انطفاء تام (No Power) وسخونة في الشريحة المقصورة." }
+                ],
+                quiz: [
+                    { q: "أول اختبار سريع ليد لا تعمل؟", options: ["تبديل الأنالوج", "توصيل كابل USB مباشر", "تبديل الغلاف", "تحديث Firmware"], correct: 1, exp: "يعزل مشكلة البطارية فوراً." },
+                    { q: "جهد بطاريتين AA متصلتين على التوالي؟", options: ["1.5V", "3.0V", "5.0V", "12V"], correct: 1, exp: "1.5V + 1.5V = 3.0V." },
+                    { q: "إذا اشتغلت اليد بالكابل فقط؟", options: ["العطل في الشاشة", "أكسدة أقطاب AA أو دايود المسار", "عطل LB/RB", "انجراف أنالوج"], correct: 1, exp: "اللوحة الأساسية سليمة غالباً." },
+                    { q: "إذا سمعنا صوت اهتزاز دون إضاءة زر Xbox؟", options: ["بطارية ممتلئة", "عطل في LED زر Xbox أو تغذيته", "كسر D-Pad", "خطأ HDMI"], correct: 1, exp: "التحقق من الدايود الضوئي والمقاومة." },
+                    { q: "لتنظيف أكسدة البطاريات السائلة نستخدم؟", options: ["IPA 99% وفرشاة ناعمة", "الماء العادي", "الزيت", "الورق"], correct: 0, exp: "يزيل الأملاح ويمنع استمرار التآكل." }
+                ]
+            },
+            {
+                id: 5, part: 1,
+                title: "صيانة أزرار الكتف (LB / RB Bumpers) والسويتشات",
+                subtitle: "كسر جسر البلاستيك وتبديل السويتشات الميكانيكية (Tactile Switches).",
+                safetyWarning: "انتبه عند تبديل سويتش LB/RB: بعض الأرجل قريبة جداً من مكثفات SMD صغيرة؛ استخدم Kapton Tape للحماية.",
+                sections: [
+                    { title: "1. كسر بلاستيك الـ Bumper", icon: "🔧", symptoms: "الزر مرتخٍ أو لا يضغط رغم سلامة السويتش.", diagnosis: "انكسار الذراع البلاستيكي الواصل بين LB و RB (شائع جداً في 1697 و 1708 و 1914).", repair: "استبدال قطعة Bumper البلاستيكية المطابقة للموديل.", verification: "عودة الضغط المتوازن والصوت المسموع (Click)." },
+                    { title: "2. عطل السويتش الميكانيكي (Tactile Switch)", icon: "🔘", symptoms: "عدم استجابة، ضغط مزدوج (Double Click)، أو فقدان الإحساس بالنقرة.", diagnosis: "تلف الريشة المعدنية داخل السويتش.", repair: "فك السويتش القديم بالهوت إير أو المكواة ولحام سويتش جديد مطابق.", verification: "اختبار الضغط في Gamepad Tester." }
+                ],
+                dtcTable: [
+                    { code: "LB/RB", meaning: "Tactile Switch", cause: "مقاومة تماس عالية = ضغط مزدوج أو فقدان" },
+                    { code: "Bumper", meaning: "الجسر البلاستيكي", cause: "يختلف بين 1537/1697 و 1708 و 1914" }
+                ],
+                simType: "buttonMatrix",
+                flashcards: [
+                    { q: "ما السبب الأشهر لعطل LB/RB الميكانيكي؟", a: "انكسار الجسر البلاستيكي للـ Bumper أو تلف الـ Tactile Switch." },
+                    { q: "هل يركب Bumper موديل 1708 على 1914؟", a: "لا، التصميم الداخلي ومكان التثبيت مختلفان." },
+                    { q: "ما أعراض تلف سويتش LB/RB؟", a: "فقدان النقرة، عدم الاستجابة، أو الضغط المزدوج." },
+                    { q: "كيف نحمي القطع القريبة عند استبدال السويتش؟", a: "بشريط Kapton المقاوم للحرارة." }
+                ],
+                quiz: [
+                    { q: "ضغط LB يعطي ضغطتين متتاليتين؟", options: ["عطل أنالوج", "تلف سويتش Tactile Switch", "ضعف بلوتوث", "عطل بطارية"], correct: 1, exp: "مشكلة Double Click شائعة وتُحل بتبديل السويتش." },
+                    { q: "هل قطعة Bumper واحدة لجميع الموديلات؟", options: ["نعم", "لا، تختلف بين 1697 و 1708 و 1914", "متطابقة في 360 و 1914", "غير موجودة"], correct: 1, exp: "تأكد من رقم الموديل قبل الطلب." },
+                    { q: "مشكلة ارتخاء زر RB مع سلامة الصوت عند الضغط مباشرة على السويتش؟", options: ["كسر بلاستيك Bumper", "عطل اللوحة", "ضعف البطارية", "عطل USB"], correct: 0, exp: "الخلل ميكانيكي في الغطاء فقط." },
+                    { q: "في أي موديل تحسن تصميم LB/RB مقارنة بالإطلاق 1537؟", options: ["1697 وما بعده", "Xbox 360", "لا فرق", "1537 فقط"], correct: 0, exp: "موديل 1697 أضاف استجابة أفضل للضغط." },
+                    { q: "طريقة التأكد بعد استبدال السويتش؟", options: ["Gamepad Tester", "تبديل الغلاف", "الشحن فقط", "لا يلزم"], correct: 0, exp: "يظهر الاستجابة الفورية بدون ارتداد." }
+                ]
+            },
+            {
+                id: 6, part: 1,
+                title: "صيانة أزرار الوجه (A/B/X/Y) و D-Pad والربرات",
+                subtitle: "تنظيف نقاط الكربون، تبديل الربرات الموصلة (Conductive Pads)، وصيانة D-Pad الهجين.",
+                safetyWarning: "لا تكشط نقاط التلامس الكربونية على اللوحة بأداة حادة أو صنفرة لأن ذلك يزيل الطبقة الموصلة نهائياً.",
+                sections: [
+                    { title: "1. أزرار A/B/X/Y والتصاق الأزرار", icon: "🅰️", symptoms: "الزر يعلق للأسفل أو يحتاج ضغطاً قوياً.", diagnosis: "انسكاب سوائل أو تمزق جلدة السيليكون (Rubber Pad).", repair: "تنظيف الغلاف والأزرار بماء دافئ، ومسح اللوحة والربرات بـ IPA، أو استبدال الربر.", verification: "ضغط سلس واستجابة سريعة." },
+                    { title: "2. D-Pad (العادي والهجين في 1914)", icon: "➕", symptoms: "جهة لا تعمل أو صوت غريب في D-Pad.", diagnosis: "D-Pad يستخدم Dome Switches معدنية دقيقة أسفل لاصق أبيض.", repair: "رفع اللاصق برفق، تنظيف القبة المعدنية، وإعادة التثبيت.", verification: "اختبار الاتجاهات الثمانية." }
+                ],
+                dtcTable: [
+                    { code: "Rubber Pad", meaning: "وسادة سيليكون موصلة", cause: "تمزقها يسبب غياب الارتداد للأزرار" },
+                    { code: "Dome Switch", meaning: "قباب معدنية لـ D-Pad", cause: "تراكم الأوساخ يسبب عدم الاستجابة" }
+                ],
+                simType: "buttonMatrix",
+                flashcards: [
+                    { q: "ما سبب التصاق زر A للأسفل؟", a: "بقايا سوائل لزجة أو تمزق جلدة السيليكون أسفل الزر." },
+                    { q: "ما التقنية المستخدمة في D-Pad؟", a: "قباب معدنية (Dome Switches) تصدر صوت نقرة مميز." },
+                    { q: "لماذا يمنع صنفرة نقاط الكربون على اللوحة؟", a: "لأنها طبقة رقيقة جداً وإزالتها تقطع الاتصال." },
+                    { q: "أفضل حل لتمزق جلدة A/B/X/Y؟", a: "استبدالها بجلدة Conductive Rubber Pad جديدة." }
+                ],
+                quiz: [
+                    { q: "ما الذي يسبب عدم استجابة اتجاه واحد في D-Pad؟", options: ["عطل Hall Effect", "أوساخ أو تلف Dome Switch", "عطل بطارية", "كسر USB"], correct: 1, exp: "القباب المعدنية أسفل لاصق D-Pad." },
+                    { q: "لتنظيف زر A الملتصق بسائل سكري؟", options: ["غسل البلاستيك بماء دافئ واللوحة بـ IPA", "رش زيت", "التسخين بالهوت إير", "الضغط بقوة"], correct: 0, exp: "يزيل اللزوجة بأمان." },
+                    { q: "نوع المفتاح في D-Pad يد 1914؟", options: ["ربر كربوني", "Dome Switch معدنية", "Hall Effect", "Analog"], correct: 1, exp: "لإعطاء نقرة لمسية واضحة." },
+                    { q: "علامة تلف Rubber Pad للأزرار؟", options: ["غياب الارتداد أو بقاء الزر غائراً", "وميض الشعار", "انقطاع البلوتوث", "سخونة البطارية"], correct: 0, exp: "تفقد السيليكون مرونته." },
+                    { q: "هل يجوز خدش المسارات الكربونية بسكين؟", options: ["نعم", "لا، يتلف المسار نهائياً", "فقط لـ A و B", "أحياناً"], correct: 1, exp: "استخدم مسحة IPA لطيفة فقط." }
+                ]
+            },
+            {
+                id: 7, part: 1,
+                title: "صيانة الزناد (LT / RT Triggers) والحساسات المغناطيسية",
+                subtitle: "حساسات Hall Effect المغناطيسية، النوابض، محركات الاهتزاز (Rumble Motors).",
+                safetyWarning: "تأكد من عدم فقدان المغناطيس الصغير المثبت داخل ذراع الزناد (LT/RT) أثناء التفكيك.",
+                sections: [
+                    { title: "1. آلية عمل LT / RT", icon: "🧲", symptoms: "الزناد لا يصل إلى 100% أو يعمل تلقائياً.", diagnosis: "في Xbox One و Series، يستخدم الزناد حساس Hall Effect ومغناطيساً دائماً وليس مقاومة متغيرة.", repair: "إعادة تثبيت المغناطيس أو فحص حساس Hall Effect على اللوحة والوسادة المطاطية الماصة للصدمات.", verification: "وصول القراءة من 0% إلى 100% بسلاسة." },
+                    { title: "2. محركات الاهتزاز (Rumble & Impulse Triggers)", icon: "📳", symptoms: "غياب الاهتزاز أو صوت مزعج.", diagnosis: "انقطاع سلك المحرك أو احتراق ملفه.", repair: "إعادة لحام السلك حسب القطبية أو استبدال المحرك.", verification: "اختبار الاهتزاز الكامل." }
+                ],
+                dtcTable: [
+                    { code: "Hall Trigger", meaning: "حساس مغناطيسي للزناد", cause: "مستخدم في 1537/1697/1708/1914/1698/1797" },
+                    { code: "0% - 100%", meaning: "نطاق القراءة السليم", cause: "غياب المغناطيس = قراءة ثابتة أو صفر" }
+                ],
+                simType: "buttonMatrix",
+                flashcards: [
+                    { q: "ما التقنية المستخدمة في زناد Xbox One و Series؟", a: "حساسات Hall Effect المغناطيسية بدون احتكاك." },
+                    { q: "لماذا يوجد محركان صغيران داخل الزناد؟", a: "لتوفير اهتزاز Impulse Triggers الموجه." },
+                    { q: "ما سبب التصاق صوت الزناد (صوت لزج)؟", a: "تآكل أو انزياح الوسادة المطاطية الصغيرة داخل مسار الزناد." },
+                    { q: "في Xbox 360 ما نوع حساس الزناد؟", a: "مقاومة متغيرة تقليدية (Potentiometer)." }
+                ],
+                quiz: [
+                    { q: "تقنية استشعار LT/RT في يد 1914؟", options: ["مقاومة متغيرة", "Hall Effect مغناطيسي", "سويتش لمسي", "ضوئي"], correct: 1, exp: "لا يتآكل ميكانيكياً لعدم وجود احتكاك." },
+                    { q: "إذا سقط المغناطيس داخل الزناد؟", options: ["يتوقف الاهتزاز", "تختفي قراءة الزناد أو تتجمد", "ينقطع البلوتوث", "لا يؤثر"], correct: 1, exp: "يعتمد الحساس على شدة المجال المغناطيسي." },
+                    { q: "صوت لصق مزعج عند ضغط RT؟", options: ["عطل سويتش", "تآكل أو تحرك قطعة الفوم/المطاط الصغيرة", "انخفاض البطارية", "عطل أنالوج"], correct: 1, exp: "استبدلها بشريط لاصق رقيق أو قطعة مطاطية جديدة." },
+                    { q: "هل تحتوي Xbox 360 على Impulse Triggers؟", options: ["نعم", "لا، محركين رئيسيين في المقابض فقط", "في النسخة السلكية فقط", "حسب اللون"], correct: 1, exp: "أُضيفت منذ جيل Xbox One." },
+                    { q: "سبب ضعف الاهتزاز في جهة واحدة؟", options: ["عطل LB", "انقطاع سلك محرك الاهتزاز أو تلفه", "انجراف الأنالوج", "تحديث النظام"], correct: 1, exp: "افحص نقاط اللحام." }
+                ]
+            },
+            {
+                id: 8, part: 1,
+                title: "صيانة منافذ الشحن (Micro-USB / USB-C) ومنفذ 3.5mm",
+                subtitle: "تبديل Micro-USB في 1537/1697/1708 و USB-C في 1914/1797 ومنفذ السماعة 3.5mm.",
+                safetyWarning: "عند فك منفذ USB-C بـ 16/24 رجلاً، استخدم تسخيناً متوازناً وفلكس غزيراً ولا تسحب المنفذ قبل انصهار كافة الأرجل.",
+                sections: [
+                    { title: "1. منافذ Micro-USB و USB-C", icon: "🔌", symptoms: "عدم الشحن، انقطاع الاتصال عند تحريك الكيبل.", diagnosis: "انفصال أرجل البيانات أو كسر لسان المنفذ.", repair: "فك المنفذ القديم، تنظيف الوسادات بفتيل النحاس، ولحام منفذ جديد مع تدعيم أرجل التثبيت.", verification: "ثبات الاتصال عند تحريك الكيبل بلطف." },
+                    { title: "2. منفذ السماعة 3.5mm", icon: "🎧", symptoms: "صوت في جهة واحدة أو عدم عمل المايك.", diagnosis: "في 1697/1708/1914 يكون منفذ 3.5mm معلقاً بالضغط (Spring Contacts) دون لحام مباشر!", repair: "استبدال قطعة منفذ 3.5mm وتنظيف التلامسات الذهبية على اللوحة.", verification: "اختبار الصوت والمايك في جهاز Xbox." }
+                ],
+                dtcTable: [
+                    { code: "Micro-USB", meaning: "1537 / 1697 / 1708", cause: "سهل التلف عند الشد المتكرر" },
+                    { code: "USB-C", meaning: "1914 / 1797", cause: "يحتاج حرارة دقيقة ومجهر" },
+                    { code: "3.5mm Jack", meaning: "معظم الموديلات", cause: "يثبت بالضغط بدون لحام في One/Series" }
+                ],
+                simType: "buttonMatrix",
+                flashcards: [
+                    { q: "هل منفذ السماعة 3.5mm ملحوم في يد 1914؟", a: "لا، يثبت بالضغط (Press-fit / Spring contacts) على اللوحة." },
+                    { q: "ما موديلات Xbox التي تستخدم USB-C؟", a: "Xbox Series X|S (1914) و Elite Series 2 (1797)." },
+                    { q: "سبب تقطع الشحن في 1708؟", a: "تلف أرجل Micro-USB أو ارتخاء لحام التثبيت." },
+                    { q: "أداة مهمة عند فك أرجل تثبيت منفذ USB؟", a: "فتيل النحاس (Solder Wick) مع الفلكس أو Low-Melt Solder." }
+                ],
+                quiz: [
+                    { q: "ميزة تركيب منفذ 3.5mm في موديل 1708 و 1914؟", options: ["لا يحتاج لحام (تلامسات زنبركية)", "ملحوم بغراء", "ثابت لا يتبدل", "يعمل بالبلوتوث"], correct: 0, exp: "سهل الاستبدال جداً خلال دقائق." },
+                    { q: "المنفذ المستخدم في يد 1914؟", options: ["Micro-USB", "USB-C", "Mini-USB", "Audio Jack"], correct: 1, exp: "USB-C يسهل التركيب ويقلل الأعطال." },
+                    { q: "لتنظيف فتحات تثبيت منفذ USB قبل تركيب الجديد؟", options: ["Solder Wick مع فلكس", "مسمار", "النفخ بالفم", "ماء"], correct: 0, exp: "يترك الثقوب مفتوحة لتركيب المنفذ بسهولة." },
+                    { q: "في أي موديل لا يوجد منفذ 3.5mm؟", options: ["1537", "1697", "1708", "1914"], correct: 0, exp: "أول إصدار من Xbox One." },
+                    { q: "إذا اشتغلت اليد بالشحن دون نقل بيانات للكمبيوتر؟", options: ["انفصال أرجل البيانات D+/D- أو كابل شحن فقط", "عطل LB", "عطل المروحة", "انجراف أنالوج"], correct: 0, exp: "جرّب كابل بيانات أولاً ثم افحص الأرجل." }
+                ]
+            },
+            {
+                id: 9, part: 2,
+                title: "تشخيص وإصلاح انجراف الأنالوج (Stick Drift)",
+                subtitle: "تنظيف وفك وتركيب مجسات ALPS (Potentiometers) ومعالجة التآكل الكربوني.",
+                safetyWarning: "لا تفتح الغطاء الجانبي للمقاومة المتغيرة بقوة مفرطة حتى لا تنكسر الألسنة البلاستيكية الحاملة لها.",
+                sections: [
+                    { title: "1. مبدأ عمل مجسات ALPS التقليدية", icon: "🕹️", symptoms: "حركة الكاميرا أو الشخصية تلقائياً دون لمس العصا.", diagnosis: "تآكل المسار الكربوني أو تراكم غبار على الريشة المعدنية (Wiper) داخل المقاومة الجانبية.", repair: "فتح الغطاء الجانبي وتبديل القرص الكربوني أو استبدال الوحدة بالكامل.", verification: "عودة نقطة المركز إلى (0.00, 0.00) في Gamepad Tester." },
+                    { title: "2. استبدال مجس الأنالوج الكامل", icon: "🛠️", symptoms: "تلف ميكانيكي في النابض أو زر L3/R3.", diagnosis: "وجود 14 رجل لحام على لوحة متعددة الطبقات.", repair: "تطبيق Low-Melt Solder على كافة الأرجل، شفط القصدير، تركيب المجس الجديد والضغط عليه ليستوي تماماً مع اللوحة.", verification: "اختبار الحركة الدائرية والمركز." }
+                ],
+                dtcTable: [
+                    { code: "400-500h", meaning: "العمر الافتراضي لـ ALPS", cause: "بسبب الاحتكاك الميكانيكي المباشر" },
+                    { code: "10K Ω", meaning: "قيمة مقاومة ALPS الشائعة", cause: "تتغير بتحريك العصا" }
+                ],
+                simType: "stickDriftSim",
+                flashcards: [
+                    { q: "ما السبب الرئيسي لانجراف الأنالوج (Stick Drift)؟", a: "تآكل المسار الكربوني أو تراكم أوساخ داخل مجسات ALPS." },
+                    { q: "كم عمر مجس ALPS التقليدي غالباً؟", a: "حوالي 400 إلى 500 ساعة لعب مكثف." },
+                    { q: "لماذا قد يميل المركز قليلاً بعد تركيب مجس جديد؟", a: "بسبب تفاوت التصنيع في المقاومات ويُحل بالمعايرة." },
+                    { q: "هل يجب فحص زر L3/R3 بعد تغيير المجس؟", a: "نعم، للتأكد من سلامة الضغط والنقرة." }
+                ],
+                quiz: [
+                    { q: "السبب الأول لحدوث Stick Drift في ALPS؟", options: ["ضعف البطارية", "تآكل المسار الكربوني والأوساخ", "كسر منفذ USB", "تحديث Firmware"], correct: 1, exp: "الاحتكاك المستمر يسبب تلفاً في المقاومة." },
+                    { q: "قبل استبدال المجس الكامل يمكن أحياناً؟", options: ["تنظيف أو استبدال القرص المعدني (Wiper)", "ضرب العصا", "تغيير الكيبل", "تغيير الغلاف"], correct: 0, exp: "حل سريع إن كان التآكل بسيطاً." },
+                    { q: "موقع الاختبار الأمثل لقياس الانجراف؟", options: ["Gamepad Tester", "الآلة الحاسبة", "المتصفح فقط", "الإعدادات العامة"], correct: 0, exp: "يعرض قيم المحورين X و Y بدقة." },
+                    { q: "لماذا نضغط على المجس الجديد ليلتصق باللوحة تماماً؟", options: ["لضمان ارتفاع متوازن وعدم احتكاك القبة بالهيكل", "للزينة", "لتقوية الصوت", "لا سبب"], correct: 0, exp: "يمنع تعليق العصا." },
+                    { q: "أفضل أداة لإخراج قصدير الـ 14 رجلاً بأمان؟", options: ["Low-Melt Solder مع مضخة/فتيل", "سكين", "مفك", "الماء"], correct: 0, exp: "يحافظ على المسارات الداخلية للوحة." }
+                ]
+            },
+            {
+                id: 10, part: 2,
+                title: "الترقية إلى عصي Hall Effect و TMR والمعايرة",
+                subtitle: "تقنية المغناطيس بدون احتكاك، عمر 5000+ ساعة، وأداة المعايرة الرسمية لـ 1914 و 1797.",
+                safetyWarning: "تأكد من عدم وجود مغناطيسات قريبة من اليد أثناء المعايرة حتى لا تؤثر على قراءة حساسات Hall Effect أو TMR.",
+                sections: [
+                    { title: "1. Hall Effect مقابل TMR", icon: "🚀", symptoms: "رغبة العميل في حل نهائي ضد الانجراف.", diagnosis: "الـ Hall Effect يعتمد على المجال المغناطيسي (عمر 5000+ ساعة)، بينما TMR أحدث وأكثر دقة واستهلاكاً أقل للطاقة.", repair: "تركيب وحدة متوافقة مع Xbox (ملاحظة اختلاف القطبية عن PS5).", verification: "خطأ دائرية منخفض (Circularity Error)." },
+                    { title: "2. أداة المعايرة الرسمية (Calibration Tool)", icon: "🎯", symptoms: "عدم تمركز العصا بعد تركيب المجس الجديد.", diagnosis: "توفر مايكروسوفت أداة معايرة رسمية داخل تطبيق Xbox Accessories.", repair: "تدعم الموديل 1914 (Series X|S) و 1797 (Elite 2) لضبط المركز والنطاق الكامل برمجياً.", verification: "تمركز مثالي بنسبة 0.0%." }
+                ],
+                dtcTable: [
+                    { code: "5000h+", meaning: "عمر Hall Effect / TMR", cause: "بدون احتكاك كربوني" },
+                    { code: "1914 / 1797", meaning: "دعم المعايرة الرسمية", cause: "عبر تطبيق Xbox Accessories" }
+                ],
+                simType: "stickDriftSim",
+                flashcards: [
+                    { q: "ما ميزة عصي Hall Effect على ALPS؟", a: "تعمل مغناطيسياً بدون احتكاك، مما يمنع Stick Drift." },
+                    { q: "بماذا تتفوق عصي TMR على Hall Effect؟", a: "دقة أعلى، خطية أفضل، واستهلاك طاقة أقل للبطارية." },
+                    { q: "أي موديلات Xbox تدعم أداة المعايرة الرسمية؟", a: "Xbox Series X|S (1914) و Elite Series 2 (1797)." },
+                    { q: "أين توجد أداة معايرة الأنالوج؟", a: "داخل تطبيق Xbox Accessories الرسمي." }
+                ],
+                quiz: [
+                    { q: "ميزة رئيسية لـ TMR مقارنة بـ Hall Effect؟", options: ["أرخص دائماً", "استهلاك طاقة أقل ودقة أعلى", "لا تحتاج لحام", "تعمل بدون كهرباء"], correct: 1, exp: "أفضل خيار ترقية احترافي حالياً." },
+                    { q: "موديل يدعم المعايرة البرمجية الرسمية؟", options: ["1537", "1697", "1914", "Xbox 360"], correct: 2, exp: "مع Elite 2 (1797) أيضاً." },
+                    { q: "هل عصي Hall Effect تتأثر بالاحتكاك الكربوني؟", options: ["نعم", "لا، لعدم وجود تلامس كربوني", "قليلاً", "حسب اللون"], correct: 1, exp: "تقنية لا تلامسية." },
+                    { q: "لماذا نقارن Circularity Test بعد الترقية؟", options: ["لقياس دقة الدائرة الكاملة للأنالوج", "لفحص البطارية", "لفحص الشاشة", "لا سبب"], correct: 0, exp: "لضمان عدم وجود زوايا ميتة." },
+                    { q: "عمر افتراضي تقريبي لـ Hall Effect؟", options: ["100 ساعة", "500 ساعة", "5000+ ساعة", "50 ساعة"], correct: 2, exp: "عشرة أضعاف ALPS تقريباً." }
+                ]
+            },
+            {
+                id: 11, part: 2,
+                title: "فحص اللوحتين (Mainboard & Daughterboard) والقفز",
+                subtitle: "الموصل البيني، اقتلاع المسارات (Torn Pads)، وعمل توصيلات القفز (Jumpers).",
+                safetyWarning: "عند عمل توصيلة قفز (Jumper Wire)، استخدم سلكاً معزولاً رفيعاً (0.01mm أو 0.1mm) وثبّته بـ UV Solder Mask.",
+                sections: [
+                    { title: "1. الموصل البيني بين اللوحتين", icon: "🔌", symptoms: "توقف أزرار الكتف أو الواجهة أو الباور.", diagnosis: "خلل في أرجل الموصل (Pin Header) بين Mainboard و Daughterboard.", repair: "فحص تحت المجهر وإعادة لحام الأرجل المتشققة.", verification: "اتصال مستمر بالملتيميتر (Continuity)." },
+                    { title: "2. إصلاح المسارات المقطوعة (Torn Pads)", icon: "🪡", symptoms: "غياب مسار رجل في الأنالوج أو LB/RB بعد فك خاطئ.", diagnosis: "تتبع المسار إلى أقرب نقطة اختبار (Test Point) أو Via.", repair: "كشط القناع الأخضر بلطف، لحام سلك Jumper معزول، والتغطية بـ UV Mask.", verification: "فحص الممانعة وعودة الوظيفة." }
+                ],
+                dtcTable: [
+                    { code: "0.01mm", meaning: "سلك قفز معزول", cause: "لإصلاح المسارات المقطوعة" },
+                    { code: "UV Mask", meaning: "قناع لحام ضوئي", cause: "لحماية وعزل الأسلاك الدقيقة" }
+                ],
+                simType: "buttonMatrix",
+                flashcards: [
+                    { q: "كيف نصلح مساراً مقتلعاً (Torn Pad)؟", a: "بتوصيل سلك Jumper رفيع إلى أقرب نقطة عبر المسار (Test Point/Via)." },
+                    { q: "ما أهمية UV Solder Mask؟", a: "عزل السلك ومنع تحركه أو قصره مع اللوحة." },
+                    { q: "مما تتكون داخلية أيادي Xbox One/Series؟", a: "لوحتين متصلتين: Mainboard و Daughterboard." },
+                    { q: "أفضل وضع لفحص سلامة الموصل البيني؟", a: "وضع البزر / الاتصال (Continuity Mode)." }
+                ],
+                quiz: [
+                    { q: "الطريقة الصحيحة لإصلاح مسار مقطوع؟", options: ["زيادة القصدير عشوائياً", "سلك Jumper معزول و UV Mask", "تركه فارغاً", "وضع غراء عادي"], correct: 1, exp: "حل هندسي دائم." },
+                    { q: "مادة تثبيت سلك القفز (Jumper)؟", options: ["UV Solder Mask", "ماء", "زيت", "معجون حراري"], correct: 0, exp: "يتصلب بأشعة UV." },
+                    { q: "تلف أحد أرجل الموصل بين اللوحتين يسبب؟", options: ["انقطاع وظيفة مرتبطة باللوحة الأخرى", "عطل الشاشة", "كسر الغلاف", "تحديث تلقائي"], correct: 0, exp: "يتطلب إعادة لحام." },
+                    { q: "لإظهار النحاس تحت القناع الأخضر نستخدم؟", options: ["كشط خفيف بأداة دقيقة", "مطرقة", "سائل تنظيف", "لهب"], correct: 0, exp: "برفق لتجنب قطع المسار." },
+                    { q: "أداة فحص التوصيل بين نقطتين؟", options: ["وضع Continuity بالملتيميتر", "مفك T8", "المجهر فقط", "مكواة اللحام"], correct: 0, exp: "يصدر صوتاً عند الاتصال السليم." }
+                ]
+            },
+            {
+                id: 12, part: 2,
+                title: "صيانة إصدارات Xbox Elite (1698 و 1797)",
+                subtitle: "البطارية المدمجة، الأذرع الخلفية (Paddles)، ونظام شد العصي (Tension Adjustment).",
+                safetyWarning: "في Elite 2 (1797)، افصل كابل البطارية المدمجة أولاً قبل لمس أي مسار معدني على اللوحة لتفادي القصر.",
+                sections: [
+                    { title: "1. الأذرع الخلفية (Paddles) والسويتشات", icon: "🏆", symptoms: "عدم استجابة إحدى الأذرع الخلفية.", diagnosis: "تراكم أوساخ أو تلف السويتشات الميكانيكية الدقيقة أسفل القاعدة المغناطيسية.", repair: "تنظيف أو استبدال سويتش الذراع الملحوم.", verification: "استجابة فورية لكل ذراع." },
+                    { title: "2. البطارية المدمجة وشد العصي (1797)", icon: "🔋", symptoms: "ضعف شحن البطارية أو تعليق نظام التوتر.", diagnosis: "تلف خلايا البطارية أو شحن غير مستقر عبر قاعدة الشحن أو USB-C.", repair: "استبدال البطارية المدمجة وفحص نقاط تلامس القاعدة النحاسية.", verification: "شحن كامل واختبار توازن شد العصي." }
+                ],
+                dtcTable: [
+                    { code: "1698", meaning: "Elite Series 1", cause: "بطاريات AA • Micro-USB • أذرع معدنية" },
+                    { code: "1797", meaning: "Elite Series 2 / Core", cause: "بطارية مدمجة • USB-C • شد عصي قابل للتعديل" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "أول خطوة داخلية عند صيانة Elite 2 (1797)؟", a: "فصل موصل البطارية المدمجة لحماية اللوحة." },
+                    { q: "كيف تُثبت الأذرع الخلفية في Elite؟", a: "مغناطيسياً وتضغط على سويتشات دقيقة داخلية." },
+                    { q: "ما الميزة الفريدة لـ Elite 2 في الأنالوج؟", a: "إمكانية تعديل شد/توتر العصا (Tension) بـ 3 مستويات." },
+                    { q: "ما الفرق بين Elite 2 العادية و Core؟", a: "نفس اليد الداخلية، لكن Core تأتي بدون الملحقات الإضافية." }
+                ],
+                quiz: [
+                    { q: "أول إجراء أمان بعد فتح Elite 2 (1797)؟", options: ["فصل البطارية المدمجة", "تبديل الغلاف", "تشغيلها", "لحام USB-C"], correct: 0, exp: "يمنع حدوث قصر كهربائي أثناء العمل." },
+                    { q: "نوع بطارية Elite Series 1 (1698)؟", options: ["بطارية مدمجة", "بطاريات AA", "لا يوجد بطارية", "شمسية"], correct: 1, exp: "البطارية المدمجة ظهرت في Elite 2 (1797)." },
+                    { q: "ما سبب عدم استجابة Paddle في Elite؟", options: ["تلف سويتش داخلي صغير أو أوساخ", "ضعف الشاشة", "كسر D-Pad", "تحديث النظام"], correct: 0, exp: "يمكن استبدال السويتش الدقيق." },
+                    { q: "ما وظيفة المفتاح المرفق مع Elite 2؟", options: ["فك البراغي", "تعديل شد/توتر عصي الأنالوج", "تنظيف المروحة", "إزالة البطارية"], correct: 1, exp: "يضبط مقاومة حركة العصا." },
+                    { q: "هل لوحة Elite 2 مطابقة لليد العادية 1914؟", options: ["نعم", "لا، تصميم أعقد ومزودة بنظام شد وبطارية مدمجة", "تشبه Xbox 360", "لا فرق"], correct: 1, exp: "تحتاج عناية وخبرة أعلى." }
+                ]
+            },
+            {
+                id: 13, part: 2,
+                title: "صيانة الاتصال اللاسلكي وتحديث الـ Firmware",
+                subtitle: "Xbox Wireless، Bluetooth، BLE، وتحديث اليد عبر تطبيق Xbox Accessories.",
+                safetyWarning: "لا تفصل كابل USB أثناء تحديث Firmware اليد أبداً، لأن انقطاعه قد يجمّد اللوحة في وضع الاسترداد.",
+                sections: [
+                    { title: "1. أعطال المزامنة والانقطاع اللاسلكي", icon: "📡", symptoms: "ومض سريع لزر Xbox دون اتصال، أو فصل متكرر.", diagnosis: "وجود تداخل لاسلكي أو حاجة اليد لتحديث Firmware أو عطل في زر Pair.", repair: "فحص سويتش زر Pair وتحديث Firmware عبر كابل USB.", verification: "اقتران سريع وثبات الاتصال لمسافة 5+ أمتار." }
+                ],
+                dtcTable: [
+                    { code: "BLE", meaning: "Bluetooth Low Energy", cause: "ميزة أساسية في 1914 و 1797" },
+                    { code: "Pair Btn", meaning: "سويتش المزامنة", cause: "يفحص بالملتيميتر عند عدم الاستجابة" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "ما البرنامج الرسمي لتحديث Firmware يد Xbox؟", a: "تطبيق Xbox Accessories على ويندوز أو Xbox." },
+                    { q: "ماذا يدعم موديل 1914 للتبديل بين الأجهزة؟", a: "الضغط المزدوج على زر Pair للتبديل بين Xbox و Bluetooth." },
+                    { q: "ما خطر فصل الكابل أثناء تحديث Firmware؟", a: "قد يسبب توقف اليد عن الإقلاع أو فشل التحديث." },
+                    { q: "أول خطوة عند فشل البلوتوث على الكمبيوتر؟", a: "تحديث Firmware اليد وحذف الإقران القديم ثم إعادته." }
+                ],
+                quiz: [
+                    { q: "المسؤول عن تحديث Firmware يد التحكم؟", options: ["Xbox Accessories", "الرسام", "الآلة الحاسبة", "المفكرة"], correct: 0, exp: "التطبيق الرسمي من مايكروسوفت." },
+                    { q: "ميزة التبديل السريع بين Xbox والهاتف موجودة في؟", options: ["360", "1537", "1914", "1697"], correct: 2, exp: "بضغطتين على زر Pair." },
+                    { q: "ممنوع تماماً أثناء تحديث Firmware؟", options: ["النظر للشاشة", "فصل كابل USB", "تحريك اليد", "الانتظار"], correct: 1, exp: "قد يضر بذاكرة النظام." },
+                    { q: "السبب الأشهر لعدم عمل زر Pair عند الضغط؟", options: ["تلف سويتش Pair أو غطائه البلاستيكي", "عطل LB", "انجراف أنالوج", "بطارية كاملة"], correct: 0, exp: "استبدله أو نظفه." },
+                    { q: "ومض سريع لزر Xbox يعني؟", options: ["البطارية ممتلئة", "اليد في وضع البحث / المزامنة", "انطفاء تام", "عطل شاشة"], correct: 1, exp: "اضغط زر المزامنة في الجهاز." }
+                ]
+            },
+            {
+                id: 14, part: 2,
+                title: "الفحص البارد بالملتيميتر واكتشاف القصر",
+                subtitle: "قياس ممانعة خطوط 3.3V / 5V واكتشاف المكثفات السيراميكية المقصورة (MLCC).",
+                safetyWarning: "اجعل الملتيميتر على وضع الدايود أو المقاومة واليد مفصولة تماماً عن البطاريات أو كابل USB.",
+                sections: [
+                    { title: "1. تتبع القصر (Short Circuit)", icon: "🔍", symptoms: "سخونة فورية عند توصيل USB أو انطفاء فوري.", diagnosis: "وضع المجس الأسود على GND وقياس أطراف المكثفات حول شريحة الباور.", repair: "عزل المكثف المقصور بحقن جهد منخفض محدود التيار مع كحول IPA.", verification: "زوال القصر وعودة الممانعة الطبيعية." }
+                ],
+                dtcTable: [
+                    { code: "0.00 Ω", meaning: "قصر صريح مع GND", cause: "مكثف MLCC أو شريحة باور تالفة" },
+                    { code: "IPA Test", meaning: "كشف الحرارة", cause: "يتبخر الكحول فوراً فوق القطعة الساخنة" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "أين نضع المجس الأسود في الفحص البارد؟", a: "على الأرضي (GND) مثل هيكل منفذ USB المعدني." },
+                    { q: "كيف نكتشف مكثفاً مقصوراً بسرعة؟", a: "برش IPA وحقن جهد منخفض؛ القطعة التي تتبخر فوقها الكحول هي التالفة." },
+                    { q: "ماذا تعني صفارة مستمرة من طرفي مكثف؟", a: "قصر صريح (Short) في المكثف أو الخط المتصل به." },
+                    { q: "لماذا نستخدم فحصاً بارداً أولاً؟", a: "لعدم التسبب بتلف إضافي عند توصيل الطاقة." }
+                ],
+                quiz: [
+                    { q: "شرط الفحص البارد الصحيح؟", options: ["فصل البطارية والكابل كلياً", "تشغيل اليد", "ضغط LB/RB", "توصيل السماعة"], correct: 0, exp: "لأمان الجهاز والملتيميتر." },
+                    { q: "قراءة 0.00Ω بين خط 3.3V و GND؟", options: ["وضع مثالي", "قصر صريح (Short)", "عطل أنالوج", "بطارية ممتلئة"], correct: 1, exp: "يجب عزل العنصر المسبب." },
+                    { q: "طريقة اقتصادية لكشف المكثف الساخن؟", options: ["كحول IPA مع حقن جهد منخفض آمن", "ماء", "ورق", "لا يمكن"], correct: 0, exp: "يبخر الكحول في لحظات." },
+                    { q: "أكثر عنصر يسبب قصراً صامتاً على 5V؟", options: ["مكثف MLCC أو منفذ USB تالف", "الربر", "الهيكل", "الغلاف"], correct: 0, exp: "شائع جداً في مداخل الطاقة." },
+                    { q: "بعد رفع العنصر المقصور يجب؟", options: ["قياس الممانعة مرة أخرى قبل توصيل الطاقة", "التسليم فوراً", "إغلاق البراغي", "لا شيء"], correct: 0, exp: "للتأكد من اختفاء الشورت." }
+                ]
+            },
+            {
+                id: 15, part: 2,
+                title: "اختبارات الجودة قبل التسليم والصيانة الوقائية",
+                subtitle: "Gamepad Tester، Circularity Test، فحص الـ Deadzone، وتوثيق الإصلاح.",
+                safetyWarning: "لا تسلّم اليد للعميل قبل اجتياز جميع اختبارات الأزرار والاهتزاز والأنالوج والاتصال اللاسلكي.",
+                sections: [
+                    { title: "1. بروتوكول التسليم الاحترافي", icon: "✅", symptoms: "عودة العميل لملاحظة زر لم يُختبر.", diagnosis: "تشغيل Gamepad Tester واختبار: A/B/X/Y، D-Pad، LB/RB، LT/RT (0-100%)، L3/R3، المركز، الدائرية، والبلوتوث.", repair: "إعادة شد أي برغي مرتخٍ وتنظيف الغلاف الخارجي.", verification: "تقرير جاهز وتسليم موثق." }
+                ],
+                dtcTable: [
+                    { code: "Circularity", meaning: "اختبار الدائرية", cause: "يوضح دقة حركة الأنالوج الكاملة" },
+                    { code: "Deadzone", meaning: "المنطقة الميتة", cause: "كلما قلت دون انجراف كان الأداء أفضل" }
+                ],
+                simType: "stickDriftSim",
+                flashcards: [
+                    { q: "أداة فحص كل أزرار اليد والأنالوج؟", a: "موقع Gamepad Tester أو تطبيق Xbox Accessories." },
+                    { q: "ما فائدة اختبار Circularity Test؟", a: "معرفة مدى انتظام الدائرة التي ترسمها عصا الأنالوج." },
+                    { q: "ما هي المنطقة الميتة (Deadzone)؟", a: "النطاق حول المركز الذي لا يستجيب للحركة لتفادي الانجراف البسيط." },
+                    { q: "نصيحة وقائية للعميل؟", a: "تجنب الأكل فوق اليد وتخزينها بعيداً عن الغبار والسقوط." }
+                ],
+                quiz: [
+                    { q: "اختبار يوضح مدى دقة الدائرة للأنالوج؟", options: ["Circularity Test", "Audio Test", "HDMI Test", "Power Test"], correct: 0, exp: "أساسي بعد تركيب Hall Effect أو TMR." },
+                    { q: "القراءة المطلوبة عند ضغط LT/RT بالكامل؟", options: ["0.50", "1.00 (100%)", "0.10", "-1.00"], correct: 1, exp: "وإلا لن تستجيب الألعاب الكاملة." },
+                    { q: "فائدة تنظيف اليد من الغبار دورياً؟", options: ["تأخير Stick Drift وتلف الأزرار", "زيادة الصوت", "تغيير اللون", "لا فائدة"], correct: 0, exp: "يحافظ على المسارات والربرات." },
+                    { q: "توثيق اختبار الجودة للعميل؟", options: ["يرفع مصداقية الورشة", "يضيع الوقت", "ممنوع", "غير مهم"], correct: 0, exp: "يميز عملك الاحترافي." },
+                    { q: "يجب اختبار الاتصال اللاسلكي بعد؟", options: ["الانتهاء من إغلاق اليد بالكامل", "قبل الفتح فقط", "لا يلزم", "بالكابل فقط"], correct: 0, exp: "لضمان سلامة الهوائي الداخلي." }
+                ]
+            }
+        ];
+
+        const STORAGE_KEY = 'haitham_xbox_controllers_academy_v1';
+        let appState = { currentLessonId: 1, activeTab: 'summary', completedLessons: [], quizScores: {}, studentName: '', darkMode: false };
+        let deferredInstallPrompt = null, currentQuizAnswers = {};
+
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+        window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; showToast('✅ تم تثبيت التطبيق بنجاح!'); });
+
+        async function shareApp() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            if (navigator.share) {
+                try { await navigator.share({ title: 'أكاديمية المعرفة - يد التحكم Xbox', text: lesson.title, url: location.href }); return; } catch (e) {}
+            }
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = location.href;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('🔗 تم نسخ رابط التطبيق');
+            } catch (e) {}
+        }
+
+        async function installApp() {
+            if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; return; }
+            showToast('💡 استخدم قائمة المتصفح لاختيار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".');
+        }
+
+        function loadState() {
+            try { const s = localStorage.getItem(STORAGE_KEY); if (s) appState = { ...appState, ...JSON.parse(s) }; } catch (e) {}
+            document.documentElement.classList.toggle('dark', appState.darkMode);
+        }
+        function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {} updateProgressUI(); }
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg; box.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        function renderSidebar() {
+            const n1 = document.getElementById('nav-part-1'), n2 = document.getElementById('nav-part-2');
+            n1.innerHTML = ''; n2.innerHTML = '';
+            lessonsData.forEach(l => {
+                const active = l.id === appState.currentLessonId, done = appState.completedLessons.includes(l.id);
+                const b = document.createElement('button');
+                b.onclick = () => { appState.currentLessonId = l.id; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); closeMobileSidebar(); };
+                b.className = `w-full text-right p-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between gap-2 ${active ? 'bg-brand-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+                b.innerHTML = `<span class="truncate">${l.id}. ${l.title}</span>${done ? '<span>✓</span>' : ''}`;
+                (l.part === 1 ? n1 : n2).appendChild(b);
+            });
+        }
+
+        function updateProgressUI() {
+            const total = lessonsData.length, done = appState.completedLessons.length, pct = Math.round((done / total) * 100);
+            document.getElementById('progress-text').textContent = `${pct}% (${done}/${total})`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        function renderLesson() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            const isCompleted = appState.completedLessons.includes(lesson.id);
+            document.getElementById('lesson-badge').textContent = `الدرس ${lesson.id} من ${lessonsData.length}`;
+            document.getElementById('lesson-part-badge').textContent = lesson.part === 1 ? 'القسم الأول' : 'القسم الثاني';
+            document.getElementById('lesson-title').textContent = lesson.title;
+            document.getElementById('lesson-subtitle').textContent = lesson.subtitle;
+            document.getElementById('lesson-status-badge').classList.toggle('hidden', !isCompleted);
+
+            const btn = document.getElementById('complete-lesson-btn');
+            btn.className = isCompleted
+                ? 'px-4 py-2.5 rounded-2xl font-bold text-sm bg-brand-600 text-white'
+                : 'px-4 py-2.5 rounded-2xl font-bold text-sm bg-slate-100 dark:bg-slate-800';
+            btn.textContent = isCompleted ? '✓ تم إكمال الدرس' : '○ تحديد كمكتمل';
+
+            document.getElementById('prev-lesson-btn').disabled = lesson.id === 1;
+            document.getElementById('next-lesson-btn').disabled = lesson.id === lessonsData.length;
+
+            ['summary', 'sim', 'flashcards', 'quiz'].forEach(t => {
+                document.getElementById(`tab-${t}`).className = `tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold ${t === appState.activeTab ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}`;
+            });
+
+            const c = document.getElementById('tab-content');
+            if (appState.activeTab === 'summary') renderSummaryTab(lesson, c);
+            else if (appState.activeTab === 'sim') renderSimTab(lesson, c);
+            else if (appState.activeTab === 'flashcards') renderFlashcardsTab(lesson, c);
+            else renderQuizTab(lesson, c);
+        }
+
+        function switchTab(t) { appState.activeTab = t; saveState(); renderLesson(); }
+        function toggleLessonComplete() {
+            const id = appState.currentLessonId;
+            appState.completedLessons = appState.completedLessons.includes(id)
+                ? appState.completedLessons.filter(x => x !== id)
+                : [...appState.completedLessons, id];
+            saveState(); renderSidebar(); renderLesson();
+        }
+        function navigateLesson(d) {
+            const n = appState.currentLessonId + d;
+            if (n >= 1 && n <= lessonsData.length) { appState.currentLessonId = n; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); scrollTo({ top: 0, behavior: 'smooth' }); }
+        }
+
+        function renderSummaryTab(lesson, c) {
+            c.innerHTML = `
+                <div class="p-4 rounded-3xl bg-amber-50 dark:bg-amber-950/40 border border-amber-400/60 text-xs sm:text-sm font-semibold">⚠️ ${lesson.safetyWarning}</div>
+                ${lesson.sections.map(s => `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+                        <h4 class="font-extrabold text-base sm:text-lg">${s.icon} ${s.title}</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                            <div class="p-3.5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30"><strong>الأعراض:</strong> ${s.symptoms}</div>
+                            <div class="p-3.5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30"><strong>التشخيص:</strong> ${s.diagnosis}</div>
+                            <div class="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30"><strong>الإصلاح:</strong> ${s.repair}</div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-emerald-700 dark:text-emerald-300 font-bold">✅ التحقق: ${s.verification}</p>
+                    </div>
+                `).join('')}
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+                    <table class="w-full text-right text-xs sm:text-sm">
+                        <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-3">الكود/القيمة</th><th class="p-3">المعنى</th><th class="p-3">الملاحظة</th></tr></thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                            ${(lesson.dtcTable || []).map(r => `<tr><td class="p-3 font-mono font-black text-brand-600">${r.code}</td><td class="p-3 font-bold">${r.meaning}</td><td class="p-3">${r.cause}</td></tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
+        }
+
+        function renderSimTab(lesson, c) {
+            if (lesson.simType === 'modelCompare') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">🎮 محاكي مقارنة إصدارات أيادي Xbox</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر رقم الموديل لاستعراض المواصفات التقنية ونقاط الصيانة الأساسية.</p>
+                    </div>
+                    <select id="model-sel" onchange="updateModelCompare()" class="w-full sm:w-auto p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="1537">Xbox One Original (1537 - 2013)</option>
+                        <option value="1697">Xbox One Rev 1 (1697 - 2015)</option>
+                        <option value="1708">Xbox One S Rev 2 (1708 - 2016)</option>
+                        <option value="1914" selected>Xbox Series X|S (1914 - 2020+)</option>
+                        <option value="1698">Xbox Elite Series 1 (1698 - 2015)</option>
+                        <option value="1797">Xbox Elite Series 2 / Core (1797 - 2019+)</option>
+                    </select>
+                    <div id="model-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                </div>`;
+                updateModelCompare();
+                return;
+            }
+
+            if (lesson.simType === 'stickDriftSim') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">🕹️ محاكي انجراف الأنالوج (Stick Drift) والمقارنة بين ALPS و Hall Effect</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">حرك أشرطة الإزاحة (Offset) لمعاينة حاجة اليد للـ Deadzone أو الترقية إلى Hall Effect / TMR.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-xs font-bold">انجراف المحور الأفقي (X): <span id="x-val" class="font-mono text-brand-600">0.08</span></label>
+                            <input id="drift-x" type="range" min="-0.35" max="0.35" step="0.01" value="0.08" oninput="updateDriftSim()" class="w-full accent-brand-600">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs font-bold">انجراف المحور العمودي (Y): <span id="y-val" class="font-mono text-brand-600">-0.04</span></label>
+                            <input id="drift-y" type="range" min="-0.35" max="0.35" step="0.01" value="-0.04" oninput="updateDriftSim()" class="w-full accent-brand-600">
+                        </div>
+                    </div>
+                    <div id="drift-out" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                </div>`;
+                updateDriftSim();
+                return;
+            }
+
+            if (lesson.simType === 'powerSim') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">⚡ محاكي فحص الجهود بالملتيميتر في أيادي Xbox</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر مصدر التغذية أو حالة العطل لمعاينة القيم المتوقعة.</p>
+                    </div>
+                    <select id="pwr-state" onchange="updatePowerSim()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="aa">بطاريات AA سليمة</option>
+                        <option value="usb">توصيل كابل USB-C / Micro-USB</option>
+                        <option value="elite2">بطارية داخلية (Elite 2 - 1797)</option>
+                        <option value="short">حالة قصر (Short Circuit) على 3.3V</option>
+                    </select>
+                    <div id="pwr-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                    <div id="pwr-note" class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-bold"></div>
+                </div>`;
+                updatePowerSim();
+                return;
+            }
+
+            c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+                <h3 class="font-black text-lg">🔧 مصفوفة التشخيص السريع للأزرار والمنافذ</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
+                        <p class="font-extrabold text-brand-700 dark:text-brand-400">LB / RB Bumpers</p>
+                        <p>ارتخاء = كسر البلاستيك • ضغط مزدوج/فقدان نقرة = تبديل سويتش Tactile Switch.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
+                        <p class="font-extrabold text-brand-700 dark:text-brand-400">LT / RT Triggers</p>
+                        <p>عدم الوصول لـ 100% = سقوط المغناطيس أو عطل Hall Effect • صوت لاصق = وسادة الفوم.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
+                        <p class="font-extrabold text-brand-700 dark:text-brand-400">A / B / X / Y & D-Pad</p>
+                        <p>التصاق = سوائل/تمزق Rubber Pad • فقدان جهة D-Pad = أوساخ في Dome Switch.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
+                        <p class="font-extrabold text-brand-700 dark:text-brand-400">منفذ 3.5mm & USB</p>
+                        <p>3.5mm يثبت بالضغط بدون لحام في One/Series • USB-C في 1914/1797 يتطلب حرارة دقيقة.</p>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function updateModelCompare() {
+            const data = {
+                '1537': [['المنفذ', 'Micro-USB'], ['البلوتوث', 'غير مدعوم'], ['منفذ 3.5mm', 'لا يوجد'], ['البطارية', '2x AA'], ['المعايرة الرسمية', 'لا'], ['ملاحظة', 'يتطلب محول سماعة خاص']],
+                '1697': [['المنفذ', 'Micro-USB'], ['البلوتوث', 'غير مدعوم'], ['منفذ 3.5mm', 'مدمج'], ['البطارية', '2x AA'], ['المعايرة الرسمية', 'لا'], ['ملاحظة', 'تحسين أزرار LB/RB']],
+                '1708': [['المنفذ', 'Micro-USB'], ['البلوتوث', 'مدعوم'], ['منفذ 3.5mm', 'مدمج'], ['البطارية', '2x AA'], ['المعايرة الرسمية', 'لا'], ['ملاحظة', 'واجهة أمامية قطعة واحدة']],
+                '1914': [['المنفذ', 'USB-C'], ['البلوتوث', 'BLE + DLI'], ['منفذ 3.5mm', 'مدمج'], ['البطارية', '2x AA'], ['المعايرة الرسمية', 'نعم ✓'], ['ملاحظة', 'زر Share + D-Pad هجين']],
+                '1698': [['المنفذ', 'Micro-USB'], ['البلوتوث', 'غير مدعوم'], ['منفذ 3.5mm', 'مدمج'], ['البطارية', '2x AA'], ['المعايرة الرسمية', 'لا'], ['ملاحظة', 'أذرع خلفية معدنية']],
+                '1797': [['المنفذ', 'USB-C'], ['البلوتوث', 'BLE'], ['منفذ 3.5mm', 'مدمج'], ['البطارية', 'مدمجة (قابلة للشحن)'], ['المعايرة الرسمية', 'نعم ✓'], ['ملاحظة', 'تحكم في شد العصي (Tension)']]
+            };
+            const sel = document.getElementById('model-sel').value;
+            document.getElementById('model-grid').innerHTML = data[sel].map(([k, v]) => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+                    <p class="text-xs font-bold text-slate-500">${k}</p>
+                    <p class="font-extrabold text-brand-700 dark:text-brand-400 mt-1">${v}</p>
+                </div>
+            `).join('');
+        }
+
+        function updateDriftSim() {
+            const x = parseFloat(document.getElementById('drift-x').value);
+            const y = parseFloat(document.getElementById('drift-y').value);
+            document.getElementById('x-val').textContent = x.toFixed(2);
+            document.getElementById('y-val').textContent = y.toFixed(2);
+            const mag = Math.sqrt(x * x + y * y);
+            const recDz = Math.min(40, Math.ceil((mag + 0.02) * 100));
+            const status = mag < 0.06 ? 'مقبول (سليم)' : mag < 0.14 ? 'انجراف متوسط (ينصح بتنظيف/معايرة)' : 'انجراف حاد (يتطلب استبدال ALPS أو الترقية لـ Hall/TMR)';
+            document.getElementById('drift-out').innerHTML = `
+                <div class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/30 border border-brand-300 text-center">
+                    <p class="text-xs font-bold text-slate-500">مقدار الانحراف الكلي</p>
+                    <p class="font-mono text-xl font-black text-brand-700 dark:text-brand-400 mt-1">${(mag * 100).toFixed(1)}%</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-300 text-center">
+                    <p class="text-xs font-bold text-slate-500">Deadzone المقترح</p>
+                    <p class="font-mono text-xl font-black text-sky-700 dark:text-sky-400 mt-1">${recDz}%</p>
+                </div>
+                <div class="p-4 rounded-2xl ${mag < 0.06 ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300' : 'bg-rose-50 dark:bg-rose-950/30 border-rose-300'} border text-center">
+                    <p class="text-xs font-bold text-slate-500">التقييم الفني</p>
+                    <p class="text-xs font-black mt-1">${status}</p>
+                </div>
+            `;
+        }
+
+        function updatePowerSim() {
+            const s = document.getElementById('pwr-state').value;
+            let cards = [], msg = '';
+            if (s === 'aa') {
+                cards = [['دخل البطارية', '3.0V DC', true], ['خرج 3.3V', '3.29V DC', true], ['الاستجابة', 'إقلاع طبيعي', true]];
+                msg = '✅ تغذية AA سليمة ومستقرة ولا توجد أكسدة على الأقطاب.';
+            } else if (s === 'usb') {
+                cards = [['دخل USB', '5.02V DC', true], ['خرج المنظم', '3.30V DC', true], ['نقل البيانات', 'نشط', true]];
+                msg = '✅ الكابل والمنفذ يعملان بشكل طبيعي، ويمكن تحديث Firmware بأمان.';
+            } else if (s === 'elite2') {
+                cards = [['جهد البطارية', '3.8V - 4.2V', true], ['دخل الشحن', '5.0V USB-C', true], ['الحالة', 'طبيعية', true]];
+                msg = '✅ افصل موصل البطارية المدمجة دائماً قبل إجراء أي لحام على Elite 2 (1797).';
+            } else {
+                cards = [['ممانعة 3.3V', '0.00 Ω', false], ['درجة الحرارة', 'سخونة فورية', false], ['الاستجابة', 'لا يعمل (No Power)', false]];
+                msg = '🔥 قصر صريح على خط 3.3V (غالباً مكثف MLCC أو شريحة باور تالفة). استخدم حقن جهد منخفض و IPA.';
+            }
+            document.getElementById('pwr-grid').innerHTML = cards.map(([l, v, ok]) => `
+                <div class="p-4 rounded-2xl border-2 text-center ${ok ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-400' : 'bg-rose-50 dark:bg-rose-950/30 border-rose-400'}">
+                    <p class="text-xs font-bold text-slate-500">${l}</p>
+                    <p class="font-mono text-lg font-black mt-1 ${ok ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-400'}">${v}</p>
+                </div>
+            `).join('');
+            document.getElementById('pwr-note').textContent = msg;
+        }
+
+        function renderFlashcardsTab(lesson, c) {
+            c.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">انقر على أي بطاقة لعرض الإجابة</p>
+                    <span class="px-3 py-1 rounded-full text-xs font-black bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-400">${lesson.flashcards.length} بطاقات تعليمية</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">${lesson.flashcards.map((fc, i) => `
+                <div onclick="this.querySelector('.fc-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-48 cursor-pointer">
+                    <div class="fc-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+                        <div class="absolute inset-0 backface-hidden rounded-3xl p-6 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-center font-extrabold">س${i+1}: ${fc.q}</div>
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl p-6 bg-brand-600 text-white flex items-center justify-center text-center font-bold">${fc.a}</div>
+                    </div>
+                </div>`).join('')}</div>`;
+        }
+
+        function renderQuizTab(lesson, c) {
+            currentQuizAnswers = {};
+            c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                ${lesson.quiz.map((q, qi) => `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2">
+                    <p class="font-extrabold">${qi+1}. ${q.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.options.map((o, oi) => `<button onclick="selOpt(${qi},${oi})" class="q-opt-${qi} p-3 rounded-xl text-right text-xs sm:text-sm bg-white dark:bg-slate-900 border">${o}</button>`).join('')}</div>
+                    <div id="exp-${qi}" class="hidden text-xs sm:text-sm font-bold pt-1"></div>
+                </div>`).join('')}
+                <button onclick="submitQuiz(${lesson.id})" class="px-6 py-3 rounded-2xl bg-brand-600 text-white font-extrabold text-sm">✓ تصحيح الاختبار</button>
+                <div id="quiz-final-result" class="font-black"></div>
+            </div>`;
+        }
+        function selOpt(qi, oi) {
+            currentQuizAnswers[qi] = oi;
+            document.querySelectorAll(`.q-opt-${qi}`).forEach((b, i) => b.className = `q-opt-${qi} p-3 rounded-xl text-right text-xs sm:text-sm border ${i === oi ? 'bg-brand-600 text-white border-brand-600' : 'bg-white dark:bg-slate-900'}`);
+        }
+        function submitQuiz(id) {
+            const l = lessonsData.find(x => x.id === id);
+            if (Object.keys(currentQuizAnswers).length < l.quiz.length) return showToast('⚠️ أجب عن جميع الأسئلة أولاً');
+            let score = 0;
+            l.quiz.forEach((q, qi) => {
+                const ok = currentQuizAnswers[qi] === q.correct; if (ok) score++;
+                const exp = document.getElementById(`exp-${qi}`); exp.classList.remove('hidden');
+                exp.textContent = (ok ? '✅ ' : '❌ ') + q.exp;
+            });
+            appState.quizScores[id] = Math.max(score, appState.quizScores[id] || 0);
+            if (score >= 3 && !appState.completedLessons.includes(id)) appState.completedLessons.push(id);
+            saveState(); renderSidebar();
+            document.getElementById('quiz-final-result').textContent = `النتيجة: ${score} / ${l.quiz.length}`;
+        }
+
+        document.getElementById('global-search').addEventListener('input', e => {
+            const q = e.target.value.trim().toLowerCase(), box = document.getElementById('search-results');
+            if (!q) return box.classList.add('hidden');
+            const m = lessonsData.filter(l => (l.title + l.subtitle).toLowerCase().includes(q));
+            box.innerHTML = m.length ? m.map(x => `<button onclick="jumpLesson(${x.id})" class="w-full text-right p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 block text-xs font-bold">${x.id}. ${x.title}</button>`).join('') : '<p class="p-2 text-xs text-center">لا نتائج</p>';
+            box.classList.remove('hidden');
+        });
+        function jumpLesson(id) { document.getElementById('search-results').classList.add('hidden'); appState.currentLessonId = id; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); }
+
+        function openCertificateModal() {
+            document.getElementById('cert-progress').textContent = `${Math.round((appState.completedLessons.length / lessonsData.length) * 100)}%`;
+            document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ar-EG');
+            const inp = document.getElementById('student-name-input'); inp.value = appState.studentName || '';
+            inp.oninput = e => { appState.studentName = e.target.value; saveState(); };
+            document.getElementById('certificate-modal').classList.remove('hidden'); document.getElementById('certificate-modal').classList.add('flex');
+        }
+        function closeCertificateModal() { document.getElementById('certificate-modal').classList.add('hidden'); document.getElementById('certificate-modal').classList.remove('flex'); }
+
+        document.getElementById('theme-toggle').addEventListener('click', () => { appState.darkMode = !appState.darkMode; saveState(); document.documentElement.classList.toggle('dark', appState.darkMode); });
+        const sidebar = document.getElementById('sidebar'), overlay = document.getElementById('sidebar-overlay');
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => { sidebar.classList.toggle('translate-x-full'); overlay.classList.toggle('hidden'); });
+        function closeMobileSidebar() { sidebar.classList.add('translate-x-full'); overlay.classList.add('hidden'); }
+        overlay.addEventListener('click', closeMobileSidebar);
+        function resetProgress() { localStorage.removeItem(STORAGE_KEY); appState.completedLessons = []; appState.quizScores = {}; appState.currentLessonId = 1; saveState(); renderSidebar(); renderLesson(); showToast('تمت إعادة التعيين'); }
+
+        window.onload = () => { loadState(); updateProgressUI(); renderSidebar(); renderLesson(); };
+    </script>
+</body>
+</html>

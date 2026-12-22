@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية المعرفة لصيانة أجهزة PlayStation 3 بكافة إصداراتها</title>
+
+    <!-- كود تحسين محركات البحث (SEO) -->
+    <meta name="description" content="منصة تعليمية وتفاعلية متكاملة لصيانة وتشخيص وإصلاح أجهزة PlayStation 3 بكافة إصداراتها (Fat 90nm/65nm، Slim 2000/2500/3000، Super Slim 4000/4200/4300) تشمل 15 وحدة، محاكيات Syscon، بطاقات تعليمية، اختبارات، وشهادة إتمام.">
+    <meta name="keywords" content="صيانة PS3, إصلاح PlayStation 3, YLOD, RLOD, Syscon UART, NEC TOKIN, RSX, CELL, APS EADP DPS, KES-450, KES-480, Frankenstein Mod">
+    <meta name="author" content="هيثم زيدان">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#003791">
+
+    <!-- Tailwind CSS + الخطوط + الأيقونات -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Cairo', 'Tajawal', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff', 100: '#dbeafe', 500: '#0070d1',
+                            600: '#003791', 700: '#002a70', 800: '#001e52', 900: '#001233'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', 'Tajawal', sans-serif; scroll-behavior: smooth; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-modal, #certificate-modal * { visibility: visible; }
+            #certificate-modal { position: fixed; inset: 0; background: white !important; padding: 0 !important; }
+            .no-print { display: none !important; }
+        }
+        .support-section { background: linear-gradient(to left, #eff6ff, #e0f2fe, #f8fafc); border-top: 1px solid #e2e8f0; }
+        .dark .support-section { background: linear-gradient(to left, #001233, #0f172a, #020617); border-top-color: #1e293b; }
+        .support-card { background-color: rgba(255,255,255,0.95); border: 1px solid rgba(147,197,253,0.85); border-radius: 1.5rem; }
+        .dark .support-card { background-color: rgba(15,23,42,0.9); border-color: rgba(51,65,85,0.8); }
+        .support-heart-icon { width: 48px; height: 48px; border-radius: 1rem; background: linear-gradient(135deg, #0070d1, #003791); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+        .btn-patreon { background: linear-gradient(to left, #ff424d, #e63946); color: #fff !important; border-radius: 1rem; padding: 0.85rem 1.5rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800" aria-label="القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <i class="fa-brands fa-playstation text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">أكاديمية المعرفة</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">صيانة أجهزة PlayStation 3 بكافة إصداراتها</p>
+                </div>
+            </div>
+
+            <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+                <input type="text" id="global-search" placeholder="ابحث في الدروس، الموديلات (2500, 3000, 4300)، أو Syscon..." class="w-full pr-10 pl-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <div id="search-results" class="hidden absolute top-full mt-2 w-full bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 max-h-80 overflow-y-auto z-50 p-2"></div>
+            </div>
+
+            <div class="flex items-center gap-2 order-2 md:order-3">
+                <div class="hidden xl:flex flex-col items-end min-w-[135px]">
+                    <div class="flex items-center justify-between w-full text-xs font-bold mb-1">
+                        <span>التقدم العام</span>
+                        <span id="progress-text" class="text-brand-600 dark:text-sky-400">0% (0/15)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-brand-500 to-brand-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <button onclick="shareApp()" class="px-3 py-2 rounded-xl bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-share-nodes"></i><span class="hidden sm:inline">مشاركة</span></button>
+                <button onclick="installApp()" class="px-3 py-2 rounded-xl bg-blue-500/10 text-blue-700 dark:text-sky-300 border border-blue-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-download"></i><span class="hidden sm:inline">تثبيت</span></button>
+                <button onclick="openCertificateModal()" class="px-3 py-2 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-award"></i><span class="hidden md:inline">الشهادة</span></button>
+                <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800" title="الوضع الليلي/النهاري">
+                    <i class="fa-solid fa-moon dark:hidden"></i><i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-[1600px] mx-auto w-full px-3 sm:px-6 pt-3">
+        <a href="https://electronics.haythamzeidan.workers.dev/" class="inline-flex items-center gap-2 text-xs font-bold text-brand-600 dark:text-sky-400 hover:underline">
+            <i class="bi bi-arrow-right-circle-fill text-sm"></i><span>العودة إلى الصفحة الرئيسية</span>
+        </a>
+    </div>
+
+    <!-- المحتوى الرئيسي والقائمة الجانبية -->
+    <div class="flex-1 max-w-[1600px] w-full mx-auto flex relative">
+        <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+        <aside id="sidebar" class="fixed lg:sticky top-[65px] right-0 z-30 w-80 h-[calc(100vh-65px)] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 overflow-y-auto transition-transform duration-300 translate-x-full lg:translate-x-0 shrink-0 flex flex-col justify-between">
+            <div class="p-4 space-y-6">
+                <div>
+                    <h2 class="text-xs font-extrabold text-brand-600 dark:text-sky-400 mb-2.5 px-2">القسم الأول: الأساسيات، الطاقة، و Syscon</h2>
+                    <nav id="nav-part-1" class="space-y-1.5"></nav>
+                </div>
+                <div>
+                    <h2 class="text-xs font-extrabold text-brand-500 dark:text-sky-300 mb-2.5 pt-2 border-t border-slate-200 dark:border-slate-800 px-2">القسم الثاني: RSX، التخزين، Blu-ray، والتشخيص</h2>
+                    <nav id="nav-part-2" class="space-y-1.5"></nav>
+                </div>
+            </div>
+            <div class="p-4 m-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-xs space-y-1">
+                <p class="font-bold">إعداد: فني مهندس/ هيثم زيدان</p>
+                <p class="text-slate-500 dark:text-slate-400">طولكرم - فلسطين • جوال: 0599827982</p>
+                <button onclick="resetProgress()" class="mt-2 text-[11px] text-rose-600 dark:text-rose-400 hover:underline font-semibold">إعادة تعيين التقدم المحفوظ</button>
+            </div>
+        </aside>
+
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div class="space-y-2 max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="lesson-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-600 dark:bg-brand-900/60 dark:text-sky-300">الدرس 1 من 15</span>
+                            <span id="lesson-part-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800">القسم الأول</span>
+                            <span id="lesson-status-badge" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300">✓ مكتمل</span>
+                        </div>
+                        <h2 id="lesson-title" class="text-xl sm:text-2xl lg:text-3xl font-black"></h2>
+                        <p id="lesson-subtitle" class="text-sm sm:text-base text-slate-600 dark:text-slate-400"></p>
+                    </div>
+                    <button id="complete-lesson-btn" onclick="toggleLessonComplete()" class="px-4 py-2.5 rounded-2xl font-bold text-sm transition flex items-center gap-2 shrink-0"></button>
+                </div>
+
+                <!-- التبويبات الأربعة -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+                    <button onclick="switchTab('summary')" id="tab-summary" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">📖 الملخص التفاعلي</button>
+                    <button onclick="switchTab('sim')" id="tab-sim" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🔬 الرسوم والمحاكيات</button>
+                    <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🗂️ البطاقات التعليمية</button>
+                    <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🎯 الاختبار القصير</button>
+                </div>
+            </div>
+
+            <div id="tab-content" class="space-y-6"></div>
+
+            <div class="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <button id="prev-lesson-btn" onclick="navigateLesson(-1)" class="px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold text-sm disabled:opacity-40">→ الدرس السابق</button>
+                <button id="next-lesson-btn" onclick="navigateLesson(1)" class="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm disabled:opacity-40">الدرس التالي ←</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- نافذة الشهادة القابلة للطباعة -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 bg-slate-900/75 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white text-slate-900 max-w-3xl w-full rounded-3xl p-6 sm:p-10 shadow-2xl border-8 border-double border-brand-600 relative my-auto text-center space-y-4">
+            <button onclick="closeCertificateModal()" class="no-print absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 font-bold">✕</button>
+            <i class="fa-brands fa-playstation text-5xl text-brand-600"></i>
+            <p class="text-sm font-bold text-brand-600">أكاديمية المعرفة لصيانة أجهزة PlayStation 3</p>
+            <h2 class="text-3xl font-black">شهادة إتمام دورة تدريبية متخصصة</h2>
+            <input type="text" id="student-name-input" placeholder="اكتب اسمك الكامل هنا للطباعة..." class="max-w-md w-full text-center text-xl font-black text-brand-600 border-b-2 border-dashed border-brand-500 focus:outline-none py-1 bg-transparent">
+            <p class="text-sm text-slate-700 max-w-2xl mx-auto">قد أتم بنجاح البرنامج التدريبي في صيانة وتشخيص وإصلاح أجهزة PlayStation 3 بكافة إصداراتها (Fat 90nm/65nm، Slim 2000/2500/3000، و Super Slim 4000/4200/4300).</p>
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t text-xs sm:text-sm">
+                <div><p class="text-slate-500">نسبة الإنجاز</p><p id="cert-progress" class="font-black text-brand-600 text-base">0%</p></div>
+                <div><p class="text-slate-500">إشراف واعتماد</p><p class="font-black">م. هيثم زيدان</p></div>
+                <div><p class="text-slate-500">تاريخ الإصدار</p><p id="cert-date" class="font-bold"></p></div>
+            </div>
+            <div class="no-print pt-4 flex justify-center gap-3">
+                <button onclick="window.print()" class="px-6 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm">🖨️ طباعة / حفظ PDF</button>
+                <button onclick="closeCertificateModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 font-bold text-sm">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl text-sm font-semibold"></div>
+
+    <!-- قسم الدعم -->
+    <section class="support-section py-4 px-3 sm:px-6">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="support-card p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="support-heart-icon"><i class="fa-solid fa-heart"></i></div>
+                    <p class="font-bold text-sm">إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد:</p>
+                </div>
+                <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                    <i class="fa-brands fa-patreon text-lg"></i><span>ادعم المحتوى على Patreon</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="no-print bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="text-center sm:text-right space-y-1">
+                <p class="font-extrabold">أكاديمية المعرفة لصيانة أجهزة PlayStation 3 بكافة إصداراتها</p>
+                <p class="text-slate-500 dark:text-slate-400">جميع الحقوق محفوظة © <span id="footer-year">2026</span> — تطوير وتصميم: <strong>هيثم زيدان</strong></p>
+            </div>
+            <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white font-bold">
+                <i class="fa-brands fa-github text-lg"></i><span>GitHub • wazefapress</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // قاعدة بيانات الدروس الـ 15 الخاصة بصيانة أجهزة PlayStation 3 بكافة إصداراتها
+        const lessonsData = [
+            {
+                id: 1, part: 1,
+                title: "الفروق المعمارية بين إصدارات PS3",
+                subtitle: "Fat (90nm / 65nm)، Slim (2000 / 2500 / 3000)، و Super Slim (4000 / 4200 / 4300).",
+                safetyWarning: "تنبيه: تحتوي جميع أجهزة PS3 على مزودات طاقة داخلية عالية الجهد؛ افصل الكابل الرئيسي قبل الفتح وانتظر تفريغ المكثفات.",
+                sections: [
+                    { title: "1. PS3 Fat (90nm / 65nm)", icon: "📦", symptoms: "حرارة عالية، استهلاك طاقة مرتفع، وتوافق PS2 في بعض الموديلات المبكرة.", diagnosis: "معالجات CELL و RSX بدقة 90nm أكثر عرضة للإجهاد الحراري ومكثفات NEC/TOKIN.", repair: "صيانة تبريد دورية ومراقبة أكواد Syscon.", verification: "استقرار تحت الضغط." },
+                    { title: "2. PS3 Slim (2000 / 2500 / 3000)", icon: "🎮", symptoms: "انخفاض واضح في الحرارة والاستهلاك؛ 2500 تدعم CFW في أغلب الدفعات.", diagnosis: "2000 تستخدم شرائح 65nm/45nm، بينما 3000 تقلصت فيها بعض ميزات التعديل وتغيرت لوحة Blu-ray.", repair: "فحص كابل الطاقة والبطارية الداخلية للـ RTC.", verification: "إقلاع سريع وهادئ." },
+                    { title: "3. PS3 Super Slim (4000 / 4200 / 4300)", icon: "✨", symptoms: "باب انزلاقي ميكانيكي وتصميم خفيف مع تخزين داخلي محدود في بعض النسخ.", diagnosis: "أقل عرضة لأعطال RSX الحرارية، لكنها تتطلب فحص مفاتيح الباب وموصلات SATA.", repair: "تنظيف المسار الانزلاقي وحماية الفلاتات.", verification: "قراءة مستقرة." }
+                ],
+                dtcTable: [
+                    { code: "Fat 90/65nm", meaning: "الجيل الأول", cause: "PSU عالي القدرة • NEC/TOKIN • حرارة أعلى" },
+                    { code: "Slim 20/25/30", meaning: "الجيل النحيف", cause: "كفاءة أعلى • 2500 مرنة • 3000 مراجعة أحدث" },
+                    { code: "Super Slim 4x", meaning: "الجيل الأخير", cause: "باب انزلاقي • استهلاك منخفض" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "ما أبرز فرق حراري بين Fat 90nm و Slim/Super Slim؟", a: "دقة التصنيع الأصغر (65nm/45nm/40nm) تقلل الحرارة والاستهلاك بشكل كبير." },
+                    { q: "أي سلسلة تضم موديلات 2000 و 2500 و 3000؟", a: "سلسلة PlayStation 3 Slim." },
+                    { q: "بماذا يتميز Super Slim (4000/4200/4300)؟", a: "باب انزلاقي ميكانيكي، كفاءة طاقة عالية، وموثوقية حرارية أفضل." },
+                    { q: "ما أهمية معرفة رقم الموديل قبل الصيانة؟", a: "لتحديد نوع الفلاش (NOR/NAND)، PSU، وتوافق العدسة والـ CFW." }
+                ],
+                quiz: [
+                    { q: "أي إصدار يُعد الأكثر عرضة للإجهاد الحراري ومكثفات NEC/TOKIN؟", options: ["PS3 Fat 90nm", "Slim 3000", "Super Slim 4300", "PS3 Mini"], correct: 0, exp: "Fat 90nm يستهلك طاقة أعلى ويولد حرارة أكبر." },
+                    { q: "سلسلة Super Slim تشمل؟", options: ["2000/2500", "4000/4200/4300", "CECHA/CECHC", "SCPH-90000"], correct: 1, exp: "4000/4200/4300 هي إصدارات Super Slim." },
+                    { q: "أي موديل يعتمد على باب انزلاقي للقرص؟", options: ["Super Slim", "Fat", "Slim 2000", "PS2"], correct: 0, exp: "تصميم ميكانيكي انزلاقي." },
+                    { q: "الهدف من تحديد الموديل قبل الفك؟", options: ["تحديد PSU والفلاش والقطع المتوافقة", "تغيير لون الهيكل", "زيادة سعة RAM", "لا فائدة"], correct: 0, exp: "يمنع أخطاء الاستبدال." },
+                    { q: "معمارية PS3 الأساسية تجمع بين؟", options: ["CELL و RSX", "x86 و RDNA2", "ARM و Adreno", "MIPS و Emotion"], correct: 0, exp: "CELL للمعالجة و RSX للرسوميات." }
+                ]
+            },
+            {
+                id: 2, part: 1,
+                title: "أدوات الورشة والـ ESD والـ Multimeter والـ Syscon UART",
+                subtitle: "حماية ESD، ملتيميتر رقمي، محول USB-TTL لـ Syscon UART، ومعدات اللحام.",
+                safetyWarning: "استخدم سوار تأريض ESD وفصلاً آمناً للتيار عند توصيل محول UART إلى نقاط Syscon TX/RX.",
+                sections: [
+                    { title: "1. السلامة والقياس الكهربائي", icon: "🧰", symptoms: "تلف شرائح الإدخال أو قراءات خاطئة.", diagnosis: "ملتيميتر دقيق + حصيرة وسوار ESD + فحص بصري بالمجهر.", repair: "الاعتماد على الفحص البارد قبل حقن أي جهد أو توصيل PSU.", verification: "قراءات مستقرة." },
+                    { title: "2. قراءة Syscon UART", icon: "💻", symptoms: "ظهور YLOD أو RLOD دون معرفة السبب الدقيق.", diagnosis: "توصيل محول UART (3.3V منطقي) بـ TX/RX و GND لقراءة سجل الأخطاء.", repair: "تفسير الأكواد مثل 1001/1002/1200/1701/3001/4001.", verification: "استخراج سجل نظيف." }
+                ],
+                dtcTable: [
+                    { code: "UART 3.3V", meaning: "منفذ تشخيص Syscon", cause: "تجنب إشارات 5V المباشرة على أطراف الحساسات" },
+                    { code: "ESD Safe", meaning: "حماية الشحنات", cause: "ضرورية للوحات الأم والـ U.FL" }
+                ],
+                simType: "sysconSim",
+                flashcards: [
+                    { q: "ما فائدة Syscon UART في صيانة PS3؟", a: "قراءة أكواد الأعطال الدقيقة وراء YLOD و RLOD." },
+                    { q: "لماذا نلتزم بمعايير ESD؟", a: "لحماية الشرائح الدقيقة والموصلات من التفريغ الساكن." },
+                    { q: "أداة أساسية لكشف القصر على 12V و Standby؟", a: "ملتيميتر رقمي بوضع الاستمرارية والمقاومة." },
+                    { q: "لماذا نستخدم فلكس نظيفاً؟", a: "لمنع الجسور القصديرية وحماية مسارات اللوحة." }
+                ],
+                quiz: [
+                    { q: "الهدف الأساسي من Syscon UART؟", options: ["قراءة أكواد الأعطال الداخلية", "رفع سعة القرص", "تنظيف العدسة", "تحديث التلفاز"], correct: 0, exp: "يختصر تشخيص YLOD/RLOD." },
+                    { q: "إجراء أساسي لحماية اللوحة من الشحنات الساكنة؟", options: ["التزام ESD", "لمس اللوحة بالصوف", "تسخين عشوائي", "لا شيء"], correct: 0, exp: "يمنع التلف الصامت." },
+                    { q: "فحص القصر البارد يُجرى بـ؟", options: ["ملتيميتر وفصل الطاقة", "توصيل 220V مباشرة", "إزالة المروحة", "لا يلزم"], correct: 0, exp: "أمان تام." },
+                    { q: "أداة فحص اللحامات الدقيقة؟", options: ["مجهر أو عدسة مكبرة", "مطرقة", "مقص", "شريط"], correct: 0, exp: "يكشف الجسور والتشققات." },
+                    { q: "منطق إشارات UART في الأنظمة المدمجة غالباً؟", options: ["3.3V", "240V", "48V", "120V AC"], correct: 0, exp: "احذر من رفع الجهد." }
+                ]
+            },
+            {
+                id: 3, part: 1,
+                title: "التفكيك والتنظيف وتجديد المعجون (مع التنبيه لدقة فك IHS لـ CELL و RSX)",
+                subtitle: "تنظيف المشتت، اختيار المعجون، والمخاطر العالية لنزع IHS عن CELL و RSX.",
+                safetyWarning: "تحذير شديد: نزع IHS عن معالج CELL (بسبب الغراء اللاصق القوي) قد يقطع مسارات دقيقة ويدمر الجهاز نهائياً؛ لا يُنصح به إلا للمتمرسين جداً.",
+                sections: [
+                    { title: "1. التبريد وتجديد المعجون", icon: "❄️", symptoms: "ارتفاع سرعة المروحة أو تحذيرات الحرارة.", diagnosis: "جفاف المعجون الحراري أو انسداد زعانف المشتت.", repair: "تنظيف بـ IPA 99% ووضع معجون حراري عالي الجودة دون إفراط.", verification: "استقرار الحرارة تحت الضغط." },
+                    { title: "2. دقة فك IHS لـ CELL و RSX", icon: "⚠️", symptoms: "استمرار الحرارة العالية رغم تبديل المعجون الخارجي.", diagnosis: "CELL غالباً مرتبط بلاصق قوي يصعب فكه، بينما RSX أسهل نسبياً في بعض الموديلات.", repair: "تقييم الجدوى قبل أي محاولة Delid واستخدام أدوات مخصصة.", verification: "عدم وجود خدوش على القالب." }
+                ],
+                dtcTable: [
+                    { code: "CELL IHS", meaning: "غطاء معالج CELL", cause: "خطر قطع مسارات مرتفع جداً عند الفك" },
+                    { code: "RSX IHS", meaning: "غطاء معالج RSX", cause: "يحتاج حرارة وحذراً لتفادي كسر القالب" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "لماذا يُعد فك IHS لمعالج CELL أخطر من RSX؟", a: "لوجود مادة لاصقة قوية تلتصق بالسطح وقرب المسارات الحساسة." },
+                    { q: "متى نكتفي بتجديد المعجون الخارجي فقط؟", a: "عندما تكون الحرارة مستقرة أو مقبولة بعد التنظيف." },
+                    { q: "كيف ننظف بقايا المعجون القديم؟", a: "بـ IPA 99% وأداة غير كاشطة." },
+                    { q: "ما أثر الإفراط في المعجون الحراري؟", a: "ضعف كفاءة التوصيل أو تسرب الفائض حول الشريحة." }
+                ],
+                quiz: [
+                    { q: "أخطر خطوة حرارية في صيانة PS3 Fat؟", options: ["نزع IHS عن CELL دون خبرة", "تنظيف المروحة", "مسح الغلاف", "تبديل كابل HDMI"], correct: 0, exp: "قد يدمر المعالج نهائياً." },
+                    { q: "مذيب آمن لتنظيف المعجون القديم؟", options: ["IPA 99%", "الماء", "الزيت", "الأسيتون العشوائي"], correct: 0, exp: "يتبخر دون أثر." },
+                    { q: "ارتفاع صوت المروحة بعد فترة يشير غالباً لـ؟", options: ["غبار أو جفاف المعجون", "تلف البطارية", "نقص الذاكرة", "لا شيء"], correct: 0, exp: "يُفحص التبريد." },
+                    { q: "قبل إعادة تركيب المشتت نتحقق من؟", options: ["تثبيت المشابك والبراغي بالتوازن", "إزالة المروحة", "فصل المستشعر", "لا شيء"], correct: 0, exp: "لضمان تلامس متساوٍ." },
+                    { q: "المعجون الحراري الجيد يهدف إلى؟", options: ["ملء الفراغات المجهرية", "عزل الكهرباء عن المروحة", "زيادة سعة القرص", "لا شيء"], correct: 0, exp: "تحسين النقل الحراري." }
+                ]
+            },
+            {
+                id: 4, part: 1,
+                title: "الفحص البارد واكتشاف القصر (12V / 5V / 3.3V / SB)",
+                subtitle: "قياس ممانعات خطوط التغذية الرئيسية و Standby واكتشاف القصر الصامت.",
+                safetyWarning: "افصل مزود الطاقة والبطارية الداخلية تماماً قبل إجراء أي قياس مقاومة أو استمرارية.",
+                sections: [
+                    { title: "1. فحص خطوط 12V و 5V و 3.3V و SB", icon: "🔍", symptoms: "انطفاء فوري أو غياب لمبة Standby.", diagnosis: "وجود قصر مع GND على أحد خطوط التغذية أو الموسفتات.", repair: "عزل العنصر المقصور بحقن جهد محدود أو فحص حراري قبل التشغيل.", verification: "عودة الممانعة للحد الطبيعي." }
+                ],
+                dtcTable: [
+                    { code: "12V Rail", meaning: "خط الطاقة الرئيسي", cause: "يغذي VRM و RSX والمروحة" },
+                    { code: "SB / 5V / 3.3V", meaning: "خطوط الاستعداد والمنطق", cause: "أي قصر يمنع الإقلاع" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "ماذا يسبب قصر 12V مع GND؟", a: "فصل PSU فوراً أو إضاءة مؤشر خطأ." },
+                    { q: "ما أهمية فحص خط Standby (SB)؟", a: "للتأكد من وصول التغذية الأولية لـ Syscon." },
+                    { q: "كيف نفحص الموسفتات بارداً؟", a: "بقياس عدم وجود قصر بين Drain و Source و Gate." },
+                    { q: "متى نستخدم حقن الجهد؟", a: "فقط بعد ثبوت القصر وتحديد الجهد الآمن للخط." }
+                ],
+                quiz: [
+                    { q: "غياب لمبة Standby قد يرتبط بـ؟", options: ["عطل PSU أو قصر في خط SB", "تلف القرص", "نقص المساحة", "لا شيء"], correct: 0, exp: "افحص التغذية الأولية." },
+                    { q: "قصر صريح على 12V يظهر كـ؟", options: ["ممانعة قريبة جداً من 0Ω", "12V ثابتة", "مفتوح OL", "لا شيء"], correct: 0, exp: "يحتاج عزلاً قبل التشغيل." },
+                    { q: "شرط الفحص البارد الصحيح؟", options: ["فصل الطاقة كلياً", "تشغيل اللعبة", "توصيل HDMI", "لا شيء"], correct: 0, exp: "يحمي العداد واللوحة." },
+                    { q: "خط 3.3V يخدم؟", options: ["دوائر المنطق والتحكم", "المروحة فقط", "الغطاء", "لا شيء"], correct: 0, exp: "ضروري للإقلاع." },
+                    { q: "بعد إزالة القصر نتحقق من؟", options: ["القياس البارد ثم الجهد", "التغليف فوراً", "إهمال الاختبار", "لا شيء"], correct: 0, exp: "تأكيد الأمان." }
+                ]
+            },
+            {
+                id: 5, part: 1,
+                title: "مزودات الطاقة الداخلية (APS / EADP / DPS)",
+                subtitle: "مقارنة مزودات الطاقة في Fat و Slim و Super Slim وفحص الأعطال.",
+                safetyWarning: "مكثفات الجهد العالي في PSU تحتفظ بالطاقة؛ لا تلمس نقاط 220V/110V أثناء الفحص.",
+                sections: [
+                    { title: "1. عائلات PSU في PS3", icon: "⚡", symptoms: "إعادة تشغيل تحت الضغط أو انطفاء مفاجئ.", diagnosis: "تدهور المكثفات أو ضعف مرحلة 12V في APS/EADP/DPS.", repair: "فحص خرج 12V و Standby واستبدال المزود بآخر متوافق للموديل.", verification: "ثبات الجهد أثناء اللعب." }
+                ],
+                dtcTable: [
+                    { code: "APS / EADP / DPS", meaning: "مزودات PS3", cause: "تختلف القدرة والأبعاد حسب الجيل" },
+                    { code: "12V Load", meaning: "اختبار الحمل", cause: "يكشف ضعف PSU تحت الضغط" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "لماذا قد يعمل الجهاز في القائمة وينطفئ داخل اللعبة؟", a: "لهبوط جهد 12V تحت الحمل أو ضعف المكثفات/VRM." },
+                    { q: "هل جميع مزودات PS3 قابلة للتبديل العشوائي؟", a: "لا، تختلف الموصلات والقدرة والمقاسات بين الإصدارات." },
+                    { q: "ما الخطوة الأولى عند الشك في PSU؟", a: "فحص خرج Standby و 12V وغياب القصر على اللوحة." },
+                    { q: "ما خطر استمرار التشغيل على PSU متذبذب؟", a: "إجهاد دوائر VRM والمكثفات." }
+                ],
+                quiz: [
+                    { q: "انطفاء الجهاز عند بدء لعبة ثقيلة قد يشير لـ؟", options: ["ضعف 12V في PSU أو VRM", "تلف كابل AV", "نقص اللغة", "لا شيء"], correct: 0, exp: "يظهر تحت الحمل." },
+                    { q: "قبل استبدال PSU نتحقق من؟", options: ["التوافق والموصل والقدرة", "اللون فقط", "الوزن فقط", "لا شيء"], correct: 0, exp: "لمنع التلف." },
+                    { q: "الاختصارات APS / EADP / DPS تشير إلى؟", options: ["مصنعي/سلاسل مزودات PS3", "أنواع الأقراص", "أكواد HDMI", "لا شيء"], correct: 0, exp: "موجودة على ملصق المزود." },
+                    { q: "فحص Standby يسبق؟", options: ["تشغيل الحمل الكامل", "إغلاق الورشة", "تغيير الغلاف", "لا شيء"], correct: 0, exp: "تأكد من الأساس أولاً." },
+                    { q: "أهم معيار بعد تبديل PSU؟", options: ["الثبات تحت الضغط والحرارة", "الشكل الخارجي", "سرعة المروحة فقط", "لا شيء"], correct: 0, exp: "ضمان الجودة." }
+                ]
+            },
+            {
+                id: 6, part: 1,
+                title: "أعطال الإقلاع والـ YLOD والـ RLOD وقراءة Syscon Error Codes",
+                subtitle: "فهم Yellow Light of Death و Red Light of Death ورموز Syscon (1001, 1002, 1200, 1701, 3001, 4001).",
+                safetyWarning: "إعادة التسخين العشوائية (Hairdryer / Towel Trick) لا تعالج YLOD وتؤدي لتلف دائم.",
+                sections: [
+                    { title: "1. Syscon Error Codes", icon: "📟", symptoms: "ومضة صفراء ثم حمراء (YLOD) أو وميض أحمر مستمر (RLOD).", diagnosis: "قراءة UART تكشف مصدر الخطأ: 1001/1002 (طاقة/VRM)، 1200/1701 (حرارة/مستشعرات)، 3001/4001 (تنظيم/اتصال شرائح).", repair: "معالجة السبب الفعلي (مكثفات، VRM، تبريد، أو BGA) وليس التسخين العشوائي.", verification: "إقلاع مستقر دون تسجيل أخطاء جديدة." }
+                ],
+                dtcTable: [
+                    { code: "1001 / 1002", meaning: "طاقة / VRM", cause: "تحقق من خطوط التغذية والمكثفات" },
+                    { code: "1200 / 1701", meaning: "حرارة / تحسس", cause: "تحقق من التبريد والمستشعرات" },
+                    { code: "3001 / 4001", meaning: "تنظيم / اتصال", cause: "فحص VRM وشرائح المعالجة" }
+                ],
+                simType: "sysconSim",
+                flashcards: [
+                    { q: "ماذا يمثل كود Syscon 1001/1002؟", a: "خللاً مرتبطاً بالطاقة أو تنظيم الجهد/المكثفات." },
+                    { q: "ماذا تعني أكواد 1200/1701؟", a: "مؤشرات حرارية أو استشعار حرارة تستدعي فحص التبريد." },
+                    { q: "لماذا نرفض حيل التسخين المنزلية؟", a: "لأنها لا تصلح العطل وتدمر اللوحة والمكونات." },
+                    { q: "ما دور أكواد 3001/4001؟", a: "توجيه الفحص نحو تنظيم الطاقة والاتصال بين الشرائح." }
+                ],
+                quiz: [
+                    { q: "YLOD تعني؟", options: ["فشل إقلاع يظهر بومضة صفراء ثم حمراء", "اكتمال التحديث", "توصيل اليد", "لا شيء"], correct: 0, exp: "تحتاج قراءة Syscon." },
+                    { q: "أكواد 1001 و 1002 ترتبط غالباً بـ؟", options: ["الطاقة/VRM", "العدسة فقط", "كابل USB", "لا شيء"], correct: 0, exp: "افحص التغذية والمكثفات." },
+                    { q: "أفضل أداة لتشخيص YLOD؟", options: ["Syscon UART", "مقص", "مروحة إضافية", "لا شيء"], correct: 0, exp: "تحدد مسار العطل." },
+                    { q: "أكواد 3001 و 4001 تستدعي فحص؟", options: ["تنظيم الجهد والاتصال", "لون الغلاف", "الساعة", "لا شيء"], correct: 0, exp: "تشخيص متقدم." },
+                    { q: "إجراء مرفوض تماماً في YLOD؟", options: ["التسخين العشوائي بالمنشفة", "الفحص البارد", "قراءة UART", "قياس 12V"], correct: 0, exp: "يدمر اللوحة." }
+                ]
+            },
+            {
+                id: 7, part: 1,
+                title: "دوائر VRM والموسفتات وشرائح الطاقة (NEC/TOKIN Capacitors واستبدالها بمصفوفة Tantalum/MLCC)",
+                subtitle: "تشخيص تدهور NEC/TOKIN والبدائل الهندسية بمصفوفة Tantalum / MLCC.",
+                safetyWarning: "مكثفات التانتالوم حساسة للقطبية والجهد العكسي؛ راقب القطبية والسعة والـ ESR بدقة.",
+                sections: [
+                    { title: "1. NEC/TOKIN وبدائلها", icon: "🔋", symptoms: "انطفاء تحت الضغط أو كود 1001/1002/3001/4001.", diagnosis: "ارتفاع ESR أو فقدان سعة مكثفات NEC/TOKIN في أجهزة Fat.", repair: "استبدالها بمصفوفة متوازنة من Tantalum / MLCC حسب المخططات الموثقة.", verification: "ثبات الجهد أثناء التشغيل المكثف." }
+                ],
+                dtcTable: [
+                    { code: "NEC/TOKIN", meaning: "مكثفات تنعيم عالية السعة", cause: "تتدهور حرارياً في Fat" },
+                    { code: "Tantalum/MLCC", meaning: "مصفوفة بديلة", cause: "تتطلب موازنة السعة والقطبية" }
+                ],
+                simType: "faultMatrix",
+                flashcards: [
+                    { q: "ما عرض تدهور NEC/TOKIN النموذجي؟", a: "انطفاء مفاجئ تحت الضغط أو فشل إقلاع متقطع." },
+                    { q: "لماذا نستخدم مصفوفة متعددة بدلاً من مكثف واحد؟", a: "لتوزيع التيار وتقليل المقاومة المكافئة (ESR)." },
+                    { q: "ما خطأ شائع عند تركيب التانتالوم؟", a: "عكس القطبية أو عدم كفاية السعة الكلية." },
+                    { q: "هل كل YLOD سببه NEC/TOKIN؟", a: "لا، يجب تأكيد ذلك عبر Syscon والقياس." }
+                ],
+                quiz: [
+                    { q: "سبب شائع لانطفاء PS3 Fat داخل الألعاب؟", options: ["تدهور NEC/TOKIN أو VRM", "تلف البطارية", "نقص الصوت", "لا شيء"], correct: 0, exp: "يهبط الجهد تحت الحمل." },
+                    { q: "البديل الهندسي الشائع لـ NEC/TOKIN؟", options: ["مصفوفة Tantalum / MLCC", "مقاومة كربونية", "فيوز زجاجي", "لا شيء"], correct: 0, exp: "بمراعاة السعة والقطبية." },
+                    { q: "عند لحام مكثفات التانتالوم نراقب؟", options: ["القطبية والسعة", "اللون فقط", "الوزن", "لا شيء"], correct: 0, exp: "عكسها يسبب قصراً." },
+                    { q: "فائدة المصفوفة المتوازنة؟", options: ["تحسين الاستجابة وتقليل ESR", "زيادة الحجم الخارجي", "إلغاء التبريد", "لا شيء"], correct: 0, exp: "أداء كهربائي أفضل." },
+                    { q: "قبل الاستبدال نتحقق من؟", options: ["Syscon وغياب قصر RSX/CELL", "تاريخ اللعبة", "لون الغلاف", "لا شيء"], correct: 0, exp: "لتجنب جهد ضائع." }
+                ]
+            },
+            {
+                id: 8, part: 1,
+                title: "منافذ HDMI و AV Multi Out و USB و Ethernet",
+                subtitle: "إصلاح المنافذ، فحص ملفات الحماية والدايودات، ومعالجة غياب الإشارة أو الشبكة.",
+                safetyWarning: "تجنب سحب كابلات HDMI أو USB بزاوية حادة حتى لا تقتلع وسادات اللوحة.",
+                sections: [
+                    { title: "1. المنافذ الطرفية", icon: "🔌", symptoms: "لا إشارة HDMI، فصل USB، أو عدم تعرف Ethernet.", diagnosis: "كسر ميكانيكي في المنفذ أو تلف مرشحات/دايودات الحماية.", repair: "استبدال المنفذ بحرارة متوازنة وفحص استمرارية المسارات.", verification: "عمل جميع المنافذ بالتوازي." }
+                ],
+                dtcTable: [
+                    { code: "HDMI", meaning: "إخراج رقمي", cause: "يفحص مع AV للتمييز بين المنفذ و RSX" },
+                    { code: "USB / ETH", meaning: "إدخال وشبكة", cause: "تتأثر بالشحنات الساكنة" }
+                ],
+                simType: "faultMatrix",
+                flashcards: [
+                    { q: "كيف نفرق بين عطل منفذ HDMI وعطل RSX؟", a: "باختبار AV Multi Out؛ وجود صورة على AV يرجّح مشكلة HDMI." },
+                    { q: "ما سبب عدم استقرار كابل HDMI؟", a: "تشقق لحام الأرجل أو انحناء اللسان الداخلي." },
+                    { q: "ماذا نفحص بعد لحام منفذ جديد؟", a: "غياب القصر بين المسارات وسلامة الإشارة." },
+                    { q: "أداة تنظيف بقايا الفلكس؟", a: "IPA 99%." }
+                ],
+                quiz: [
+                    { q: "صورة على AV وغيابها على HDMI يشير غالباً لـ؟", options: ["مشكلة في منفذ/مسار HDMI", "تلف المروحة", "نقص الذاكرة", "لا شيء"], correct: 0, exp: "استبعاد RSX الكلي." },
+                    { q: "قبل رفع منفذ HDMI يجب؟", options: ["استخدام فلكس وحرارة مناسبة", "سحبه بالكماشة", "طرقه", "لا شيء"], correct: 0, exp: "لحماية الوسادات." },
+                    { q: "تعطل منافذ USB قد يرتبط بـ؟", options: ["فيوز/حماية أو كسر المنفذ", "تغيير اللغة", "تنظيف العدسة", "لا شيء"], correct: 0, exp: "افحص التغذية." },
+                    { q: "فحص Ethernet يشمل؟", options: ["المؤشرات والاتصال والكابل", "حرارة الليزر", "البطارية", "لا شيء"], correct: 0, exp: "تشخيص مباشر." },
+                    { q: "الاختبار النهائي للمنافذ؟", options: ["فحص كل منفذ فعلياً", "النظر فقط", "القياس النظري", "لا شيء"], correct: 0, exp: "تأكيد الجودة." }
+                ]
+            },
+            {
+                id: 9, part: 2,
+                title: "شريحة RSX ودايودات الحماية وإخراج الصورة",
+                subtitle: "تشخيص أعطال العرض، التقطيع الرسومي، ودايودات حماية الإخراج.",
+                safetyWarning: "افحص دايودات الحماية والمنفذ قبل افتراض تلف داخلي في شريحة RSX.",
+                sections: [
+                    { title: "1. RSX وإخراج الفيديو", icon: "🖥️", symptoms: "خطوط/تقطيع رسومي أو غياب إشارة على كلا المنفذين.", diagnosis: "خلل في تغذية RSX، دايودات الحماية، أو اتصال BGA.", repair: "فحص الجهود والدايودات ثم تقييم معالجة RSX.", verification: "عرض مستقر دون تشويش." }
+                ],
+                dtcTable: [
+                    { code: "RSX", meaning: "معالج الرسوميات", cause: "يحتاج تغذية مستقرة وتبريداً" },
+                    { code: "ESD Diodes", meaning: "دايودات حماية", cause: "تحمي خطوط الإشارة" }
+                ],
+                simType: "faultMatrix",
+                flashcards: [
+                    { q: "ما عرض التقطيع الرسومي (Artifacts)؟", a: "خلل في ذاكرة/اتصال RSX أو تغذيتها." },
+                    { q: "لماذا نفحص دايودات الحماية؟", a: "لأن قصر أحدها قد يطفئ الإشارة أو يضعفها." },
+                    { q: "ما الفرق بين عطل المنفذ وعطل RSX؟", a: "تأثر HDMI و AV معاً يرجّح مساراً أعمق." },
+                    { q: "أهمية التبريد لـ RSX؟", a: "منع الاختناق الحراري وإطالة عمر اللحام." }
+                ],
+                quiz: [
+                    { q: "تقطيع ألوان وتشويش رسومي يشير لـ؟", options: ["RSX أو مسار العرض", "عطل المروحة فقط", "نقص مساحة القرص", "لا شيء"], correct: 0, exp: "يتطلب فحصاً دقيقاً." },
+                    { q: "دايودات الحماية على خطوط الفيديو وظيفتها؟", options: ["امتصاص التفريغ الزائد", "زيادة الدقة", "تسريع القرص", "لا شيء"], correct: 0, exp: "حماية الإشارة." },
+                    { q: "غياب الصورة على HDMI و AV معاً يستدعي؟", options: ["فحص Syscon والجهود و RSX", "تغيير الكابل فقط", "إزالة البطارية", "لا شيء"], correct: 0, exp: "تشخيص شامل." },
+                    { q: "حرارة RSX العالية تسرّع من؟", options: ["إجهاد اللحام والمكثفات", "تحسن الأداء", "انخفاض الصوت", "لا شيء"], correct: 0, exp: "لذلك التبريد حاسم." },
+                    { q: "بعد الصيانة نختبر؟", options: ["العرض تحت ضغط رسومي", "الصوت فقط", "اللمبة فقط", "لا شيء"], correct: 0, exp: "تأكيد الاستقرار." }
+                ]
+            },
+            {
+                id: 10, part: 2,
+                title: "التخزين الداخلي SATA 2.5\" HDD/SSD والتعامل مع فلاشات NOR/NAND و CFW/HEN",
+                subtitle: "فحص أقراص 2.5\" SATA، فلاشات NOR/NAND، ومراعاة التوافق مع CFW/HEN.",
+                safetyWarning: "احتفظ بنسخة احتياطية سليمة من ذاكرة NOR/NAND قبل أي قراءة/كتابة متقدمة.",
+                sections: [
+                    { title: "1. التخزين والفلاش والبرمجيات", icon: "💾", symptoms: "فشل التعرف على القرص أو حلقة إقلاع.", diagnosis: "تلف قطاعات SATA، سوء توصيل، أو خلل في بيانات الفلاش.", repair: "فحص القرص، التحقق من منفذ SATA، وتجنب الكتابة العشوائية على NOR/NAND.", verification: "إقلاع وقراءة مستقرة." }
+                ],
+                dtcTable: [
+                    { code: "2.5\" SATA", meaning: "التخزين الداخلي", cause: "يدعم HDD/SSD ضمن قيود النظام" },
+                    { code: "NOR / NAND", meaning: "ذاكرة النظام", cause: "تختلف حسب الموديل وتحتاج نسخاً احتياطية" }
+                ],
+                simType: "faultMatrix",
+                flashcards: [
+                    { q: "ما نوع واجهة القرص الداخلي في PS3؟", a: "SATA 2.5 بوصة." },
+                    { q: "لماذا نأخذ نسخة احتياطية من NOR/NAND؟", a: "لتجنب فقدان بيانات النظام أو Brick لا يمكن استعادته." },
+                    { q: "ما فرق NOR عن NAND في PS3؟", a: "يختلفان في السعة والتوزيع حسب مراجعة اللوحة." },
+                    { q: "أول فحص عند بطء القراءة؟", a: "فحص صحة القرص وسلامة التوصيل." }
+                ],
+                quiz: [
+                    { q: "واجهة التخزين الداخلي في PS3 هي؟", options: ["SATA 2.5\"", "NVMe M.2", "IDE 3.5\"", "CFexpress"], correct: 0, exp: "قرص 2.5 إنش SATA." },
+                    { q: "قبل أي عملية متقدمة على NOR/NAND يجب؟", options: ["أخذ نسخة احتياطية موثقة", "فصل المروحة", "تغيير الغلاف", "لا شيء"], correct: 0, exp: "حماية من الفقدان." },
+                    { q: "عدم تعرف القرص قد سببه؟", options: ["تلف القرص أو موصل SATA", "ضعف إشارة Wi-Fi", "لون اليد", "لا شيء"], correct: 0, exp: "افحص المكونات." },
+                    { q: "الهدف من استخدام حاسبة السعة؟", options: ["تقدير المساحة الفعلية المتاحة", "زيادة سرعة المعالج", "تبديل PSU", "لا شيء"], correct: 0, exp: "تخطيط التخزين." },
+                    { q: "التحقق بعد تركيب SSD/HDD يشمل؟", options: ["التهيئة والإقلاع والاختبار", "التركيب فقط", "لا يلزم", "تجاهل الخطأ"], correct: 0, exp: "تأكيد الجاهزية." }
+                ]
+            },
+            {
+                id: 11, part: 2,
+                title: "محرك الأقراص Blu-ray وربط اللوحة (Daughterboard Marriage) والعدسة KES-450/480",
+                subtitle: "توافق عدسات KES-450/480، فلاتة البيانات، وربط لوحة المحرك (Daughterboard).",
+                safetyWarning: "استبدال Daughterboard دون مراعاة الربط (Marriage) قد يمنع تشغيل الألعاب أو التحديثات.",
+                sections: [
+                    { title: "1. Blu-ray و Daughterboard", icon: "💿", symptoms: "عدم قراءة Blu-ray/DVD أو توقف التحديث.", diagnosis: "تلف عدسة KES-450/480، قطع فلاتة، أو عدم تطابق ربط اللوحة.", repair: "فحص الكابلات، تبديل العدسة المتوافقة، والحفاظ على اللوحة الأصلية عند الإمكان.", verification: "قراءة مستقرة لأقراص الاختبار." }
+                ],
+                dtcTable: [
+                    { code: "KES-450/480", meaning: "عدسات Blu-ray", cause: "تختلف حسب الموديل والجيل" },
+                    { code: "Marriage", meaning: "ربط اللوحة الفرعية", cause: "يربط المحرك باللوحة الأم" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "ما خطورة استبدال Daughterboard عشوائياً؟", a: "فقدان التوافق/الربط مع اللوحة الأم." },
+                    { q: "أين نجد عدسات KES-450/480؟", a: "في وحدات Blu-ray لأجيال PS3 المختلفة." },
+                    { q: "ما أول فحص عند عدم دوران القرص؟", a: "الفلاتات والتغذية ثم العدسة والميكانيك." },
+                    { q: "لماذا ننظف العدسة بحذر؟", a: "لتفادي خدش الطبقة البصرية." }
+                ],
+                quiz: [
+                    { q: "ربط لوحة المحرك باللوحة الأم يُعرف بـ؟", options: ["Marriage", "Overclock", "Delid", "Reball"], correct: 0, exp: "مهم لتوافق المحرك." },
+                    { q: "KES-450 / KES-480 تشير إلى؟", options: ["وحدات/عدسات Blu-ray", "مزودات طاقة", "مراوح", "لا شيء"], correct: 0, exp: "تحقق من التوافق." },
+                    { q: "انقطاع فلاتة البيانات يسبب؟", options: ["فشل القراءة أو التعرف", "زيادة الدقة", "تحسن الصوت", "لا شيء"], correct: 0, exp: "افحص الموصلات." },
+                    { q: "أفضل ممارسة عند صيانة المحرك؟", options: ["الإبقاء على اللوحة الأصلية إن أمكن", "تبديلها دائماً", "إزالة الفلاتة", "لا شيء"], correct: 0, exp: "يحافظ على الربط." },
+                    { q: "بعد الصيانة نختبر؟", options: ["قراءة الأقراص وثبات الإقلاع", "البطارية فقط", "اللون", "لا شيء"], correct: 0, exp: "فحص عملي." }
+                ]
+            },
+            {
+                id: 12, part: 2,
+                title: "إعادة اللحام وإعادة الكرات (Reflow vs Reballing / Frankenstein Mod لـ RSX 65nm/40nm)",
+                subtitle: "المقارنة التقنية بين Reflow و Reballing ومفهوم Frankenstein Mod لـ RSX.",
+                safetyWarning: "الـ Reflow حل مؤقت غير موصى به؛ أي تعديل BGA أو Frankenstein Mod يتطلب معدات احترافية ودقة عالية.",
+                sections: [
+                    { title: "1. Reflow vs Reballing vs Frankenstein Mod", icon: "🔬", symptoms: "أعطال BGA متكررة أو إجهاد حراري مزمن في Fat.", diagnosis: "Reflow يعيد صهر القصدير دون استبدال الكرات، Reballing يعيد تشكيلها، و Frankenstein Mod يعتمد على تركيب RSX أحدث (65nm/40nm) في حالات مدروسة.", repair: "تقييم الجدوى الفنية والاقتصادية قبل أي تدخل BGA.", verification: "اختبارات ضغط وحرارة صارمة." }
+                ],
+                dtcTable: [
+                    { code: "Reflow", meaning: "إعادة صهر مؤقتة", cause: "معدل فشل مرتفع على المدى الطويل" },
+                    { code: "Reballing", meaning: "إعادة تشكيل الكرات", cause: "يتطلب محطة BGA دقيقة" },
+                    { code: "Frankenstein", meaning: "ترقية RSX (65/40nm)", cause: "إجراء متقدم جداً لبعض أجهزة Fat" }
+                ],
+                simType: "sysconSim",
+                flashcards: [
+                    { q: "لماذا يُعد Reflow غير مفضل مهنياً؟", a: "لأنه لا يعالج الأكسدة أو نقص القصدير وغالباً ما يعود العطل." },
+                    { q: "ما فكرة Frankenstein Mod؟", a: "استبدال RSX القديم في بعض أجهزة Fat بإصدار أدق (65nm/40nm) وفق توافق مدروس." },
+                    { q: "ما الشرط الأساسي لنجاح Reballing؟", a: "ملف حراري دقيق، فلكس مناسب، وتجهيز مثالي للوسادات." },
+                    { q: "متى نرفض التدخل BGA؟", a: "عند وجود تلف مسارات غير قابل للإصلاح أو عدم جدوى." }
+                ],
+                quiz: [
+                    { q: "أي إجراء يُعد حلاً مؤقتاً ضعيفاً؟", options: ["Reflow", "فحص التبريد", "تبديل PSU", "تنظيف الغبار"], correct: 0, exp: "يعود العطل غالباً." },
+                    { q: "Frankenstein Mod يرتبط بـ؟", options: ["ترقية RSX إلى دقة أحدث في حالات مدروسة", "تغيير كابل HDMI", "إضافة قرص USB", "لا شيء"], correct: 0, exp: "إجراء تقني متقدم." },
+                    { q: "Reballing يعني؟", options: ["إعادة تشكيل كرات اللحام تحت BGA", "تنظيف المروحة", "فرمتة القرص", "لا شيء"], correct: 0, exp: "يحتاج معدات متخصصة." },
+                    { q: "قبل أي عمل BGA يجب؟", options: ["تأكيد العطل عبر Syscon والقياس", "تجاهل التشخيص", "زيادة الجهد", "لا شيء"], correct: 0, exp: "لتفادي الهدر." },
+                    { q: "الاختبار بعد أعمال BGA يكون؟", options: ["ضغط حراري وتشغيلي مطول", "نظرة سريعة", "فصل الكهرباء", "لا شيء"], correct: 0, exp: "للتأكد من الثبات." }
+                ]
+            },
+            {
+                id: 13, part: 2,
+                title: "صيانة وحدة Wi-Fi/BT وموصلات U.FL والهوائيات",
+                subtitle: "انقطاع يد DualShock 3، ضعف Wi-Fi، وفحص موصلات U.FL والهوائيات.",
+                safetyWarning: "مقابس U.FL صغيرة جداً؛ ارفعها عمودياً بأداة مناسبة دون تمزيق الحلقة النحاسية.",
+                sections: [
+                    { title: "1. Wi-Fi / BT و U.FL", icon: "📶", symptoms: "عدم اقتران اليد لاسلكياً أو ضعف الشبكة.", diagnosis: "انفصال موصل U.FL، تلف وحدة Wi-Fi/BT، أو سوء تثبيت الهوائي.", repair: "إعادة تثبيت U.FL أو استبدال الوحدة المتوافقة.", verification: "اقتران سريع واستقرار الإشارة." }
+                ],
+                dtcTable: [
+                    { code: "U.FL", meaning: "موصل هوائي دقيق", cause: "يتطلب ضغطاً مستقيماً عند التركيب" },
+                    { code: "Wi-Fi/BT", meaning: "وحدة الاتصال", cause: "تؤثر على اليد والشبكة" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "ما عرض انفصال موصل U.FL؟", a: "ضعف شديد في مدى Wi-Fi أو Bluetooth." },
+                    { q: "كيف نركب موصل U.FL بشكل صحيح؟", a: "بمحاذاته ثم ضغطه عمودياً حتى الإحساس بالنقرة." },
+                    { q: "ما خطر شد كابل الهوائي بعنف؟", a: "اقتلاع مقبس U.FL من اللوحة الأم." },
+                    { q: "كيف نختبر الاتصال بعد الصيانة؟", a: "باختبار اقتران اليد والاتصال بالشبكة." }
+                ],
+                quiz: [
+                    { q: "ضعف مدى DualShock 3 مع سلامة البطارية قد يشير لـ؟", options: ["U.FL أو وحدة Wi-Fi/BT", "تلف العدسة", "نقص المساحة", "لا شيء"], correct: 0, exp: "افحص الاتصال اللاسلكي." },
+                    { q: "عند فصل U.FL نستخدم؟", options: ["أداة رفع مناسبة عمودياً", "مفكاً حاداً بالعرض", "مقصاً", "لا شيء"], correct: 0, exp: "لحماية المقبس." },
+                    { q: "اقتلاع مقبس U.FL يتطلب؟", options: ["إصلاحاً دقيقاً أو مساراً بديلاً", "تجاهله", "إضافة معجون", "لا شيء"], correct: 0, exp: "للحفاظ على الإشارة." },
+                    { q: "الهوائي الداخلي يعتمد على؟", options: ["سلامة الكابل والموصل", "لون الغلاف", "سرعة المروحة", "لا شيء"], correct: 0, exp: "توصيل محكم." },
+                    { q: "اختبار Wi-Fi/BT يتم؟", options: ["بعد إغلاق الهيكل", "قبل تركيب PSU", "أثناء اللحام", "لا يلزم"], correct: 0, exp: "للمحاكاة الحقيقية." }
+                ]
+            },
+            {
+                id: 14, part: 2,
+                title: "تشخيص الأعطال الصامتة و RLOD/YLOD عبر شجرة قرار Syscon",
+                subtitle: "شجرة قرار عملية للربط بين الأعراض، القياسات، وأكواد Syscon.",
+                safetyWarning: "لا تتجاوز خطوة الفحص البارد حتى في الحالات التي يبدو فيها العطل واضحاً.",
+                sections: [
+                    { title: "1. شجرة قرار Syscon", icon: "🧭", symptoms: "RLOD أو YLOD أو إطفاء فوري.", diagnosis: "فصل أخطاء التغذية (1001/1002) عن الحرارة (1200/1701) وعن التنظيم/BGA (3001/4001).", repair: "تنفيذ الإصلاح الموجه حسب الكود والقياس الفعلي.", verification: "إقلاع متكرر واختبار ضغط." }
+                ],
+                dtcTable: [
+                    { code: "Step 1", meaning: "القياس البارد", cause: "12V/SB/الموسفتات" },
+                    { code: "Step 2", meaning: "Syscon UART", cause: "قراءة السجل التاريخي" },
+                    { code: "Step 3", meaning: "الإصلاح والاختبار", cause: "معالجة السبب وضغط حراري" }
+                ],
+                simType: "sysconSim",
+                flashcards: [
+                    { q: "ما أول خطوة في شجرة قرار Syscon؟", a: "التأكد من سلامة التغذية وغياب القصر البارد." },
+                    { q: "لماذا نراجع السجل التاريخي للأخطاء؟", a: "لمعرفة تسلسل الأعطال السابقة وليس الأخير فقط." },
+                    { q: "متى ننهي التشخيص؟", a: "بعد نجاح الإقلاع واختبار الضغط دون أخطاء جديدة." },
+                    { q: "ما فائدة التوثيق؟", a: "مقارنة الحالة قبل وبعد الصيانة." }
+                ],
+                quiz: [
+                    { q: "الترتيب الصحيح في شجرة القرار؟", options: ["فحص بارد -> UART -> إصلاح -> ضغط", "إصلاح -> تغليف -> فحص", "تسخين -> تجاهل", "لا شيء"], correct: 0, exp: "منهجية هندسية." },
+                    { q: "ظهور كود جديد بعد الإصلاح يعني؟", options: ["متابعة التشخيص للمرحلة التالية", "إغلاق الجهاز فوراً", "إلغاء الضمان", "لا شيء"], correct: 0, exp: "استمرار التحليل." },
+                    { q: "فحص 12V و Standby يسبق؟", options: ["تقييم BGA الثقيل", "التغليف", "البيع", "لا شيء"], correct: 0, exp: "استبعاد البسيط أولاً." },
+                    { q: "أداة قراءة السجل؟", options: ["Syscon UART", "مفك Y00", "كابل AV", "لا شيء"], correct: 0, exp: "للكشف الدقيق." },
+                    { q: "الهدف النهائي لشجرة القرار؟", options: ["إصلاح جذري موثوق", "حل مؤقت", "زيادة الحرارة", "لا شيء"], correct: 0, exp: "تقليل المرتجعات." }
+                ]
+            },
+            {
+                id: 15, part: 2,
+                title: "الصيانة الوقائية واختبارات الضغط (45-60 دقيقة) وبروتوكول التسليم",
+                subtitle: "اختبار الضغط 45-60 دقيقة، مراقبة الحرارة، فحص المنافذ، وتوثيق التسليم.",
+                safetyWarning: "لا تسلّم الجهاز قبل إتمام اختبار الضغط بعد الإغلاق النهائي وتوثيق النتائج.",
+                sections: [
+                    { title: "1. اختبار الضغط والتسليم", icon: "✅", symptoms: "عودة الجهاز بنفس العطل بعد فترة قصيرة.", diagnosis: "تشغيل متواصل لمدة 45-60 دقيقة مع مراقبة الحرارة، HDMI/AV، USB، Wi-Fi/BT، والقرص.", repair: "توثيق التقرير وتقديم إرشادات التهوية والعناية للمستخدم.", verification: "اجتياز جميع بنود الفحص." }
+                ],
+                dtcTable: [
+                    { code: "Stress 45-60m", meaning: "اختبار ضغط", cause: "يكشف ضعف PSU أو التبريد أو BGA" },
+                    { code: "QA Checklist", meaning: "قائمة التسليم", cause: "طاقة، عرض، قرص، شبكة، منافذ" }
+                ],
+                simType: "faultMatrix",
+                flashcards: [
+                    { q: "ما المدة الموصى بها لاختبار الضغط النهائي؟", a: "45 إلى 60 دقيقة من التشغيل المتواصل." },
+                    { q: "ماذا نراقب أثناء اختبار الضغط؟", a: "الحرارة، سرعة المروحة، استقرار الصورة، وعدم الانطفاء." },
+                    { q: "ما أهمية إرشادات التهوية للعميل؟", a: "إطالة عمر PSU و VRM و RSX." },
+                    { q: "متى نُجري الفحص النهائي؟", a: "بعد إغلاق الهيكل بالكامل." }
+                ],
+                quiz: [
+                    { q: "مدة اختبار الضغط المقترحة؟", options: ["45-60 دقيقة", "10 ثوانٍ", "دقيقة واحدة", "لا يلزم"], correct: 0, exp: "تكشف الأعطال المتقطعة." },
+                    { q: "أفضل وضع لتشغيل PS3 أثناء الاختبار؟", options: ["مكان جيد التهوية بعد الإغلاق", "صندوق مغلق", "فوق سجادة", "لا شيء"], correct: 0, exp: "لمحاكاة الاستخدام الفعلي." },
+                    { q: "توثيق التسليم يفيد في؟", options: ["الضمان والمصداقية", "إضاعة الوقت", "زيادة الأعطال", "لا شيء"], correct: 0, exp: "ممارسة احترافية." },
+                    { q: "قائمة التسليم تشمل؟", options: ["الطاقة، HDMI/AV، القرص، الشبكة، USB", "الكابل فقط", "الغطاء فقط", "لا شيء"], correct: 0, exp: "فحص شامل." },
+                    { q: "ظهور انطفاء أثناء الاختبار يعني؟", options: ["إعادة التشخيص قبل التسليم", "التسليم فوراً", "إخفاء الملاحظة", "لا شيء"], correct: 0, exp: "الجودة أولاً." }
+                ]
+            }
+        ];
+
+        const STORAGE_KEY = 'haitham_ps3_academy_v1';
+        let appState = { currentLessonId: 1, activeTab: 'summary', completedLessons: [], quizScores: {}, studentName: '', darkMode: false };
+        let deferredInstallPrompt = null, currentQuizAnswers = {};
+
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+        window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; showToast('✅ تم تثبيت التطبيق بنجاح!'); });
+
+        async function shareApp() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            if (navigator.share) {
+                try { await navigator.share({ title: 'أكاديمية المعرفة - PlayStation 3', text: lesson.title, url: location.href }); return; } catch (e) {}
+            }
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = location.href;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('🔗 تم نسخ رابط التطبيق');
+            } catch (e) {}
+        }
+
+        async function installApp() {
+            if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; return; }
+            showToast('💡 استخدم قائمة المتصفح لاختيار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".');
+        }
+
+        function loadState() {
+            try { const s = localStorage.getItem(STORAGE_KEY); if (s) appState = { ...appState, ...JSON.parse(s) }; } catch (e) {}
+            document.documentElement.classList.toggle('dark', appState.darkMode);
+        }
+        function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {} updateProgressUI(); }
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg; box.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        function renderSidebar() {
+            const n1 = document.getElementById('nav-part-1'), n2 = document.getElementById('nav-part-2');
+            n1.innerHTML = ''; n2.innerHTML = '';
+            lessonsData.forEach(l => {
+                const active = l.id === appState.currentLessonId, done = appState.completedLessons.includes(l.id);
+                const b = document.createElement('button');
+                b.onclick = () => { appState.currentLessonId = l.id; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); closeMobileSidebar(); };
+                b.className = `w-full text-right p-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between gap-2 ${active ? 'bg-brand-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+                b.innerHTML = `<span class="truncate">${l.id}. ${l.title}</span>${done ? '<span>✓</span>' : ''}`;
+                (l.part === 1 ? n1 : n2).appendChild(b);
+            });
+        }
+
+        function updateProgressUI() {
+            const total = lessonsData.length, done = appState.completedLessons.length, pct = Math.round((done / total) * 100);
+            document.getElementById('progress-text').textContent = `${pct}% (${done}/${total})`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        function renderLesson() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            const isCompleted = appState.completedLessons.includes(lesson.id);
+            document.getElementById('lesson-badge').textContent = `الدرس ${lesson.id} من ${lessonsData.length}`;
+            document.getElementById('lesson-part-badge').textContent = lesson.part === 1 ? 'القسم الأول' : 'القسم الثاني';
+            document.getElementById('lesson-title').textContent = lesson.title;
+            document.getElementById('lesson-subtitle').textContent = lesson.subtitle;
+            document.getElementById('lesson-status-badge').classList.toggle('hidden', !isCompleted);
+
+            const btn = document.getElementById('complete-lesson-btn');
+            btn.className = isCompleted
+                ? 'px-4 py-2.5 rounded-2xl font-bold text-sm bg-brand-600 text-white'
+                : 'px-4 py-2.5 rounded-2xl font-bold text-sm bg-slate-100 dark:bg-slate-800';
+            btn.textContent = isCompleted ? '✓ تم إكمال الدرس' : '○ تحديد كمكتمل';
+
+            document.getElementById('prev-lesson-btn').disabled = lesson.id === 1;
+            document.getElementById('next-lesson-btn').disabled = lesson.id === lessonsData.length;
+
+            ['summary', 'sim', 'flashcards', 'quiz'].forEach(t => {
+                document.getElementById(`tab-${t}`).className = `tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold ${t === appState.activeTab ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}`;
+            });
+
+            const c = document.getElementById('tab-content');
+            if (appState.activeTab === 'summary') renderSummaryTab(lesson, c);
+            else if (appState.activeTab === 'sim') renderSimTab(lesson, c);
+            else if (appState.activeTab === 'flashcards') renderFlashcardsTab(lesson, c);
+            else renderQuizTab(lesson, c);
+        }
+
+        function switchTab(t) { appState.activeTab = t; saveState(); renderLesson(); }
+        function toggleLessonComplete() {
+            const id = appState.currentLessonId;
+            appState.completedLessons = appState.completedLessons.includes(id)
+                ? appState.completedLessons.filter(x => x !== id)
+                : [...appState.completedLessons, id];
+            saveState(); renderSidebar(); renderLesson();
+        }
+        function navigateLesson(d) {
+            const n = appState.currentLessonId + d;
+            if (n >= 1 && n <= lessonsData.length) { appState.currentLessonId = n; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); scrollTo({ top: 0, behavior: 'smooth' }); }
+        }
+
+        function renderSummaryTab(lesson, c) {
+            c.innerHTML = `
+                <div class="p-4 rounded-3xl bg-amber-50 dark:bg-amber-950/40 border border-amber-400/60 text-xs sm:text-sm font-semibold">⚠️ ${lesson.safetyWarning}</div>
+                ${lesson.sections.map(s => `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+                        <h4 class="font-extrabold text-base sm:text-lg">${s.icon} ${s.title}</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                            <div class="p-3.5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30"><strong>الأعراض:</strong> ${s.symptoms}</div>
+                            <div class="p-3.5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30"><strong>التشخيص:</strong> ${s.diagnosis}</div>
+                            <div class="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30"><strong>الإصلاح:</strong> ${s.repair}</div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-brand-600 dark:text-sky-300 font-bold">✅ التحقق: ${s.verification}</p>
+                    </div>
+                `).join('')}
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+                    <table class="w-full text-right text-xs sm:text-sm">
+                        <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-3">الكود/القيمة</th><th class="p-3">المعنى</th><th class="p-3">الملاحظة</th></tr></thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                            ${(lesson.dtcTable || []).map(r => `<tr><td class="p-3 font-mono font-black text-brand-600 dark:text-sky-400">${r.code}</td><td class="p-3 font-bold">${r.meaning}</td><td class="p-3">${r.cause}</td></tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
+        }
+
+        function renderSimTab(lesson, c) {
+            if (lesson.simType === 'modelCompare') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">🎮 محاكي مقارنة إصدارات PS3 (Fat vs Slim vs Super Slim)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر الإصدار لاستعراض الدقة الحرارية، التخزين، وملاحظات الصيانة.</p>
+                    </div>
+                    <select id="model-sel" onchange="updateModelCompare()" class="w-full sm:w-auto p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="fat">Fat (90nm / 65nm)</option>
+                        <option value="slim" selected>Slim (2000 / 2500 / 3000)</option>
+                        <option value="superslim">Super Slim (4000 / 4200 / 4300)</option>
+                    </select>
+                    <div id="model-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                </div>`;
+                updateModelCompare();
+                return;
+            }
+
+            if (lesson.simType === 'sysconSim') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">📟 محاكي أكواد Syscon UART (YLOD / RLOD)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر كود الخطأ لمعاينة المجال المتأثر، السبب المحتمل، وإجراء الفحص.</p>
+                    </div>
+                    <select id="syscon-sel" onchange="updateSysconSim()" class="w-full sm:w-auto p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono font-bold text-sm">
+                        <option value="1001" selected>1001</option>
+                        <option value="1002">1002</option>
+                        <option value="1200">1200</option>
+                        <option value="1701">1701</option>
+                        <option value="3001">3001</option>
+                        <option value="4001">4001</option>
+                    </select>
+                    <div id="syscon-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                </div>`;
+                updateSysconSim();
+                return;
+            }
+
+            if (lesson.simType === 'powerSim') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">⚡ محاكي فحص جهود مزود الطاقة (PSU) وخطوط 12V / Standby</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">بدّل بين حالات Standby و On و Short لمراجعة القيم المتوقعة.</p>
+                    </div>
+                    <select id="pwr-state" onchange="updatePowerSim()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="standby">Standby (وضع الاستعداد)</option>
+                        <option value="on" selected>On (تشغيل تحت الحمل)</option>
+                        <option value="short">Short (حالة قصر)</option>
+                    </select>
+                    <div id="pwr-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                    <div id="pwr-note" class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-bold"></div>
+                </div>`;
+                updatePowerSim();
+                return;
+            }
+
+            c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                <div>
+                    <h3 class="font-black text-lg">🧩 مصفوفة تشخيص الأعطال وحاسبة سعة 2.5" SATA</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">مرجع سريع لـ NEC/TOKIN و HDMI و Blu-ray و RSX مع تقدير المساحة الفعلية للقرص.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
+                        <p class="font-extrabold text-brand-600 dark:text-sky-400">NEC/TOKIN Capacitors</p>
+                        <p>انطفاء تحت الضغط أو 1001/1002 = فحص ESR وتقييم مصفوفة Tantalum/MLCC.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
+                        <p class="font-extrabold text-brand-600 dark:text-sky-400">HDMI & RSX</p>
+                        <p>صورة على AV فقط = منفذ/مسار HDMI • تشويش على كليهما = فحص RSX والدايودات.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
+                        <p class="font-extrabold text-brand-600 dark:text-sky-400">Blu-ray & KES-450/480</p>
+                        <p>فحص الفلاتة والعدسة والحفاظ على ربط Daughterboard Marriage.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+                        <p class="font-extrabold text-brand-600 dark:text-sky-400">حاسبة سعة 2.5" SATA</p>
+                        <div class="flex items-center gap-2">
+                            <select id="sata-cap" onchange="calcSata()" class="p-2 rounded-xl bg-white dark:bg-slate-900 border text-xs font-bold">
+                                <option value="250">250 GB</option>
+                                <option value="500" selected>500 GB</option>
+                                <option value="1000">1000 GB (1 TB)</option>
+                            </select>
+                            <span id="sata-out" class="font-mono font-black text-brand-600 dark:text-sky-300"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+            calcSata();
+        }
+
+        function updateModelCompare() {
+            const data = {
+                fat: [['المعالجة', 'CELL / RSX (90/65nm)'], ['الطاقة', 'عالية • APS/EADP/DPS'], ['المكثفات', 'NEC/TOKIN'], ['التخزين', 'NOR/NAND + 2.5" SATA'], ['المخاطر', 'حرارة و Delid CELL'], ['التبريد', 'تنظيف دوري + ضغط']],
+                slim: [['المعالجة', '65nm / 45nm'], ['الطاقة', 'متوسطة • كفاءة أفضل'], ['الموديلات', '2000 / 2500 / 3000'], ['التخزين', 'NOR + 2.5" SATA'], ['المخاطر', 'فلاتات و U.FL'], ['التبريد', 'هادئ نسبياً']],
+                superslim: [['المعالجة', 'محسّنة ومنخفضة'], ['الطاقة', 'أقل استهلاكاً'], ['الموديلات', '4000 / 4200 / 4300'], ['التصميم', 'باب انزلاقي ميكانيكي'], ['المخاطر', 'مفاتيح الباب و SATA'], ['التبريد', 'مستقر']]
+            };
+            const sel = document.getElementById('model-sel').value;
+            document.getElementById('model-grid').innerHTML = data[sel].map(([k, v]) => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+                    <p class="text-xs font-bold text-slate-500">${k}</p>
+                    <p class="font-extrabold text-brand-600 dark:text-sky-400 mt-1">${v}</p>
+                </div>
+            `).join('');
+        }
+
+        function updateSysconSim() {
+            const map = {
+                '1001': ['طاقة / VRM', 'هبوط أو عدم استقرار تغذية أولية', 'فحص PSU و 12V و Standby والموسفتات'],
+                '1002': ['طاقة / تنعيم', 'تدهور محتمل في NEC/TOKIN أو VRM', 'قياس ESR والممانعة الباردة قبل الاستبدال'],
+                '1200': ['حرارة / تحسس', 'ارتفاع حرارة أو قراءة مستشعر غير طبيعية', 'فحص التبريد وتلامس المشتت والمستشعرات'],
+                '1701': ['حرارة / حماية', 'تفعيل حماية حرارية متكررة', 'مراجعة المعجون، المروحة، واختبار الضغط'],
+                '3001': ['تنظيم جهد', 'خلل في دائرة تنظيم التغذية للمعالجات', 'فحص VRM وخطوط التغذية الفرعية'],
+                '4001': ['اتصال / BGA', 'انقطاع أو ضعف اتصال بين الشرائح', 'تقييم BGA/RSX بعد استبعاد الطاقة']
+            };
+            const sel = document.getElementById('syscon-sel').value;
+            const [area, cause, fix] = map[sel];
+            document.getElementById('syscon-grid').innerHTML = `
+                <div class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/30 border border-brand-500/40 text-center">
+                    <p class="text-xs font-bold text-slate-500">المجال</p>
+                    <p class="font-black text-brand-600 dark:text-sky-300 mt-1">${area}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+                    <p class="text-xs font-bold text-slate-500">السبب المحتمل</p>
+                    <p class="text-xs font-bold mt-1">${cause}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-300 text-center">
+                    <p class="text-xs font-bold text-slate-500">الإجراء</p>
+                    <p class="text-xs font-bold mt-1">${fix}</p>
+                </div>
+            `;
+        }
+
+        function updatePowerSim() {
+            const s = document.getElementById('pwr-state').value;
+            let cards = [], msg = '';
+            if (s === 'standby') {
+                cards = [['12V Rail', '0.00 V (مفصول)', true], ['Standby', '5.1 V / حاضر', true], ['الحالة', 'جاهز للإقلاع', true]];
+                msg = '✅ في وضع Standby يقتصر الجهد على خط الاستعداد و Syscon.';
+            } else if (s === 'on') {
+                cards = [['12V Rail', '12.05 V DC', true], ['5V / 3.3V', 'مستقر', true], ['الحالة', 'تحت الحمل', true]];
+                msg = '✅ راقب ثبات 12V أثناء تشغيل لعبة ثقيلة لاكتشاف ضعف PSU أو NEC/TOKIN.';
+            } else {
+                cards = [['12V Rail', '0.00 Ω (قصر)', false], ['Standby', 'هبوط/فصل', false], ['الحالة', 'RLOD / YLOD', false]];
+                msg = '🔥 قصر على خط التغذية؛ افصل الطاقة فوراً واعزل العنصر المقصور.';
+            }
+            document.getElementById('pwr-grid').innerHTML = cards.map(([l, v, ok]) => `
+                <div class="p-4 rounded-2xl border-2 text-center ${ok ? 'bg-sky-50 dark:bg-sky-950/30 border-sky-400' : 'bg-rose-50 dark:bg-rose-950/30 border-rose-400'}">
+                    <p class="text-xs font-bold text-slate-500">${l}</p>
+                    <p class="font-mono text-base sm:text-lg font-black mt-1 ${ok ? 'text-brand-600 dark:text-sky-300' : 'text-rose-600 dark:text-rose-400'}">${v}</p>
+                </div>
+            `).join('');
+            document.getElementById('pwr-note').textContent = msg;
+        }
+
+        function calcSata() {
+            const cap = parseInt(document.getElementById('sata-cap').value, 10);
+            const usable = Math.round(cap * 0.931 * 0.88);
+            document.getElementById('sata-out').textContent = `≈ ${usable} GB متاحة تقريباً`;
+        }
+
+        function renderFlashcardsTab(lesson, c) {
+            c.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">انقر على أي بطاقة لعرض الإجابة</p>
+                    <span class="px-3 py-1 rounded-full text-xs font-black bg-brand-100 text-brand-600 dark:bg-brand-900/60 dark:text-sky-300">${lesson.flashcards.length} بطاقات تعليمية</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">${lesson.flashcards.map((fc, i) => `
+                <div onclick="this.querySelector('.fc-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-48 cursor-pointer">
+                    <div class="fc-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+                        <div class="absolute inset-0 backface-hidden rounded-3xl p-6 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-center font-extrabold">س${i+1}: ${fc.q}</div>
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl p-6 bg-brand-600 text-white flex items-center justify-center text-center font-bold">${fc.a}</div>
+                    </div>
+                </div>`).join('')}</div>`;
+        }
+
+        function renderQuizTab(lesson, c) {
+            currentQuizAnswers = {};
+            c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                ${lesson.quiz.map((q, qi) => `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2">
+                    <p class="font-extrabold">${qi+1}. ${q.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.options.map((o, oi) => `<button onclick="selOpt(${qi},${oi})" class="q-opt-${qi} p-3 rounded-xl text-right text-xs sm:text-sm bg-white dark:bg-slate-900 border">${o}</button>`).join('')}</div>
+                    <div id="exp-${qi}" class="hidden text-xs sm:text-sm font-bold pt-1"></div>
+                </div>`).join('')}
+                <button onclick="submitQuiz(${lesson.id})" class="px-6 py-3 rounded-2xl bg-brand-600 text-white font-extrabold text-sm">✓ تصحيح الاختبار</button>
+                <div id="quiz-final-result" class="font-black"></div>
+            </div>`;
+        }
+        function selOpt(qi, oi) {
+            currentQuizAnswers[qi] = oi;
+            document.querySelectorAll(`.q-opt-${qi}`).forEach((b, i) => b.className = `q-opt-${qi} p-3 rounded-xl text-right text-xs sm:text-sm border ${i === oi ? 'bg-brand-600 text-white border-brand-600' : 'bg-white dark:bg-slate-900'}`);
+        }
+        function submitQuiz(id) {
+            const l = lessonsData.find(x => x.id === id);
+            if (Object.keys(currentQuizAnswers).length < l.quiz.length) return showToast('⚠️ أجب عن جميع الأسئلة أولاً');
+            let score = 0;
+            l.quiz.forEach((q, qi) => {
+                const ok = currentQuizAnswers[qi] === q.correct; if (ok) score++;
+                const exp = document.getElementById(`exp-${qi}`); exp.classList.remove('hidden');
+                exp.textContent = (ok ? '✅ ' : '❌ ') + q.exp;
+            });
+            appState.quizScores[id] = Math.max(score, appState.quizScores[id] || 0);
+            if (score >= 3 && !appState.completedLessons.includes(id)) appState.completedLessons.push(id);
+            saveState(); renderSidebar();
+            document.getElementById('quiz-final-result').textContent = `النتيجة: ${score} / ${l.quiz.length}`;
+        }
+
+        document.getElementById('global-search').addEventListener('input', e => {
+            const q = e.target.value.trim().toLowerCase(), box = document.getElementById('search-results');
+            if (!q) return box.classList.add('hidden');
+            const m = lessonsData.filter(l => (l.title + l.subtitle).toLowerCase().includes(q));
+            box.innerHTML = m.length ? m.map(x => `<button onclick="jumpLesson(${x.id})" class="w-full text-right p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 block text-xs font-bold">${x.id}. ${x.title}</button>`).join('') : '<p class="p-2 text-xs text-center">لا نتائج</p>';
+            box.classList.remove('hidden');
+        });
+        function jumpLesson(id) { document.getElementById('search-results').classList.add('hidden'); appState.currentLessonId = id; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); }
+
+        function openCertificateModal() {
+            document.getElementById('cert-progress').textContent = `${Math.round((appState.completedLessons.length / lessonsData.length) * 100)}%`;
+            document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ar-EG');
+            const inp = document.getElementById('student-name-input'); inp.value = appState.studentName || '';
+            inp.oninput = e => { appState.studentName = e.target.value; saveState(); };
+            document.getElementById('certificate-modal').classList.remove('hidden'); document.getElementById('certificate-modal').classList.add('flex');
+        }
+        function closeCertificateModal() { document.getElementById('certificate-modal').classList.add('hidden'); document.getElementById('certificate-modal').classList.remove('flex'); }
+
+        document.getElementById('theme-toggle').addEventListener('click', () => { appState.darkMode = !appState.darkMode; saveState(); document.documentElement.classList.toggle('dark', appState.darkMode); });
+        const sidebar = document.getElementById('sidebar'), overlay = document.getElementById('sidebar-overlay');
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => { sidebar.classList.toggle('translate-x-full'); overlay.classList.toggle('hidden'); });
+        function closeMobileSidebar() { sidebar.classList.add('translate-x-full'); overlay.classList.add('hidden'); }
+        overlay.addEventListener('click', closeMobileSidebar);
+        function resetProgress() { localStorage.removeItem(STORAGE_KEY); appState.completedLessons = []; appState.quizScores = {}; appState.currentLessonId = 1; saveState(); renderSidebar(); renderLesson(); showToast('تمت إعادة التعيين'); }
+
+        window.onload = () => { loadState(); updateProgressUI(); renderSidebar(); renderLesson(); };
+    </script>
+</body>
+</html>

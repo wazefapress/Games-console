@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO & Metadata -->
+    <title>أكاديمية المعرفة | أجهزة ألعاب الفيديو</title>
+    <meta name="description" content="دليل شامل وتفاعلي في أكاديمية المعرفة للتعرف على أجهزة ألعاب الفيديو الشهيرة وأذرع التحكم: Xbox و PlayStation و Nintendo Switch ومواصفاتها وصيانتها.">
+    <meta name="keywords" content="أكاديمية المعرفة, أجهزة ألعاب الفيديو, Xbox 360, Xbox One, Xbox Series, PlayStation 2, PlayStation 3, PlayStation 4, PlayStation 5, Nintendo Switch, أذرع التحكم, صيانة أجهزة الألعاب, هيثم زيدان">
+    <meta name="author" content="هيثم زيدان">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="أكاديمية المعرفة">
+
+    <!-- Open Graph (Facebook / WhatsApp / LinkedIn) -->
+    <meta property="og:title" content="أكاديمية المعرفة | أجهزة ألعاب الفيديو">
+    <meta property="og:description" content="استكشف شروحات وأدلة أجهزة ألعاب الفيديو وأذرع التحكم لـ Xbox و PlayStation و Nintendo Switch.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:site_name" content="أكاديمية المعرفة">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="أكاديمية المعرفة | أجهزة ألعاب الفيديو">
+    <meta name="twitter:description" content="دليل شامل لأجهزة ألعاب الفيديو وأذرع التحكم الحديثة والكلاسيكية في أكاديمية المعرفة.">
+
+    <!-- JSON-LD Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "أكاديمية المعرفة | أجهزة ألعاب الفيديو",
+      "description": "تطبيق ويب تعليمي لاستكشاف أجهزة ألعاب الفيديو وأذرع التحكم (Xbox, PlayStation, Nintendo Switch).",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ar",
+      "author": {
+        "@type": "Person",
+        "name": "هيثم زيدان",
+        "url": "https://github.com/wazefapress"
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "أكاديمية المعرفة"
+      }
+    }
+    </script>
+
+    <!-- Google Fonts: Cairo for sleek modern Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        xbox: '#107C10',
+                        playstation: '#0070D1',
+                        nintendo: '#E60012',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0b1120;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(16, 124, 16, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(0, 112, 209, 0.15) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(230, 0, 18, 0.10) 0px, transparent 50%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Subtle glassmorphism effect */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            background: rgba(30, 41, 59, 0.85);
+        }
+
+        /* Brand specific hover glows */
+        .card-xbox:hover {
+            border-color: rgba(34, 197, 94, 0.6);
+            box-shadow: 0 12px 30px -10px rgba(16, 124, 16, 0.45);
+        }
+
+        .card-ps:hover {
+            border-color: rgba(59, 130, 246, 0.6);
+            box-shadow: 0 12px 30px -10px rgba(0, 112, 209, 0.45);
+        }
+
+        .card-nintendo:hover {
+            border-color: rgba(239, 68, 68, 0.6);
+            box-shadow: 0 12px 30px -10px rgba(230, 0, 18, 0.45);
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-lg bg-slate-900/80 border-b border-slate-800/80 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <!-- Brand / App Title -->
+            <div class="flex items-center gap-3 text-center sm:text-right">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center shadow-lg shadow-blue-500/25 shrink-0">
+                    <i class="fa-solid fa-gamepad text-xl text-white"></i>
+                </div>
+                <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight bg-gradient-to-l from-white via-slate-100 to-blue-300 bg-clip-text text-transparent">
+                    أكاديمية المعرفة <span class="text-blue-500 mx-1">|</span> أجهزة ألعاب الفيديو
+                </h1>
+            </div>
+
+            <!-- Action Buttons: Share & Install -->
+            <div class="flex items-center gap-2.5 w-full sm:w-auto justify-center">
+                <button id="shareBtn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 border border-slate-700 text-sm font-semibold transition-all shadow-sm cursor-pointer">
+                    <i class="fa-solid fa-share-nodes text-blue-400"></i>
+                    <span>مشاركة</span>
+                </button>
+                <button id="installBtn" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 active:scale-95 text-white text-sm font-semibold transition-all shadow-md shadow-blue-600/20 cursor-pointer">
+                    <i class="fa-solid fa-download"></i>
+                    <span>تثبيت</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+        
+        <!-- Navigation Button to Home -->
+        <div class="mb-8 flex justify-center sm:justify-start">
+            <a href="https://electronics.haythamzeidan.workers.dev/" class="group inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-slate-800/90 hover:bg-blue-600 border border-slate-700 hover:border-blue-500 text-white font-bold text-sm sm:text-base transition-all duration-300 shadow-lg hover:shadow-blue-500/25 active:scale-95">
+                <i class="fa-solid fa-house text-blue-400 group-hover:text-white transition-colors"></i>
+                <span>إلى الصفحة الرئيسية</span>
+                <i class="fa-solid fa-arrow-left text-xs text-slate-400 group-hover:text-white group-hover:-translate-x-1 transition-transform"></i>
+            </a>
+        </div>
+
+        <!-- Section Heading -->
+        <div class="mb-6 flex items-center gap-3">
+            <span class="h-1.5 w-8 rounded-full bg-gradient-to-l from-blue-500 to-emerald-500"></span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-200">اختر الجهاز لاستكشاف التفاصيل</h2>
+        </div>
+
+        <!-- Cards Grid: 2 columns on mobile (grid-cols-2), 3 columns on large screens (lg:grid-cols-3) -->
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            
+            <!-- 1. Xbox 360 -->
+            <a href="xbox_360.html" class="glass-card card-xbox rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-4 group relative overflow-hidden">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-green-500/10 border border-green-500/20 flex items-center justify-center text-green-400 group-hover:scale-110 group-hover:bg-green-500/20 transition-all duration-300">
+                    <i class="fa-brands fa-xbox text-3xl sm:text-4xl"></i>
+                </div>
+                <h3 class="font-bold text-sm sm:text-lg text-slate-100 group-hover:text-green-300 transition-colors" dir="ltr">Xbox 360</h3>
+                <span class="w-full h-1 absolute bottom-0 left-0 bg-gradient-to-r from-green-600/0 via-green-500/70 to-green-600/0 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+            </a>
+
+            <!-- 2. Xbox one -->
+            <a href="xbox_one.html" class="glass-card card-xbox rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-4 group relative overflow-hidden">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-green-500/10 border border-green-500/20 flex items-center justify-center text-green-400 group-hover:scale-110 group-hover:bg-green-500/20 transition-all duration-300">
+                    <i class="fa-brands fa-xbox text-3xl sm:text-4xl"></i>
+                </div>
+                <h3 class="font-bold text-sm sm:text-lg text-slate-100 group-hover:text-green-300 transition-colors" dir="ltr">Xbox one</h3>
+                <span class="w-full h-1 absolute bottom-0 left-0 bg-gradient-to-r from-green-600/0 via-green-500/70 to-green-600/0 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+            </a>
+
+            <!-- 3. Xbox series -->
+            <a href="xbox_series.html" class="glass-card card-xbox rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-4 group relative overflow-hidden">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-110 group-hover:bg-emerald-500/20 transition-all duration-300">
+                    <i class="fa-brands fa-xbox text-3xl sm:text-4xl"></i>
+                </div>
+                <h3 class="font-bold text-sm sm:text-lg text-slate-100 group-hover:text-emerald-300 transition-colors" dir="ltr">Xbox series</h3>
+                <span class="w-full h-1 absolute bottom-0 left-0 bg-gradient-to-r from-emerald-600/0 via-emerald-500/70 to-emerald-600/0 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+            </a>
+
+            <!-- 4. Xbox controller -->
+            <a href="xbox_controller.html" class="glass-card card-xbox rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-4 group relative overflow-hidden">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-green-500/10 border border-green-500/20 flex items-center justify-center text-green-400 group-hover:scale-110 group-hover:bg-green-500/20 transition-all duration-300">
+                    <i class="fa-solid fa-gamepad text-2xl sm:text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-sm sm:text-lg text-slate-100 group-hover:text-green-300 transition-colors" dir="ltr">Xbox controller</h3>
+                <span class="w-full h-1 absolute bottom-0 left-0 bg-gradient-to-r from-green-600/0 via-green-500/70 to-green-600/0 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+            </a>
+
+            <!-- 5. Playstation 2 -->
+            <a href="playstation_2.html" class="glass-card card-ps rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-4 group relative overflow-hidden">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-110 group-hover:bg-blue-500/20 transition-all duration-300">
+                    <i class="fa-brands fa-playstation text-3xl sm:text-4xl"></i>
+                </div>
+                <h3 class="font-bold text-sm sm:text-lg text-slate-100 group-hover:text-blue-300 transition-colors" dir="ltr">Playstation 2</h3>
+                <span class="w-full h-1 absolute bottom-0 left-0 bg-gradient-to-r from-blue-600/0 via-blue-500/70 to-blue-600/0 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+            </a>
+
+            <!-- 6. Playstation 3 -->
+            <a href="playstation_3.html" class="glass-card card-ps rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-4 group relative overflow-hidden">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-110 group-hover:bg-blue-500/20 transition-all duration-300">
+                    <i class="fa-brands fa-playstation text-3xl sm:text-4xl"></i>
+                </div>
+                <h3 class="font-bold text-sm sm:text-lg text-slate-100 group-hover:text-blue-300 transition-colors" dir="ltr">Playstation 3</h3>
+                <span class="w-full h-1 absolute bottom-0 left-0 bg-gradient-to-r from-blue-600/0 via-blue-500/70 to-blue-600/0 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+            </a>
+
+            <!-- 7. Playstation 4 -->
+            <a href="playstation_4.html" class="glass-card card-ps rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-4 group relative overflow-hidden">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-110 group-hover:bg-blue-500/20 transition-all duration-300">
+                    <i class="fa-brands fa-playstation text-3xl sm:text-4xl"></i>
+                </div>
+                <h3 class="font-bold text-sm sm:text-lg text-slate-100 group-hover:text-blue-300 transition-colors" dir="ltr">Playstation 4</h3>
+                <span class="w-full h-1 absolute bottom-0 left-0 bg-gradient-to-r from-blue-600/0 via-blue-500/70 to-blue-600/0 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+            </a>
+
+            <!-- 8. Playstation 5 -->
+            <a href="playstation_5.html" class="glass-card card-ps rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-4 group relative overflow-hidden">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 group-hover:scale-110 group-hover:bg-sky-500/20 transition-all duration-300">
+                    <i class="fa-brands fa-playstation text-3xl sm:text-4xl"></i>
+                </div>
+                <h3 class="font-bold text-sm sm:text-lg text-slate-100 group-hover:text-sky-300 transition-colors" dir="ltr">Playstation 5</h3>
+                <span class="w-full h-1 absolute bottom-0 left-0 bg-gradient-to-r from-sky-600/0 via-sky-500/70 to-sky-600/0 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+            </a>
+
+            <!-- 9. Playstation controller -->
+            <a href="playstation_controller.html" class="glass-card card-ps rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-4 group relative overflow-hidden">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-110 group-hover:bg-blue-500/20 transition-all duration-300">
+                    <i class="fa-solid fa-gamepad text-2xl sm:text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-sm sm:text-lg text-slate-100 group-hover:text-blue-300 transition-colors" dir="ltr">Playstation controller</h3>
+                <span class="w-full h-1 absolute bottom-0 left-0 bg-gradient-to-r from-blue-600/0 via-blue-500/70 to-blue-600/0 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+            </a>
+
+            <!-- 10. Nintendo switch -->
+            <a href="nintendo_switch.html" class="glass-card card-nintendo rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-4 group relative overflow-hidden">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 group-hover:scale-110 group-hover:bg-red-500/20 transition-all duration-300">
+                    <i class="fa-solid fa-mobile-screen-button text-2xl sm:text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-sm sm:text-lg text-slate-100 group-hover:text-red-300 transition-colors" dir="ltr">Nintendo switch</h3>
+                <span class="w-full h-1 absolute bottom-0 left-0 bg-gradient-to-r from-red-600/0 via-red-500/70 to-cyan-400/70 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+            </a>
+
+            <!-- 11. Nintendo switch controller -->
+            <a href="nintendo_switch_controller.html" class="glass-card card-nintendo rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center text-center gap-4 group relative overflow-hidden">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 group-hover:scale-110 group-hover:bg-red-500/20 transition-all duration-300">
+                    <i class="fa-solid fa-gamepad text-2xl sm:text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-sm sm:text-lg text-slate-100 group-hover:text-red-300 transition-colors" dir="ltr">Nintendo switch controller</h3>
+                <span class="w-full h-1 absolute bottom-0 left-0 bg-gradient-to-r from-red-600/0 via-red-500/70 to-cyan-400/70 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+            </a>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-slate-800/80 bg-slate-900/80 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+            <p class="text-sm text-slate-400 font-semibold">
+                جميع الحقوق محفوظة © 2026 - تصميم وتطوير: <span class="text-slate-200 font-bold">هيثم زيدان</span>
+            </p>
+            <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 hover:border-slate-500 text-sm font-semibold transition-all shadow-sm active:scale-95">
+                <i class="fa-brands fa-github text-lg"></i>
+                <span dir="ltr">GitHub</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-800 border border-slate-600 text-white text-sm font-semibold shadow-2xl flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <i id="toastIcon" class="fa-solid fa-circle-info text-blue-400"></i>
+        <span id="toastMessage">تم النسخ بنجاح</span>
+    </div>
+
+    <!-- Scripts for Share, PWA Manifest & Install Prompt -->
+    <script>
+        // 1. Dynamic PWA Manifest Injection
+        const manifest = {
+            name: "أكاديمية المعرفة | أجهزة ألعاب الفيديو",
+            short_name: "أكاديمية المعرفة",
+            start_url: ".",
+            display: "standalone",
+            background_color: "#0b1120",
+            theme_color: "#0f172a",
+            dir: "rtl",
+            lang: "ar",
+            icons: [
+                {
+                    src: "https://placehold.co/192x192/1e293b/ffffff?text=Games",
+                    sizes: "192x192",
+                    type: "image/png"
+                },
+                {
+                    src: "https://placehold.co/512x512/1e293b/ffffff?text=Games",
+                    sizes: "512x512",
+                    type: "image/png"
+                }
+            ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = manifestURL;
+        document.head.appendChild(manifestLink);
+
+        // 2. Toast Notification Helper
+        let toastTimeout;
+        function showToast(message, iconClass = 'fa-solid fa-circle-check text-emerald-400') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMessage.textContent = message;
+            toastIcon.className = iconClass;
+
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3200);
+        }
+
+        // 3. Share Button Logic (Web Share API with Clipboard Fallback)
+        const shareBtn = document.getElementById('shareBtn');
+        shareBtn.addEventListener('click', async () => {
+            const shareData = {
+                title: document.title,
+                text: 'استكشف أجهزة ألعاب الفيديو وأذرع التحكم في أكاديمية المعرفة!',
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                } catch (err) {
+                    // User cancelled or share failed silently
+                }
+            } else {
+                // Fallback: copy to clipboard using execCommand for iframe compatibility
+                const textArea = document.createElement('textarea');
+                textArea.value = window.location.href;
+                textArea.style.position = 'fixed';
+                textArea.style.opacity = '0';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('تم نسخ رابط التطبيق إلى الحافظة!', 'fa-solid fa-copy text-blue-400');
+                } catch (err) {
+                    showToast('تعذر نسخ الرابط، يرجى نسخه يدوياً.', 'fa-solid fa-circle-exclamation text-amber-400');
+                }
+                document.body.removeChild(textArea);
+            }
+        });
+
+        // 4. PWA Install Prompt Logic
+        let deferredPrompt;
+        const installBtn = document.getElementById('installBtn');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    showToast('تم تثبيت التطبيق بنجاح!', 'fa-solid fa-circle-check text-emerald-400');
+                }
+                deferredPrompt = null;
+            } else {
+                showToast('لتثبيت التطبيق: افتح قائمة المتصفح واختر "إضافة إلى الشاشة الرئيسية".', 'fa-solid fa-mobile-screen text-blue-400');
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredPrompt = null;
+            showToast('أهلاً بك! التطبيق الآن مثبت على جهازك.', 'fa-solid fa-check-double text-emerald-400');
+        });
+    </script>
+</body>
+</html>

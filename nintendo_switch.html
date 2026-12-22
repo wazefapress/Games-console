@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية المعرفة لصيانة أجهزة Nintendo Switch بكافة إصداراتها</title>
+
+    <!-- كود تحسين محركات البحث (SEO) -->
+    <meta name="description" content="منصة تعليمية وتفاعلية متكاملة لصيانة وتشخيص وإصلاح أجهزة Nintendo Switch بكافة إصداراتها (V1 HAC-001، V2 HAC-001(-01)، OLED HEG-001، Lite HDH-001، وأجيال Switch 2) تشمل 15 وحدة، محاكيات، بطاقات تعليمية، اختبارات، وشهادة إتمام.">
+    <meta name="keywords" content="صيانة Nintendo Switch, إصلاح نينتندو سويتش, HAC-001, HEG-001, HDH-001, Switch 2, M92T36, BQ24193, PI3USB30532, 2101-0001, 2162-0002, Joy-Con Drift, Hall Effect">
+    <meta name="author" content="هيثم زيدان">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#E60012">
+
+    <!-- Tailwind CSS + الخطوط + الأيقونات -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Cairo', 'Tajawal', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#fef2f2', 100: '#fee2e2', 500: '#009AC7',
+                            600: '#E60012', 700: '#b8000e', 800: '#8f000b', 900: '#5c0007'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', 'Tajawal', sans-serif; scroll-behavior: smooth; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-modal, #certificate-modal * { visibility: visible; }
+            #certificate-modal { position: fixed; inset: 0; background: white !important; padding: 0 !important; }
+            .no-print { display: none !important; }
+        }
+        .support-section { background: linear-gradient(to left, #fef2f2, #e0f7fa, #f8fafc); border-top: 1px solid #e2e8f0; }
+        .dark .support-section { background: linear-gradient(to left, #2a0408, #0f172a, #020617); border-top-color: #1e293b; }
+        .support-card { background-color: rgba(255,255,255,0.95); border: 1px solid rgba(0,154,199,0.45); border-radius: 1.5rem; }
+        .dark .support-card { background-color: rgba(15,23,42,0.92); border-color: rgba(230,0,18,0.45); }
+        .support-heart-icon { width: 48px; height: 48px; border-radius: 1rem; background: linear-gradient(135deg, #E60012, #009AC7); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+        .btn-patreon { background: linear-gradient(to left, #ff424d, #e63946); color: #fff !important; border-radius: 1rem; padding: 0.85rem 1.5rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+        .switch-logo-mark { background: linear-gradient(135deg, #E60012 0%, #E60012 48%, #009AC7 52%, #009AC7 100%); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800" aria-label="القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <div class="w-11 h-11 rounded-2xl switch-logo-mark text-white flex items-center justify-center shrink-0 shadow-sm ring-2 ring-white/80 dark:ring-slate-800">
+                    <i class="bi bi-controller text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">أكاديمية المعرفة</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">صيانة أجهزة Nintendo Switch بكافة إصداراتها</p>
+                </div>
+            </div>
+
+            <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+                <input type="text" id="global-search" placeholder="ابحث في الدروس، الموديلات (HAC-001, HEG-001, HDH-001)، أو M92T36..." class="w-full pr-10 pl-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#009AC7]">
+                <div id="search-results" class="hidden absolute top-full mt-2 w-full bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 max-h-80 overflow-y-auto z-50 p-2"></div>
+            </div>
+
+            <div class="flex items-center gap-2 order-2 md:order-3">
+                <div class="hidden xl:flex flex-col items-end min-w-[135px]">
+                    <div class="flex items-center justify-between w-full text-xs font-bold mb-1">
+                        <span>التقدم العام</span>
+                        <span id="progress-text" class="text-[#E60012] dark:text-[#009AC7]">0% (0/15)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-[#009AC7] to-[#E60012] rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <button onclick="shareApp()" class="px-3 py-2 rounded-xl bg-[#009AC7]/10 text-[#007ba3] dark:text-[#38bdf8] border border-[#009AC7]/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-share-nodes"></i><span class="hidden sm:inline">مشاركة</span></button>
+                <button onclick="installApp()" class="px-3 py-2 rounded-xl bg-[#E60012]/10 text-[#E60012] dark:text-rose-300 border border-[#E60012]/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-download"></i><span class="hidden sm:inline">تثبيت</span></button>
+                <button onclick="openCertificateModal()" class="px-3 py-2 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-award"></i><span class="hidden md:inline">الشهادة</span></button>
+                <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800" title="الوضع الليلي/النهاري">
+                    <i class="fa-solid fa-moon dark:hidden"></i><i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-[1600px] mx-auto w-full px-3 sm:px-6 pt-3">
+        <a href="https://electronics.haythamzeidan.workers.dev/" class="inline-flex items-center gap-2 text-xs font-bold text-[#E60012] dark:text-[#009AC7] hover:underline">
+            <i class="bi bi-arrow-right-circle-fill text-sm"></i><span>العودة إلى الصفحة الرئيسية</span>
+        </a>
+    </div>
+
+    <!-- المحتوى الرئيسي والقائمة الجانبية -->
+    <div class="flex-1 max-w-[1600px] w-full mx-auto flex relative">
+        <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+        <aside id="sidebar" class="fixed lg:sticky top-[65px] right-0 z-30 w-80 h-[calc(100vh-65px)] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 overflow-y-auto transition-transform duration-300 translate-x-full lg:translate-x-0 shrink-0 flex flex-col justify-between">
+            <div class="p-4 space-y-6">
+                <div>
+                    <h2 class="text-xs font-extrabold text-[#E60012] dark:text-rose-400 mb-2.5 px-2">القسم الأول: الأساسيات، الطاقة، والشاشة، والـ Joy-Con</h2>
+                    <nav id="nav-part-1" class="space-y-1.5"></nav>
+                </div>
+                <div>
+                    <h2 class="text-xs font-extrabold text-[#009AC7] dark:text-sky-300 mb-2.5 pt-2 border-t border-slate-200 dark:border-slate-800 px-2">القسم الثاني: التخزين، الأكواد، الشبكة، BGA، والاختبار</h2>
+                    <nav id="nav-part-2" class="space-y-1.5"></nav>
+                </div>
+            </div>
+            <div class="p-4 m-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-xs space-y-1">
+                <p class="font-bold">إعداد: فني مهندس/ هيثم زيدان</p>
+                <p class="text-slate-500 dark:text-slate-400">طولكرم - فلسطين • جوال: 0599827982</p>
+                <button onclick="resetProgress()" class="mt-2 text-[11px] text-rose-600 dark:text-rose-400 hover:underline font-semibold">إعادة تعيين التقدم المحفوظ</button>
+            </div>
+        </aside>
+
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div class="space-y-2 max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="lesson-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#E60012]/10 text-[#E60012] dark:bg-[#E60012]/25 dark:text-rose-300">الدرس 1 من 15</span>
+                            <span id="lesson-part-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#009AC7]/10 text-[#007ba3] dark:bg-[#009AC7]/20 dark:text-sky-300">القسم الأول</span>
+                            <span id="lesson-status-badge" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">✓ مكتمل</span>
+                        </div>
+                        <h2 id="lesson-title" class="text-xl sm:text-2xl lg:text-3xl font-black"></h2>
+                        <p id="lesson-subtitle" class="text-sm sm:text-base text-slate-600 dark:text-slate-400"></p>
+                    </div>
+                    <button id="complete-lesson-btn" onclick="toggleLessonComplete()" class="px-4 py-2.5 rounded-2xl font-bold text-sm transition flex items-center gap-2 shrink-0"></button>
+                </div>
+
+                <!-- التبويبات الأربعة -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+                    <button onclick="switchTab('summary')" id="tab-summary" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">📖 الملخص التفاعلي</button>
+                    <button onclick="switchTab('sim')" id="tab-sim" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🔬 الرسوم والمحاكيات</button>
+                    <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🗂️ البطاقات التعليمية</button>
+                    <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🎯 الاختبار القصير</button>
+                </div>
+            </div>
+
+            <div id="tab-content" class="space-y-6"></div>
+
+            <div class="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <button id="prev-lesson-btn" onclick="navigateLesson(-1)" class="px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold text-sm disabled:opacity-40">→ الدرس السابق</button>
+                <button id="next-lesson-btn" onclick="navigateLesson(1)" class="px-5 py-3 rounded-2xl bg-[#E60012] hover:bg-[#b8000e] text-white font-bold text-sm disabled:opacity-40">الدرس التالي ←</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- نافذة الشهادة القابلة للطباعة -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 bg-slate-900/75 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white text-slate-900 max-w-3xl w-full rounded-3xl p-6 sm:p-10 shadow-2xl border-8 border-double border-[#E60012] relative my-auto text-center space-y-4">
+            <button onclick="closeCertificateModal()" class="no-print absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 font-bold">✕</button>
+            <div class="w-16 h-16 mx-auto rounded-2xl switch-logo-mark text-white flex items-center justify-center text-3xl">
+                <i class="bi bi-controller"></i>
+            </div>
+            <p class="text-sm font-bold text-[#009AC7]">أكاديمية المعرفة لصيانة أجهزة Nintendo Switch</p>
+            <h2 class="text-3xl font-black">شهادة إتمام دورة تدريبية متخصصة</h2>
+            <input type="text" id="student-name-input" placeholder="اكتب اسمك الكامل هنا للطباعة..." class="max-w-md w-full text-center text-xl font-black text-[#E60012] border-b-2 border-dashed border-[#009AC7] focus:outline-none py-1 bg-transparent">
+            <p class="text-sm text-slate-700 max-w-2xl mx-auto">قد أتم بنجاح البرنامج التدريبي في صيانة وتشخيص وإصلاح أجهزة Nintendo Switch بكافة إصداراتها (V1 HAC-001، V2 HAC-001(-01)، OLED HEG-001، Lite HDH-001، وأجيال Switch 2).</p>
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t text-xs sm:text-sm">
+                <div><p class="text-slate-500">نسبة الإنجاز</p><p id="cert-progress" class="font-black text-[#E60012] text-base">0%</p></div>
+                <div><p class="text-slate-500">إشراف واعتماد</p><p class="font-black">م. هيثم زيدان</p></div>
+                <div><p class="text-slate-500">تاريخ الإصدار</p><p id="cert-date" class="font-bold"></p></div>
+            </div>
+            <div class="no-print pt-4 flex justify-center gap-3">
+                <button onclick="window.print()" class="px-6 py-2.5 rounded-xl bg-[#E60012] text-white font-bold text-sm">🖨️ طباعة / حفظ PDF</button>
+                <button onclick="closeCertificateModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 font-bold text-sm">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl text-sm font-semibold"></div>
+
+    <!-- قسم الدعم -->
+    <section class="support-section py-4 px-3 sm:px-6">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="support-card p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="support-heart-icon"><i class="fa-solid fa-heart"></i></div>
+                    <p class="font-bold text-sm">إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد:</p>
+                </div>
+                <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                    <i class="fa-brands fa-patreon text-lg"></i><span>ادعم المحتوى على Patreon</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="no-print bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="text-center sm:text-right space-y-1">
+                <p class="font-extrabold">أكاديمية المعرفة لصيانة أجهزة Nintendo Switch بكافة إصداراتها</p>
+                <p class="text-slate-500 dark:text-slate-400">جميع الحقوق محفوظة © <span id="footer-year">2026</span> — تطوير وتصميم: <strong>هيثم زيدان</strong></p>
+            </div>
+            <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white font-bold">
+                <i class="fa-brands fa-github text-lg"></i><span>GitHub • wazefapress</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // قاعدة بيانات الدروس الـ 15 الخاصة بصيانة أجهزة Nintendo Switch بكافة إصداراتها
+        const lessonsData = [
+            {
+                id: 1, part: 1,
+                title: "الفروق المعمارية بين إصدارات Nintendo Switch (V1 HAC-001، V2 HAC-001(-01)، OLED HEG-001، Lite HDH-001، وأجيال Switch 2)",
+                subtitle: "مقارنة معالجات Tegra X1 / Mariko، شاشات LCD و OLED، كفاءة الطاقة، وملاحظات أجيال Switch 2.",
+                safetyWarning: "تنبيه: افصل البطارية الداخلية قبل أي تدخل على اللوحة الأم لتجنب قصر خطوط الشحن و USB-C.",
+                sections: [
+                    { title: "1. V1 (HAC-001) و V2 (HAC-001(-01))", icon: "🎮", symptoms: "V1 تعتمد على SoC أقدم واستهلاك أعلى؛ V2 (Mariko) تقدم كفاءة طاقة وحرارة أفضل.", diagnosis: "تختلف تخطيطات بعض المكثفات وموصلات الكاميرا/المروحة بين المراجعات.", repair: "مطابقة رمز HAC قبل طلب القطع.", verification: "إقلاع وشحن مستقر." },
+                    { title: "2. OLED (HEG-001) و Lite (HDH-001)", icon: "✨", symptoms: "HEG-001 تضم شاشة OLED، مسنداً عريضاً، وتخزيناً داخلياً أكبر؛ HDH-001 مدمجة بـ Joy-Con مدمجة.", diagnosis: "فلاتات الشاشة والـ Digitizer في Lite متصلة مباشرة باللوحة وتتطلب دقة فائقة.", repair: "تجنب ثني فلاتات OLED الحساسة.", verification: "ألوان ولمس سليم." },
+                    { title: "3. أجيال Switch 2", icon: "🚀", symptoms: "معمارية أحدث، قدرات رسومية أعلى، وبروتوكولات طاقة وتخزين مطورة.", diagnosis: "التعامل معها يعتمد على المخططات الرسمية والقياسات الباردة المرجعية دون افتراضات قديمة.", repair: "الالتزام بمعايير ESD والتهوية.", verification: "ثبات الأداء والحرارة." }
+                ],
+                dtcTable: [
+                    { code: "HAC-001 / (-01)", meaning: "Switch V1 / V2", cause: "Erista (V1) مقابل Mariko (V2) • بطارية 4310mAh" },
+                    { code: "HEG-001", meaning: "Switch OLED", cause: "شاشة OLED • 64GB eMMC • مسند خلفي واسع" },
+                    { code: "HDH-001", meaning: "Switch Lite", cause: "محمول بالكامل • بطارية ~3570mAh • أزرار مدمجة" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "ما الفرق الأساسي بين HAC-001 و HAC-001(-01)؟", a: "نسخة (-01) تعتمد على معالج Mariko الموفّر للطاقة مع عمر بطارية أطول." },
+                    { q: "ما رمز موديل Nintendo Switch OLED؟", a: "HEG-001." },
+                    { q: "لماذا تتطلب صيانة Switch Lite حذراً إضافياً في الأزرار؟", a: "لأن وحدات التحكم مدمجة ولا يمكن فصلها كـ Joy-Con خارجية." },
+                    { q: "ما المبدأ الصحيح للتعامل مع أجيال Switch 2؟", a: "الاعتماد على الفحص البارد والقياسات المرجعية والالتزام بـ ESD." }
+                ],
+                quiz: [
+                    { q: "رمز الموديل الرسمي لـ Nintendo Switch Lite هو؟", options: ["HDH-001", "HAC-001", "HEG-001", "CTR-001"], correct: 0, exp: "HDH-001 هو موديل Switch Lite." },
+                    { q: "أي إصدار يتميز بشاشة OLED وتخزين 64GB؟", options: ["HEG-001", "HAC-001 V1", "HDH-001", "DSi"], correct: 0, exp: "Switch OLED يحمل رمز HEG-001." },
+                    { q: "الفرق الأبرز في V2 HAC-001(-01) مقارنة بـ V1؟", options: ["كفاءة طاقة وحرارة أفضل (Mariko)", "شاشة 4K", "منفذ HDMI كامل", "لا فرق"], correct: 0, exp: "تحسين الاستهلاك والحرارة." },
+                    { q: "قبل أي فك داخلي في Switch نتحقق من؟", options: ["رقم الموديل وفصل البطارية", "لون الغلاف", "عدد الألعاب", "لا شيء"], correct: 0, exp: "يمنع التلف والقصر." },
+                    { q: "في أجيال Switch 2 نعتمد على؟", options: ["القياسات الباردة والمخططات المرجعية", "التسخين العشوائي", "تجاهل ESD", "لا شيء"], correct: 0, exp: "منهجية هندسية." }
+                ]
+            },
+            {
+                id: 2, part: 1,
+                title: "أدوات ومعدات ورشة صيانة Switch (Tri-Wing Y00، محطة هواء ساخن، مجهر، ملتيميتر، فحص USB-C)",
+                subtitle: "مفك Tri-Wing Y00، PH #00، ملاقط غير مغناطيسية، مجهر، ملتيميتر، واختبار USB-C PD.",
+                safetyWarning: "تجنب إجهاد براغي Y00 الناعمة؛ واستخدم ملاقط بلاستيكية أو مطلية عند فصل موصلات البطارية.",
+                sections: [
+                    { title: "1. أدوات الفك والقياس واللحام", icon: "🧰", symptoms: "تلف رؤوس البراغي أو اقتلاع وسادات M92T36.", diagnosis: "مفك Y00 Tri-Wing + PH #00 + ملتيميتر + مجهر + محطة هواء ساخن مع فلكس.", repair: "تثبيت اللوحة جيداً وحماية الشرائح المجاورة بشريط حراري.", verification: "فك ولحام نظيف." },
+                    { title: "2. فحص USB-C و PD", icon: "🔌", symptoms: "عدم الشحن أو سحب تيار غير طبيعي (0.00A أو 0.45A عالق).", diagnosis: "قياس خطوط CC1/CC2 و VBUS وفحص استمرارية الموصل.", repair: "تنظيف أو استبدال USB-C ثم فحص M92T36.", verification: "تفاوض 15V/5V سليم." }
+                ],
+                dtcTable: [
+                    { code: "Y00 Tri-Wing", meaning: "مفك ثلاثي الأجنحة", cause: "للبراغي الخارجية والداخلية في Switch" },
+                    { code: "USB-C PD", meaning: "بروتوكول الطاقة", cause: "يفحص CC1/CC2 و VBUS و M92T36" }
+                ],
+                simType: "errorDecoder",
+                flashcards: [
+                    { q: "ما المفك الأساسي المستخدم في براغي Nintendo Switch؟", a: "Tri-Wing Y00 (إلى جانب PH #00 لبعض القطع)." },
+                    { q: "ماذا يعني ثبات السحب عند 0.00A على USB-C؟", a: "انقطاع VBUS، تلف منفذ USB-C، أو عطل في M92T36/BQ24193." },
+                    { q: "لماذا نستخدم فلكساً نظيفاً تحت BGA/QFN؟", a: "لمنع الجسور القصديرية وضمان التصاق سليم." },
+                    { q: "أداة فحص أرجل الموصلات الدقيقة؟", a: "مجهر رقمي أو بصري." }
+                ],
+                quiz: [
+                    { q: "المفك الشائع لبراغي غطاء Switch؟", options: ["Tri-Wing Y00", "TR9 Torx", "Allen 4mm", "Flat 6mm"], correct: 0, exp: "براغي Y00 ثلاثية الأجنحة." },
+                    { q: "سحب 0.00A على منفذ USB-C يوجهنا لفحص؟", options: ["USB-C و VBUS و M92T36", "عدسة القرص", "مروحة PS5", "لا شيء"], correct: 0, exp: "مسار الشحن الأساسي." },
+                    { q: "أداة فصل موصل البطارية بأمان؟", options: ["أداة غير موصلة / بلاستيكية", "مفك معدني حاد", "مقص", "لا شيء"], correct: 0, exp: "تمنع القصر." },
+                    { q: "فائدة المجهر في صيانة Switch؟", options: ["فحص QFN/BGA ومنع الجسور", "تبريد SoC", "زيادة سعة eMMC", "لا شيء"], correct: 0, exp: "دقة عالية." },
+                    { q: "بعد اللحام ننظف بقايا الفلكس بـ؟", options: ["IPA 99%", "الماء", "الزيت", "لا شيء"], correct: 0, exp: "تنظيف آمن." }
+                ]
+            },
+            {
+                id: 3, part: 1,
+                title: "التفكيك والتنظيف وتجديد المعجون والـ Thermal Putty (مع الحذر من فلاتات OLED و Lite)",
+                subtitle: "تنظيف المروحة، استخدام Thermal Putty/Paste، وحماية فلاتات الشاشة والـ Digitizer.",
+                safetyWarning: "فلاتات الشاشة والـ Digitizer في OLED و Lite حساسة جداً للثني والقص؛ ارفع أقفال الموصلات بلطف.",
+                sections: [
+                    { title: "1. التبريد و Thermal Putty", icon: "❄️", symptoms: "ارتفاع حرارة أو صوت مروحة مرتفع أو إطفاء حراري.", diagnosis: "جفاف المعجون الحراري أو انسداد المروحة أو تآكل Thermal Putty.", repair: "تنظيف بـ IPA 99% ووضع معجون مناسب و Thermal Putty متوازن.", verification: "ثبات الحرارة تحت اللعب." }
+                ],
+                dtcTable: [
+                    { code: "Thermal Putty", meaning: "معجون مرن للمسافات", cause: "يملأ الفجوات دون ضغط مفرط" },
+                    { code: "OLED Flex", meaning: "فلاتة شاشة OLED", cause: "حساسة جداً للكسر عند الفك" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "أين يُستخدم Thermal Putty في Switch؟", a: "لتعويض الفجوات الحرارية بين اللوحة والمشتت في مواضع محددة." },
+                    { q: "ما أبرز خطر عند فك شاشة OLED (HEG-001)؟", a: "تشقق لوحة OLED أو تمزق فلاتتها الدقيقة." },
+                    { q: "كيف ننظف زعانف المروحة؟", a: "بفرشاة ناعمة وهواء مضغوط مع تثبيت شفرات المروحة." },
+                    { q: "لماذا نراقب سرعة المروحة بعد التركيب؟", a: "للتأكد من توصيل موصل المروحة وسلامة حساس الحرارة." }
+                ],
+                quiz: [
+                    { q: "مادة تعوض الفجوات الحرارية بمرونة في الصيانة؟", options: ["Thermal Putty", "غراء إيبوكسي", "قصدير", "لا شيء"], correct: 0, exp: "تناسب الفجوات دون ضغط زائد." },
+                    { q: "أخطر خطوة في فك Switch OLED؟", options: ["فصل فلاتات الشاشة دون إجهاد", "إزالة البطاقة", "فتح المسند", "لا شيء"], correct: 0, exp: "حماية الشاشة." },
+                    { q: "قبل وضع معجون جديد ننظف بـ؟", options: ["IPA 99%", "الماء", "الزيت", "لا شيء"], correct: 0, exp: "إزالة البقايا." },
+                    { q: "عدم دوران المروحة رغم التشغيل يسبب؟", options: ["إطفاءً حرارياً سريعاً", "تحسن الأداء", "زيادة البطارية", "لا شيء"], correct: 0, exp: "افحص الموصل والمروحة." },
+                    { q: "تثبيت شفرات المروحة أثناء النفخ يمنع؟", options: ["تلف المحامل وتوليد جهد عكسي", "زيادة الغبار", "تغيير اللون", "لا شيء"], correct: 0, exp: "ممارسة سليمة." }
+                ]
+            },
+            {
+                id: 4, part: 1,
+                title: "الفحص البارد واكتشاف القصر (VBUS، خطوط USB-C، البطارية، وخطوط التغذية الرئيسية)",
+                subtitle: "قياس ممانعات VBUS، CC1/CC2، خطوط البطارية، واكتشاف القصر الصامت.",
+                safetyWarning: "افصل البطارية وكابل USB-C قبل قياس الممانعات والمقاومات.",
+                sections: [
+                    { title: "1. الفحص البارد على Switch", icon: "🔍", symptoms: "عدم الشحن أو سحب عالٍ جداً (3A+) أو حرارة فورية عند التوصيل.", diagnosis: "قصر على VBUS أو خط البطارية أو مكثف MLCC حول M92T36/BQ24193.", repair: "عزل العنصر المقصور قبل أي توصيل للطاقة.", verification: "عودة القراءات للحد المرجعي." }
+                ],
+                dtcTable: [
+                    { code: "VBUS", meaning: "خط تغذية USB-C", cause: "أي قصر يسقط الشاحن أو يسبب حرارة" },
+                    { code: "CC1 / CC2", meaning: "خطا التفاوض PD", cause: "يفحصان للانقطاع أو القصر مع GND" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "ما عرض قصر VBUS المباشر؟", a: "فصل الشاحن فوراً أو سحب صفري مع سخونة في المنفذ/IC." },
+                    { q: "ما أهمية قياس CC1 و CC2؟", a: "للتأكد من سلامة تفاوض USB-C Power Delivery." },
+                    { q: "ما أداة كشف المكثف المقصور؟", a: "ملتيميتر ثم حقن جهد مضبوط مع كاميرا حرارية أو IPA." },
+                    { q: "لماذا نفصل البطارية أثناء الفحص البارد؟", a: "لتجنب قراءات مضللة أو قصر عرضي." }
+                ],
+                quiz: [
+                    { q: "خطا التفاوض في منفذ USB-C هما؟", options: ["CC1 و CC2", "TX و RX", "SDA و SCL", "MISO و MOSI"], correct: 0, exp: "مسؤولان عن تفاوض PD." },
+                    { q: "قصر VBUS يستدعي؟", options: ["فصل الشاحن وعزل القصر فوراً", "تحديث النظام", "تبديل الشاشة", "لا شيء"], correct: 0, exp: "حماية للوحة والشاحن." },
+                    { q: "شرط الفحص البارد؟", options: ["فصل البطارية و USB-C", "تشغيل اللعبة", "توصيل Dock", "لا شيء"], correct: 0, exp: "سلامة ودقة." },
+                    { q: "سخونة سريعة قرب M92T36 تشير لـ؟", options: ["تلف IC أو قصر في محيطه", "تلف SD", "نقص اللغة", "لا شيء"], correct: 0, exp: "يُفحص فوراً." },
+                    { q: "بعد إزالة القصر نُجري؟", options: ["قياساً بارداً ثم اختبار الشحن", "التغليف فوراً", "لا شيء", "تجاهل الاختبار"], correct: 0, exp: "تأكيد الأمان." }
+                ]
+            },
+            {
+                id: 5, part: 1,
+                title: "دوائر الشحن والطاقة USB-C (M92T36، BQ24193، PI3USB30532، وخطوط الـ Dock)",
+                subtitle: "تشخيص أعطال M92T36 (PD Controller)، BQ24193 (Charger IC)، و PI3USB30532 (Video Switch).",
+                safetyWarning: "مكثفات ومقاومات محيط M92T36 صغيرة جداً؛ احمِها وتجنب الحرارة العشوائية.",
+                sections: [
+                    { title: "1. M92T36 و BQ24193", icon: "⚡", symptoms: "لا يشحن، شحن بطيء، أو نسبة بطارية عالقة.", diagnosis: "تلف M92T36 في تفاوض USB-C أو BQ24193 في إدارة شحن البطارية.", repair: "فحص المحيط والممانعات ثم استبدال الشريحة المتضررة.", verification: "شحن طبيعي وارتفاع نسبة البطارية." },
+                    { title: "2. PI3USB30532 (الـ Dock)", icon: "🖥️", symptoms: "يعمل في اليد ولا يخرج صورة على التلفاز عبر Dock.", diagnosis: "تلف PI3USB30532 أو منفذ USB-C أو محول الـ Dock.", repair: "فحص مسارات الفيديو و استبدال PI3USB30532.", verification: "إخراج صورة مستقرة عبر Dock." }
+                ],
+                dtcTable: [
+                    { code: "M92T36", meaning: "USB-C PD Controller", cause: "مسؤول عن التفاوض والشحن والـ Dock" },
+                    { code: "BQ24193", meaning: "Battery Charger IC", cause: "يدير شحن وتغذية البطارية" },
+                    { code: "PI3USB30532", meaning: "DisplayPort/USB Switch", cause: "يرتبط بإخراج الصورة للـ Dock" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "ما وظيفة شريحة M92T36؟", a: "التحكم في بروتوكول USB-C PD والتغذية المرتبطة بالشحن والـ Dock." },
+                    { q: "متى نشك في PI3USB30532؟", a: "عندما يعمل الجهاز محمولاً ويشحن لكنه لا يعرض على التلفاز عبر Dock." },
+                    { q: "ما دور BQ24193؟", a: "إدارة شحن البطارية وتوزيع الطاقة للنظام." },
+                    { q: "لماذا نفحص المكثفات حول M92T36؟", a: "لكشف القصر أو القيم غير الطبيعية قبل الاستبدال." }
+                ],
+                quiz: [
+                    { q: "الشريحة المسؤولة عن تفاوض USB-C PD في Switch؟", options: ["M92T36", "BQ24193", "PI3USB30532", "MAX17050"], correct: 0, exp: "M92T36 هي متحكم PD." },
+                    { q: "عدم إخراج صورة عبر Dock مع عمل الشاشة المحمولة يرجح؟", options: ["PI3USB30532 أو USB-C/Dock", "تلف المروحة", "نقص SD", "لا شيء"], correct: 0, exp: "مسار الفيديو للـ Dock." },
+                    { q: "BQ24193 ترتبط بـ؟", options: ["إدارة شحن البطارية", "البلوتوث", "قارئ البطاقات", "لا شيء"], correct: 0, exp: "Charger IC." },
+                    { q: "قبل تبديل M92T36 نتحقق من؟", options: ["سلامة منفذ USB-C والمحيط", "لون الغلاف", "حجم البطاقة", "لا شيء"], correct: 0, exp: "لتجنب تكرار العطل." },
+                    { q: "الاختبار النهائي يشمل؟", options: ["الشحن والـ Dock واستقرار البطارية", "اللمبة فقط", "الوزن", "لا شيء"], correct: 0, exp: "فحص شامل." }
+                ]
+            },
+            {
+                id: 6, part: 1,
+                title: "صيانة الشاشات LCD و OLED والـ Backlight والـ Digitizer",
+                subtitle: "تشخيص شاشة سوداء مع صوت، إضاءة خلفية (Backlight)، فلاتات OLED، واللمس (Digitizer).",
+                safetyWarning: "شاشات OLED و LCD حساسة جداً للضغط؛ لا تضغط على الزجاج أثناء إخراجها أو تركيبها.",
+                sections: [
+                    { title: "1. LCD / OLED / Backlight", icon: "📱", symptoms: "صوت بدون صورة، إضاءة خافتة، خطوط، أو تعطل اللمس.", diagnosis: "فصل فلاتة LCD/Digitizer، تلف Backlight driver/فيوز في LCD، أو كسر لوحة OLED.", repair: "فحص الموصلات والفيوزات واستبدال الوحدة المتوافقة.", verification: "عرض نقي ولمس كامل." }
+                ],
+                dtcTable: [
+                    { code: "Backlight", meaning: "إضاءة LCD الخلفية", cause: "تفحص للفيوز ودرايفر الإضاءة" },
+                    { code: "Digitizer", meaning: "طبقة اللمس", cause: "تتأثر بالرطوبة أو الكسر أو الفلاتة" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "كيف نكتشف وجود صوت دون صورة في Switch؟", a: "باختبار الصوت أو توصيل Dock (في V1/V2/OLED) للتأكد من إقلاع النظام." },
+                    { q: "هل تملك شاشة OLED طبقة Backlight تقليدية؟", a: "لا، بكسلات OLED ذاتية الإضاءة؛ العطل غالباً في اللوحة أو الفلاتة." },
+                    { q: "ما سبب عدم استجابة أجزاء من اللمس؟", a: "تلف Digitizer أو عدم تعشيق فلاتته جيداً." },
+                    { q: "لماذا نختبر الشاشة قبل الإغلاق النهائي؟", a: "لاكتشاف أي عيب بصري أو لمسي مبكراً." }
+                ],
+                quiz: [
+                    { q: "صوت إقلاع مع شاشة سوداء في Switch OLED يرجح؟", options: ["لوحة/فلاتة OLED أو مسار العرض", "تلف SD", "نقص اللغة", "لا شيء"], correct: 0, exp: "افحص العرض والـ Dock." },
+                    { q: "تعطل اللمس جزئياً يرتبط غالباً بـ؟", options: ["Digitizer أو فلاتته", "المروحة", "البطارية", "لا شيء"], correct: 0, exp: "طبقة اللمس." },
+                    { q: "قبل إغلاق الجهاز بعد تبديل الشاشة نُجري؟", options: ["اختبار الألوان واللمس والشحن", "التغليف فوراً", "لا شيء", "تجاهل الفحص"], correct: 0, exp: "توفير للوقت." },
+                    { q: "شاشات OLED تتميز بـ؟", options: ["بكسلات ذاتية الإضاءة", "Backlight خارجي", "عدم وجود فلاتات", "لا شيء"], correct: 0, exp: "لا تحتاج إضاءة خلفية." },
+                    { q: "أداة فتح أقفال الفلاتات؟", options: ["أداة دقيقة غير حادة", "مفك عريض", "مقص", "لا شيء"], correct: 0, exp: "حماية الموصل." }
+                ]
+            },
+            {
+                id: 7, part: 1,
+                title: "صيانة Joy-Con Rails وتشخيص Drift والـ Hall-Effect Sticks",
+                subtitle: "إصلاح قضبان الانزلاق (Rails)، أزرار SL/SR، وتشخيص Drift والترقية إلى Hall-Effect.",
+                safetyWarning: "فلاتات SL/SR في Joy-Con رقيقة جداً؛ تجنب شدها عند فتح الغطاء.",
+                sections: [
+                    { title: "1. Rails و Drift و Hall-Effect", icon: "🕹️", symptoms: "انحراف تلقائي (Drift)، فصل اليد عند التحريك، أو تعطل SL/SR.", diagnosis: "تآكل مقاومات Stick التقليدي أو تلف موصل Rail أو فلاتة SL/SR.", repair: "استبدال Stick بـ Hall-Effect أو وحدة مطابقة، وتبديل Rail/فلاتة عند الحاجة.", verification: "معايرة مستقرة في إعدادات النظام." }
+                ],
+                dtcTable: [
+                    { code: "Hall-Effect", meaning: "حساس مغناطيسي", cause: "يقلل تآكل Drift الميكانيكي" },
+                    { code: "Joy-Con Rail", meaning: "قضيب التوصيل", cause: "ينقل الطاقة والإشارات للجهاز" }
+                ],
+                simType: "errorDecoder",
+                flashcards: [
+                    { q: "ما ميزة عصا Hall-Effect مقارنة بالعصا التقليدية؟", a: "تعتمد على استشعار مغناطيسي دون احتكاك مباشر يسبب Drift." },
+                    { q: "ماذا نفعل بعد تبديل عصا التحكم؟", a: "إجراء معايرة العصا (Calibrate Control Sticks) في النظام." },
+                    { q: "ما سبب فصل Joy-Con عند لمسه؟", a: "تآكل أو انحناء أرجل Rail أو موصل اللوحة." },
+                    { q: "أين تكمن حساسية فتح Joy-Con؟", a: "في فلاتتي SL/SR والبطارية." }
+                ],
+                quiz: [
+                    { q: "عصا Hall-Effect تقلل من مشكلة؟", options: ["Drift الناتج عن الاحتكاك", "نقص التخزين", "حرارة Dock", "لا شيء"], correct: 0, exp: "استشعار مغناطيسي." },
+                    { q: "بعد استبدال Stick نُجري؟", options: ["معايرة العصا في النظام", "فرمتة الجهاز", "تبديل PSU", "لا شيء"], correct: 0, exp: "تأكيد الدقة." },
+                    { q: "فصل Joy-Con المتكرر يوجهنا لفحص؟", options: ["Rail والموصلات", "العدسة", "Wi-Fi فقط", "لا شيء"], correct: 0, exp: "قضيب التوصيل." },
+                    { q: "فلاتتا SL/SR توجدان في؟", options: ["غطاء Joy-Con", "الـ Dock", "الشاحن", "لا شيء"], correct: 0, exp: "أزرار الكتف الجانبية." },
+                    { q: "في Switch Lite تكون الأزرار؟", options: ["مدمجة على لوحات فرعية داخلية", "قابلة للفصل", "لاسلكية فقط", "لا شيء"], correct: 0, exp: "تتطلب فكاً أعمق." }
+                ]
+            },
+            {
+                id: 8, part: 1,
+                title: "قارئ بطاقات الألعاب (Game Card Reader) ومنفذ microSD",
+                subtitle: "تشخيص عدم قراءة البطاقات، أعطال قارئ microSD، وملاحظات الفلاتات.",
+                safetyWarning: "تجنب إجهاد موصل قارئ البطاقات؛ فهو قريب من مكونات تغذية وحساسات مهمة.",
+                sections: [
+                    { title: "1. Game Card Reader و microSD", icon: "🃏", symptoms: "عدم تعرف بطاقة اللعبة أو فشل قراءة microSD.", diagnosis: "غبار أو انحناء دبابيس داخل المنفذ، تلف الفلاتة، أو خلل في قارئ البطاقات.", repair: "تنظيف حذر، فحص التوصيلات، واستبدال الوحدة المتوافقة.", verification: "قراءة مستقرة للبطاقة و microSD." }
+                ],
+                dtcTable: [
+                    { code: "Game Card", meaning: "قارئ البطاقات", cause: "يضم أيضاً مسارات صوت/لمس في بعض الموديلات" },
+                    { code: "microSD", meaning: "توسعة التخزين", cause: "تتحقق من التهيئة والاتصال" }
+                ],
+                simType: "flashEeprom",
+                flashcards: [
+                    { q: "ما أول خطوة عند عدم قراءة بطاقة اللعبة؟", a: "فحص البطاقة على جهاز آخر ثم فحص نظافة وسلامة القارئ." },
+                    { q: "لماذا نختبر بطاقة microSD مختلفة؟", a: "لاستبعاد تلف البطاقة أو عدم توافقها قبل فتح الجهاز." },
+                    { q: "ما خطر ثني فلاتة قارئ البطاقات؟", a: "فقدان القراءة أو أخطاء نظام مرتبطة بالملحقات." },
+                    { q: "كيف نتحقق من نجاح الصيانة؟", a: "بإدخال وإخراج البطاقة واختبار التحميل." }
+                ],
+                quiz: [
+                    { q: "عدم تعرف بطاقة اللعبة قد يعود لـ؟", options: ["قارئ البطاقات أو تلف البطاقة", "ضعف Wi-Fi", "حرارة Dock", "لا شيء"], correct: 0, exp: "يُختبر على جهاز آخر أولاً." },
+                    { q: "قبل استبدال منفذ microSD نتحقق من؟", options: ["سلامة البطاقة وتهيئتها", "لون الغلاف", "حجم البطارية", "لا شيء"], correct: 0, exp: "استبعاد البسيط." },
+                    { q: "فلاتة قارئ البطاقات تتطلب؟", options: ["فكاً وتركيباً متوازناً", "القص", "اللحام المباشر", "لا شيء"], correct: 0, exp: "حماية الدبابيس." },
+                    { q: "الاختبار النهائي يشمل؟", options: ["قراءة البطاقة و microSD معاً", "اللمبة فقط", "الوزن", "لا شيء"], correct: 0, exp: "فحص متكامل." },
+                    { q: "أداة إزالة الغبار من المنافذ؟", options: ["هواء جاف أو فرشاة ناعمة", "سائل موصل", "مفك حاد", "لا شيء"], correct: 0, exp: "تجنب التلف." }
+                ]
+            },
+            {
+                id: 9, part: 2,
+                title: "ذاكرة NAND / eMMC واستبدال البطارية ومعايرة نسبة الشحن",
+                subtitle: "تشخيص أعطال eMMC، استبدال البطارية، ومعايرة مؤشر نسبة الشحن.",
+                safetyWarning: "لا تثقب أو تثني بطارية الليثيوم؛ وتجنب الكتابة العشوائية على eMMC دون نسخ احتياطية.",
+                sections: [
+                    { title: "1. البطارية ومعايرة الشحن", icon: "🔋", symptoms: "هبوط مفاجئ للنسبة أو انتفاخ أو إطفاء عند 20%.", diagnosis: "تدهور خلايا البطارية أو عدم معايرة العداد.", repair: "استبدال البطارية ببطارية مطابقة للموديل ثم شحن/تفريغ معاير.", verification: "تفريغ وشحن تدريجي منتظم." },
+                    { title: "2. NAND / eMMC", icon: "💾", symptoms: "أخطاء نظام 2002-x أو تعليق الإقلاع.", diagnosis: "تلف قطاعات أو اتصال eMMC.", repair: "التشخيص المرجعي والاحتفاظ بالنسخ الاحتياطية الآمنة.", verification: "استقرار النظام." }
+                ],
+                dtcTable: [
+                    { code: "eMMC", meaning: "ذاكرة النظام الداخلية", cause: "32GB في V1/V2/Lite و 64GB في OLED" },
+                    { code: "Battery", meaning: "ليثيوم أيون داخلية", cause: "تختلف السعة حسب الموديل" }
+                ],
+                simType: "flashEeprom",
+                flashcards: [
+                    { q: "ما سعة eMMC القياسية في Switch OLED؟", a: "64GB (مقابل 32GB في V1/V2/Lite)." },
+                    { q: "ما عرض انتفاخ البطارية؟", a: "بروز الغطاء الخلفي أو ضعف الاحتفاظ بالشحن وخطر أمان." },
+                    { q: "لماذا نأخذ نسخاً احتياطية قبل أي عمل على eMMC؟", a: "لأن بيانات التشفير والنظام حساسة جداً ولا يمكن تعويضها بسهولة." },
+                    { q: "كيف نتحقق من البطارية الجديدة؟", a: "بمراقبة الجهد والشحن التدريجي." }
+                ],
+                quiz: [
+                    { q: "سعة التخزين الداخلية في Switch OLED (HEG-001)؟", options: ["64GB eMMC", "32GB eMMC", "16GB", "1TB NVMe"], correct: 0, exp: "64GB في OLED." },
+                    { q: "انتفاخ البطارية يستدعي؟", options: ["فصلاً آمناً واستبدالاً فورياً", "شحناً مستمراً", "ثقبها", "لا شيء"], correct: 0, exp: "سلامة أولاً." },
+                    { q: "أخطاء 2002-x ترتبط غالباً بـ؟", options: ["ذاكرة NAND / eMMC أو النظام", "العدسة", "الكابل", "لا شيء"], correct: 0, exp: "مسار التخزين الداخلي." },
+                    { q: "قبل تركيب بطارية جديدة نتحقق من؟", options: ["توافق الموديل والموصل", "اللون فقط", "الوزن", "لا شيء"], correct: 0, exp: "منع التلف." },
+                    { q: "الاختبار بعد الاستبدال يشمل؟", options: ["الشحن والتفريغ وغياب الحرارة", "النظر فقط", "لا شيء", "تجاهل النسبة"], correct: 0, exp: "تأكيد الجودة." }
+                ]
+            },
+            {
+                id: 10, part: 2,
+                title: "أكواد أخطاء Nintendo Switch (2101-0001، 2162-0002، 2002-x، الشاشة البرتقالية والزرقاء)",
+                subtitle: "فك شيفرة 2101-0001، 2162-0002، 2002-x، Orange Screen، و Blue Screen.",
+                safetyWarning: "تكرار التشغيل على شاشة برتقالية أو زرقاء دون تشخيص قد يزيد من إجهاد SoC أو دائرة الطاقة.",
+                sections: [
+                    { title: "1. الأكواد والشاشات", icon: "📟", symptoms: "2101-0001 (USB-C/PD)، 2162-0002 (نظام/رسوميات)، 2002-x (NAND/eMMC)، شاشة برتقالية أو زرقاء.", diagnosis: "ربط الكود بالمسار: M92T36/USB-C، النظام/SoC، أو eMMC/BGA.", repair: "تنفيذ الفحص البارد والقياس ثم معالجة السبب الفعلي.", verification: "إقلاع طبيعي دون أخطاء." }
+                ],
+                dtcTable: [
+                    { code: "2101-0001", meaning: "USB-C / PD", cause: "افحص USB-C و M92T36 و BQ24193" },
+                    { code: "2162-0002", meaning: "نظام / استقرار", cause: "تحديث/بيانات أو SoC/ذاكرة" },
+                    { code: "Orange / Blue", meaning: "شاشة خطأ حرجة", cause: "Wi-Fi/BT، SoC، أو اتصال BGA" }
+                ],
+                simType: "errorDecoder",
+                flashcards: [
+                    { q: "ماذا يشير كود 2101-0001 في Switch؟", a: "إلى مشكلة في دائرة USB-C / Power Delivery غالباً M92T36." },
+                    { q: "ماذا يعني كود 2002-x؟", a: "خللاً مرتبطاً بذاكرة NAND/eMMC أو قراءة النظام." },
+                    { q: "ما السبب الشائع للشاشة البرتقالية؟", a: "خلل في الاتصال/Wi-Fi أو تعليق عميق في معالجة النظام." },
+                    { q: "ما السبب الشائع للشاشة الزرقاء؟", a: "مشكلة حرجة في اتصال SoC/RAM أو BGA." }
+                ],
+                quiz: [
+                    { q: "كود 2101-0001 يرتبط بـ؟", options: ["USB-C / M92T36 / PD", "عدسة القرص", "مروحة PS4", "لا شيء"], correct: 0, exp: "دائرة الشحن والتفاوض." },
+                    { q: "كود 2002-x يوجه الفحص نحو؟", options: ["NAND / eMMC", "كابل HDMI", "البطارية فقط", "لا شيء"], correct: 0, exp: "ذاكرة التخزين الداخلية." },
+                    { q: "الشاشة الزرقاء في Switch غالباً تشير لـ؟", options: ["مشكلة اتصال SoC/RAM أو BGA", "نقص الصوت", "تغيير اللغة", "لا شيء"], correct: 0, exp: "عطل عتادي حرج." },
+                    { q: "أول خطوة عند ظهور الكود؟", options: ["توثيق الكود وفحص المسار المرتبط", "تجاهله", "إزالة الشاشة", "لا شيء"], correct: 0, exp: "تشخيص منظم." },
+                    { q: "الشاشة البرتقالية قد ترتبط بـ؟", options: ["Wi-Fi/BT أو تعليق النظام", "تلف الشاحن فقط", "كسر المسند", "لا شيء"], correct: 0, exp: "فحص شامل." }
+                ]
+            },
+            {
+                id: 11, part: 2,
+                title: "صيانة وحدات Wi-Fi / Bluetooth والهوائيات المحورية",
+                subtitle: "انقطاع Joy-Con اللاسلكي، ضعف Wi-Fi، وفحص الهوائيات المحورية.",
+                safetyWarning: "الموصلات المحورية صغيرة جداً؛ ارفعها باستقامة لتفادي اقتلاع الوسادات.",
+                sections: [
+                    { title: "1. Wi-Fi / BT والهوائيات", icon: "📶", symptoms: "فصل اليد لاسلكياً أو ضعف الشبكة أو شاشة برتقالية.", diagnosis: "انفصال هوائي أو تلف وحدة Wi-Fi/BT أو تداخل.", repair: "إعادة تثبيت الهوائي أو استبدال الوحدة المتوافقة.", verification: "اقتران سريع واستقرار الشبكة." }
+                ],
+                dtcTable: [
+                    { code: "RF Coax", meaning: "كابل هوائي محوري", cause: "يفحص للقطع أو سوء التعشيق" },
+                    { code: "Wi-Fi/BT", meaning: "وحدة الاتصال", cause: "تؤثر على اليد والشبكة" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "ما عرض انفصال هوائي Switch؟", a: "ضعف مدى Wi-Fi أو انقطاع Joy-Con اللاسلكي." },
+                    { q: "كيف نختبر Joy-Con بعد صيانة الاتصال؟", a: "بفصله عن الجهاز والتحقق من استقرار الإشارة." },
+                    { q: "ما خطر شد الكابل المحوري بعنف؟", a: "اقتلاع الموصل من اللوحة الأم." },
+                    { q: "متى نختبر الشبكة نهائياً؟", a: "بعد إغلاق الهيكل بالكامل." }
+                ],
+                quiz: [
+                    { q: "ضعف مدى Joy-Con اللاسلكي قد يعود لـ؟", options: ["هوائي أو وحدة Wi-Fi/BT", "تلف البطاقة", "نقص اللغة", "لا شيء"], correct: 0, exp: "افحص الاتصال." },
+                    { q: "عند فصل كابل الهوائي نستخدم؟", options: ["رفعاً عمودياً بأداة مناسبة", "مقصاً", "شد الكابل", "لا شيء"], correct: 0, exp: "حماية الموصل." },
+                    { q: "اختبار الشبكة يتم؟", options: ["بعد الإغلاق النهائي", "قبل البطارية", "أثناء اللحام", "لا يلزم"], correct: 0, exp: "محاكاة واقعية." },
+                    { q: "انقطاع Wi-Fi قد يرتبط أحياناً بـ؟", options: ["شاشة برتقالية أو عطل وحدة", "تلف HDMI", "حجم SD", "لا شيء"], correct: 0, exp: "تشخيص مرتبط." },
+                    { q: "سلامة التثبيت تمنع؟", options: ["التداخل وفقدان الإشارة", "زيادة الحرارة", "امتلاء eMMC", "لا شيء"], correct: 0, exp: "جودة إشارة." }
+                ]
+            },
+            {
+                id: 12, part: 2,
+                title: "إعادة اللحام وإعادة الكرات (BGA / QFN Rework لـ SoC و RAM و M92T36)",
+                subtitle: "المعايير الحرارية لصيانة QFN/BGA على M92T36، BQ24193، RAM، و SoC.",
+                safetyWarning: "الـ Reflow غير موصى به؛ والتسخين المفرط حول SoC/RAM يسبب تقوس اللوحة وفشل الإقلاع.",
+                sections: [
+                    { title: "1. QFN / BGA Rework", icon: "🔬", symptoms: "أعطال متقطعة أو شاشة زرقاء بعد استبعاد الشحن والبطارية.", diagnosis: "التمييز بين عطل IC الشحن وبين ضعف اتصال الذاكرة/SoC.", repair: "استخدام فلكس مناسب، تسخين مسبق متوازن، و Reballing عند الحاجة.", verification: "اختبارات ضغط وحرارة." }
+                ],
+                dtcTable: [
+                    { code: "QFN Rework", meaning: "لحام QFN دقيق", cause: "يتطلب فلكساً ومراقبة للجسور" },
+                    { code: "SoC / RAM", meaning: "معالجة وذاكرة", cause: "حساسة جداً للتقوس الحراري" }
+                ],
+                simType: "errorDecoder",
+                flashcards: [
+                    { q: "لماذا نرفض Reflow كحل نهائي؟", a: "لأنه حل مؤقت ولا يعالج الأكسدة أو التلف الفعلي." },
+                    { q: "ما فائدة التسخين المسبق (Preheating) للوحة Switch؟", a: "تقليل الصدمة الحرارية ومنع تقوس اللوحة." },
+                    { q: "ما الخطوة بعد لحام QFN؟", a: "الفحص بالمجهر وقياس الممانعات قبل التوصيل." },
+                    { q: "متى نرفض العمل على SoC/RAM؟", a: "عند وجود تلف مسارات لا يمكن تعويضها." }
+                ],
+                quiz: [
+                    { q: "أي إجراء يُعد حلاً مؤقتاً غير موصى به؟", options: ["Reflow", "فحص التبريد", "تبديل البطارية", "تنظيف الغبار"], correct: 0, exp: "يعود العطل غالباً." },
+                    { q: "فائدة Preheating للوحة الأم؟", options: ["تقليل التقوس والصدمة الحرارية", "زيادة سعة RAM", "تحسن الصوت", "لا شيء"], correct: 0, exp: "حماية اللوحة." },
+                    { q: "بعد لحام M92T36 نُجري؟", options: ["مجهر + قياس بارد ثم شحن", "التغليف فوراً", "لا شيء", "تجاهل الفحص"], correct: 0, exp: "تأكيد الجودة." },
+                    { q: "شاشة زرقاء مستمرة بعد استبعاد الشحن ترجح؟", options: ["اتصال SoC/RAM أو BGA", "تلف SD", "نقص اللغة", "لا شيء"], correct: 0, exp: "تشخيص متقدم." },
+                    { q: "أداة إزالة الفائض القصديري؟", options: ["فتيل لحام (Wick) مع فلكس", "مفك", "مقص", "لا شيء"], correct: 0, exp: "دقة عالية." }
+                ]
+            },
+            {
+                id: 13, part: 2,
+                title: "صيانة الـ Dock وملحقات الطاقة (محول USB-C PD، مسارات الفيديو، وحماية المنافذ)",
+                subtitle: "تشخيص أعطال الـ Dock، محولات USB-C PD، وحماية المنافذ من الفولتيات غير المتوافقة.",
+                safetyWarning: "تجنب استخدام شواحن مجهولة أو غير متوافقة مع معايير USB-C PD لتفادي تلف M92T36.",
+                sections: [
+                    { title: "1. Dock و USB-C PD", icon: "🔌", symptoms: "عدم إخراج صورة على التلفاز أو وميض LED الـ Dock.", diagnosis: "تلف محول الطاقة، منفذ الـ Dock، أو دائرة الفيديو PI3USB30532/M92T36.", repair: "اختبار الجهاز على Dock وشاحن أصليين ثم عزل العطل.", verification: "عرض مستقر وشحن متواصل." }
+                ],
+                dtcTable: [
+                    { code: "Dock PD", meaning: "تغذية القاعدة", cause: "تحتاج تفاوضاً سليماً لـ 15V" },
+                    { code: "Video Path", meaning: "مسار HDMI للقاعدة", cause: "يفحص في القاعدة واللوحة معاً" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "كيف نفصل عطل الـ Dock عن عطل اللوحة الأم؟", a: "بتجربة الجهاز على قاعدة وشاحن موثوقين وقياس استجابة USB-C." },
+                    { q: "ما خطر الشواحن غير المطابقة؟", a: "تلف دائرة PD أو M92T36 على اللوحة الأم." },
+                    { q: "ماذا نفحص في منفذ الـ Dock؟", a: "انحناء الألسنة، الغبار، وسلامة التغذية." },
+                    { q: "ما عرض تعطل مسار الفيديو في القاعدة؟", a: "شحن الجهاز دون ظهور صورة على التلفاز." }
+                ],
+                quiz: [
+                    { q: "أول خطوة عند فشل العرض على التلفاز؟", options: ["اختبار Dock وشاحن وكابل موثوقين", "تبديل SoC", "فرمتة eMMC", "لا شيء"], correct: 0, exp: "استبعاد الملحقات." },
+                    { q: "الشواحن غير المتوافقة قد تضر بـ؟", options: ["M92T36 ومسارات PD", "العدسة", "المسند", "لا شيء"], correct: 0, exp: "حماية الطاقة." },
+                    { q: "وميض LED الـ Dock قد يشير لـ؟", options: ["مشكلة تغذية أو تفاوض", "اكتمال التحديث", "نقص SD", "لا شيء"], correct: 0, exp: "يُفحص الجهد." },
+                    { q: "فحص منفذ الـ Dock يشمل؟", options: ["الألسنة والنظافة والاتصال", "اللون فقط", "الوزن", "لا شيء"], correct: 0, exp: "تشخيص مباشر." },
+                    { q: "الاختبار النهائي يشمل؟", options: ["العرض والشحن لعدة دقائق", "النظر فقط", "لا شيء", "فصل البطارية"], correct: 0, exp: "تأكيد الثبات." }
+                ]
+            },
+            {
+                id: 14, part: 2,
+                title: "تشخيص الأعطال الصامتة وبدون إقلاع (No Power، شجرة قرار USB-C / M92T36 / BQ24193)",
+                subtitle: "شجرة قرار لـ No Power وفصل القصر البارد عن دوائر الشحن والـ eMMC.",
+                safetyWarning: "لا تكرر توصيل USB-C على لوحة بها قصر مثبت على VBUS أو البطارية.",
+                sections: [
+                    { title: "1. شجرة قرار No Power", icon: "🧭", symptoms: "لا استجابة نهائية أو سحب صفري/عالق على USB-C.", diagnosis: "قياس بارد لـ VBUS والبطارية -> فحص USB-C -> فحص M92T36/BQ24193 -> فحص eMMC/SoC.", repair: "عزل القصر واستبدال العنصر المتعطل وفق القياس.", verification: "إقلاع وشحن طبيعيان." }
+                ],
+                dtcTable: [
+                    { code: "Stage 1", meaning: "القياس البارد", cause: "VBUS، البطارية، CC1/CC2" },
+                    { code: "Stage 2", meaning: "PD & Charger", cause: "M92T36 و BQ24193" },
+                    { code: "Stage 3", meaning: "النظام / BGA", cause: "eMMC و SoC/RAM" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "ما أول خطوة في شجرة قرار No Power؟", a: "الفحص البارد لـ VBUS وخطوط البطارية قبل التوصيل." },
+                    { q: "ماذا يعني سحب 0.00A مع وجود قصر على VBUS؟", a: "احتمال تلف مسار الدخول أو حماية تمنع التغذية." },
+                    { q: "لماذا نتجنب التوصيل المتكرر مع القصر؟", a: "لتفادي احتراق المسارات أو توسيع التلف." },
+                    { q: "متى ننتهي من التشخيص؟", a: "بعد نجاح الشحن والإقلاع واختبار الضغط." }
+                ],
+                quiz: [
+                    { q: "الترتيب الصحيح في شجرة قرار No Power؟", options: ["قياس بارد -> USB-C -> M92T36/BQ -> eMMC/SoC", "BGA -> تغليف -> فحص", "تحديث -> تجاهل", "لا شيء"], correct: 0, exp: "منهجية دقيقة." },
+                    { q: "توصيل USB-C على قصر مثبت يسبب؟", options: ["تلفاً أوسع على اللوحة", "إصلاحاً تلقائياً", "زيادة البطارية", "لا شيء"], correct: 0, exp: "يجب العزل أولاً." },
+                    { q: "فحص BQ24193 يرتبط بـ؟", options: ["شحن وتغذية البطارية", "العدسة", "Wi-Fi فقط", "لا شيء"], correct: 0, exp: "دائرة الطاقة." },
+                    { q: "أداة القياس المرجعية؟", options: ["ملتيميتر رقمي ومجهر", "مقص", "مطرقة", "لا شيء"], correct: 0, exp: "دقة عالية." },
+                    { q: "بعد الإصلاح نختبر؟", options: ["الشحن، Dock، والإقلاع", "اللمبة فقط", "الوزن", "لا شيء"], correct: 0, exp: "تأكيد الحل." }
+                ]
+            },
+            {
+                id: 15, part: 2,
+                title: "الصيانة الوقائية واختبارات الضغط (45-60 دقيقة) وبروتوكول التسليم",
+                subtitle: "اختبار الضغط 45-60 دقيقة، مراقبة الحرارة، فحص Joy-Con و microSD و Dock، وتوثيق التسليم.",
+                safetyWarning: "لا تسلّم الجهاز قبل إتمام اختبار الضغط بعد الإغلاق النهائي وتوثيق النتائج.",
+                sections: [
+                    { title: "1. بروتوكول التسليم النهائي", icon: "✅", symptoms: "عودة الجهاز بنفس العطل بعد فترة قصيرة.", diagnosis: "تشغيل متواصل 45-60 دقيقة مع فحص الشحن، الحرارة، الشاشة/اللمس، Joy-Con، البطاقات، و Dock.", repair: "توثيق التقرير وتقديم إرشادات الشحن والتهوية للمستخدم.", verification: "اجتياز جميع بنود الفحص." }
+                ],
+                dtcTable: [
+                    { code: "Stress 45-60m", meaning: "اختبار ضغط", cause: "يكشف ضعف التبريد أو الشحن أو الاستقرار" },
+                    { code: "QA Checklist", meaning: "قائمة التسليم", cause: "USB-C، البطارية، الشاشة، Joy-Con، Dock" }
+                ],
+                simType: "flashEeprom",
+                flashcards: [
+                    { q: "ما المدة الموصى بها لاختبار الضغط النهائي؟", a: "45 إلى 60 دقيقة من التشغيل المتواصل." },
+                    { q: "ماذا نراقب أثناء اختبار الضغط؟", a: "الحرارة، سرعة المروحة، استقرار الشحن، وعدم ظهور أكواد." },
+                    { q: "ما أهمية إرشادات الشاحن للمستخدم؟", a: "حماية M92T36 والبطارية من الفولتيات غير المتوافقة." },
+                    { q: "متى نُجري الفحص النهائي؟", a: "بعد إغلاق الهيكل بالكامل." }
+                ],
+                quiz: [
+                    { q: "مدة اختبار الضغط المقترحة؟", options: ["45-60 دقيقة", "5 ثوانٍ", "دقيقة واحدة", "لا يلزم"], correct: 0, exp: "تكشف الأعطال المتقطعة." },
+                    { q: "توثيق التسليم يفيد في؟", options: ["الضمان والمصداقية", "إضاعة الوقت", "زيادة الأعطال", "لا شيء"], correct: 0, exp: "ممارسة احترافية." },
+                    { q: "قائمة التسليم تشمل؟", options: ["USB-C، البطارية، الشاشة، Joy-Con، Dock", "الكابل فقط", "الغطاء فقط", "لا شيء"], correct: 0, exp: "فحص شامل." },
+                    { q: "ظهور ارتفاع حرارة أو فصل أثناء الاختبار يعني؟", options: ["إعادة التشخيص قبل التسليم", "التسليم فوراً", "إهماله", "لا شيء"], correct: 0, exp: "الجودة أولاً." },
+                    { q: "أفضل ممارسة لحماية Switch؟", options: ["شاحن متوافق وتهوية جيدة", "شحن عشوائي", "تغطية المنافذ", "لا شيء"], correct: 0, exp: "إطالة العمر التشغيلي." }
+                ]
+            }
+        ];
+
+        const STORAGE_KEY = 'haitham_nswitch_academy_v1';
+        let appState = { currentLessonId: 1, activeTab: 'summary', completedLessons: [], quizScores: {}, studentName: '', darkMode: false };
+        let deferredInstallPrompt = null, currentQuizAnswers = {};
+
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+        window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; showToast('✅ تم تثبيت التطبيق بنجاح!'); });
+
+        async function shareApp() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            if (navigator.share) {
+                try { await navigator.share({ title: 'أكاديمية المعرفة - Nintendo Switch', text: lesson.title, url: location.href }); return; } catch (e) {}
+            }
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = location.href;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('🔗 تم نسخ رابط التطبيق');
+            } catch (e) {}
+        }
+
+        async function installApp() {
+            if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; return; }
+            showToast('💡 استخدم قائمة المتصفح لاختيار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".');
+        }
+
+        function loadState() {
+            try { const s = localStorage.getItem(STORAGE_KEY); if (s) appState = { ...appState, ...JSON.parse(s) }; } catch (e) {}
+            document.documentElement.classList.toggle('dark', appState.darkMode);
+        }
+        function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {} updateProgressUI(); }
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg; box.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        function renderSidebar() {
+            const n1 = document.getElementById('nav-part-1'), n2 = document.getElementById('nav-part-2');
+            n1.innerHTML = ''; n2.innerHTML = '';
+            lessonsData.forEach(l => {
+                const active = l.id === appState.currentLessonId, done = appState.completedLessons.includes(l.id);
+                const b = document.createElement('button');
+                b.onclick = () => { appState.currentLessonId = l.id; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); closeMobileSidebar(); };
+                b.className = `w-full text-right p-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between gap-2 ${active ? 'bg-[#E60012] text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+                b.innerHTML = `<span class="truncate">${l.id}. ${l.title}</span>${done ? '<span>✓</span>' : ''}`;
+                (l.part === 1 ? n1 : n2).appendChild(b);
+            });
+        }
+
+        function updateProgressUI() {
+            const total = lessonsData.length, done = appState.completedLessons.length, pct = Math.round((done / total) * 100);
+            document.getElementById('progress-text').textContent = `${pct}% (${done}/${total})`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        function renderLesson() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            const isCompleted = appState.completedLessons.includes(lesson.id);
+            document.getElementById('lesson-badge').textContent = `الدرس ${lesson.id} من ${lessonsData.length}`;
+            document.getElementById('lesson-part-badge').textContent = lesson.part === 1 ? 'القسم الأول' : 'القسم الثاني';
+            document.getElementById('lesson-title').textContent = lesson.title;
+            document.getElementById('lesson-subtitle').textContent = lesson.subtitle;
+            document.getElementById('lesson-status-badge').classList.toggle('hidden', !isCompleted);
+
+            const btn = document.getElementById('complete-lesson-btn');
+            btn.className = isCompleted
+                ? 'px-4 py-2.5 rounded-2xl font-bold text-sm bg-[#009AC7] text-white'
+                : 'px-4 py-2.5 rounded-2xl font-bold text-sm bg-slate-100 dark:bg-slate-800';
+            btn.textContent = isCompleted ? '✓ تم إكمال الدرس' : '○ تحديد كمكتمل';
+
+            document.getElementById('prev-lesson-btn').disabled = lesson.id === 1;
+            document.getElementById('next-lesson-btn').disabled = lesson.id === lessonsData.length;
+
+            ['summary', 'sim', 'flashcards', 'quiz'].forEach(t => {
+                document.getElementById(`tab-${t}`).className = `tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold ${t === appState.activeTab ? 'bg-[#E60012] text-white' : 'bg-slate-100 dark:bg-slate-800'}`;
+            });
+
+            const c = document.getElementById('tab-content');
+            if (appState.activeTab === 'summary') renderSummaryTab(lesson, c);
+            else if (appState.activeTab === 'sim') renderSimTab(lesson, c);
+            else if (appState.activeTab === 'flashcards') renderFlashcardsTab(lesson, c);
+            else renderQuizTab(lesson, c);
+        }
+
+        function switchTab(t) { appState.activeTab = t; saveState(); renderLesson(); }
+        function toggleLessonComplete() {
+            const id = appState.currentLessonId;
+            appState.completedLessons = appState.completedLessons.includes(id)
+                ? appState.completedLessons.filter(x => x !== id)
+                : [...appState.completedLessons, id];
+            saveState(); renderSidebar(); renderLesson();
+        }
+        function navigateLesson(d) {
+            const n = appState.currentLessonId + d;
+            if (n >= 1 && n <= lessonsData.length) { appState.currentLessonId = n; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); scrollTo({ top: 0, behavior: 'smooth' }); }
+        }
+
+        function renderSummaryTab(lesson, c) {
+            c.innerHTML = `
+                <div class="p-4 rounded-3xl bg-amber-50 dark:bg-amber-950/40 border border-amber-400/60 text-xs sm:text-sm font-semibold">⚠️ ${lesson.safetyWarning}</div>
+                ${lesson.sections.map(s => `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+                        <h4 class="font-extrabold text-base sm:text-lg">${s.icon} ${s.title}</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                            <div class="p-3.5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30"><strong>الأعراض:</strong> ${s.symptoms}</div>
+                            <div class="p-3.5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30"><strong>التشخيص:</strong> ${s.diagnosis}</div>
+                            <div class="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30"><strong>الإصلاح:</strong> ${s.repair}</div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-[#007ba3] dark:text-[#009AC7] font-bold">✅ التحقق: ${s.verification}</p>
+                    </div>
+                `).join('')}
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+                    <table class="w-full text-right text-xs sm:text-sm">
+                        <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-3">الكود/القيمة</th><th class="p-3">المعنى</th><th class="p-3">الملاحظة</th></tr></thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                            ${(lesson.dtcTable || []).map(r => `<tr><td class="p-3 font-mono font-black text-[#E60012] dark:text-[#009AC7]">${r.code}</td><td class="p-3 font-bold">${r.meaning}</td><td class="p-3">${r.cause}</td></tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
+        }
+
+        function renderSimTab(lesson, c) {
+            if (lesson.simType === 'modelCompare') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">🎮 محاكي مقارنة إصدارات Nintendo Switch</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر الإصدار لاستعراض الشاشة، التخزين، وملاحظات الصيانة.</p>
+                    </div>
+                    <select id="model-sel" onchange="updateModelCompare()" class="w-full sm:w-auto p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="v1">V1 (HAC-001)</option>
+                        <option value="v2">V2 (HAC-001(-01) Mariko)</option>
+                        <option value="oled" selected>OLED (HEG-001)</option>
+                        <option value="lite">Lite (HDH-001)</option>
+                        <option value="switch2">Switch 2 Generations</option>
+                    </select>
+                    <div id="model-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                </div>`;
+                updateModelCompare();
+                return;
+            }
+
+            if (lesson.simType === 'errorDecoder') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">📟 فك شيفرة أكواد أخطاء Nintendo Switch</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر الكود لمعاينة المسار المتأثر، السبب المحتمل، وإجراء الفحص.</p>
+                    </div>
+                    <select id="err-sel" onchange="updateErrorDecoder()" class="w-full sm:w-auto p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono font-bold text-sm">
+                        <option value="2101-0001" selected>2101-0001</option>
+                        <option value="2162-0002">2162-0002</option>
+                        <option value="2002-x">2002-x</option>
+                        <option value="ORANGE">Orange Screen</option>
+                        <option value="BLUE">Blue Screen</option>
+                    </select>
+                    <div id="err-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                </div>`;
+                updateErrorDecoder();
+                return;
+            }
+
+            if (lesson.simType === 'powerSim') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">⚡ محاكي دوائر الطاقة USB-C (M92T36 / BQ24193 / PI3USB30532)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">بدّل بين حالات القياس لمراجعة تفاوض PD وخطوط VBUS/CC.</p>
+                    </div>
+                    <select id="pwr-state" onchange="updatePowerSim()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="pd5">5V Negotiation (شحن أولي)</option>
+                        <option value="pd15" selected>15V Dock / Fast Charge</option>
+                        <option value="short">VBUS / CC Short (قصر)</option>
+                    </select>
+                    <div id="pwr-grid" class="grid grid-cols-1 sm:grid-cols-4 gap-3"></div>
+                    <div id="pwr-note" class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-bold"></div>
+                </div>`;
+                updatePowerSim();
+                return;
+            }
+
+            c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                <div>
+                    <h3 class="font-black text-lg">💾 حاسبة تخزين eMMC و microSD وحالة البطارية</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">قدّر المساحة الفعلية لبطاقات microSD وراجع مؤشرات سلامة البطارية.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <select id="sd-cap" onchange="calcSd()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="128">128 GB microSD</option>
+                        <option value="256" selected>256 GB microSD</option>
+                        <option value="512">512 GB microSD</option>
+                        <option value="1024">1 TB microSD</option>
+                    </select>
+                    <select id="bat-health" onchange="calcSd()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="good" selected>بطارية سليمة (≥ 85%)</option>
+                        <option value="wear">تدهور / هبوط مفاجئ</option>
+                    </select>
+                </div>
+                <div id="sd-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            </div>`;
+            calcSd();
+        }
+
+        function updateModelCompare() {
+            const data = {
+                v1: [['الموديل', 'HAC-001'], ['الشاشة', 'LCD 6.2"'], ['التخزين', '32GB eMMC'], ['المعالج', 'Tegra X1 (Erista)'], ['البطارية', '4310mAh'], ['ملاحظة', 'مراجعة أقدم']],
+                v2: [['الموديل', 'HAC-001(-01)'], ['الشاشة', 'LCD 6.2"'], ['التخزين', '32GB eMMC'], ['المعالج', 'Mariko (أكفأ)'], ['البطارية', '4310mAh'], ['ملاحظة', 'حرارة أقل']],
+                oled: [['الموديل', 'HEG-001'], ['الشاشة', 'OLED 7.0"'], ['التخزين', '64GB eMMC'], ['المسند', 'عريض خلفي'], ['LAN', 'مدمج في Dock'], ['ملاحظة', 'حذر في فك الشاشة']],
+                lite: [['الموديل', 'HDH-001'], ['الشاشة', 'LCD 5.5"'], ['التخزين', '32GB eMMC'], ['التحكم', 'مدمج بالكامل'], ['البطارية', '~3570mAh'], ['ملاحظة', 'بدون Dock رسمي']],
+                switch2: [['الجيل', 'Switch 2'], ['المعمارية', 'محدّثة'], ['الطاقة', 'USB-C PD مطور'], ['التخزين', 'سريع'], ['الاختبار', 'قياسات مرجعية'], ['ملاحظة', 'التزام ESD']]
+            };
+            const sel = document.getElementById('model-sel').value;
+            document.getElementById('model-grid').innerHTML = data[sel].map(([k, v]) => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+                    <p class="text-xs font-bold text-slate-500">${k}</p>
+                    <p class="font-extrabold text-[#E60012] dark:text-[#009AC7] mt-1">${v}</p>
+                </div>
+            `).join('');
+        }
+
+        function updateErrorDecoder() {
+            const map = {
+                '2101-0001': ['USB-C / PD', 'خلل في تفاوض الطاقة أو M92T36/USB-C', 'فحص منفذ USB-C، VBUS/CC، و M92T36'],
+                '2162-0002': ['النظام / الاستقرار', 'تعليق أو خطأ في طبقة النظام/الرسوميات', 'التحقق من التحديث، البيانات، و SoC'],
+                '2002-x': ['NAND / eMMC', 'مشكلة قراءة أو سلامة في ذاكرة النظام', 'فحص الاتصال والنسخ الاحتياطية المرجعية'],
+                'ORANGE': ['شاشة برتقالية', 'تعليق عميق أو خلل في اتصال Wi-Fi/BT', 'فحص وحدة الاتصال والهوائيات والاستقرار'],
+                'BLUE': ['شاشة زرقاء', 'عطل اتصال حرج في SoC/RAM أو BGA', 'تقييم القياسات والمخططات قبل أي Rework']
+            };
+            const sel = document.getElementById('err-sel').value;
+            const [area, cause, fix] = map[sel];
+            document.getElementById('err-grid').innerHTML = `
+                <div class="p-4 rounded-2xl bg-[#E60012]/10 border border-[#E60012]/40 text-center">
+                    <p class="text-xs font-bold text-slate-500">المجال</p>
+                    <p class="font-black text-[#E60012] dark:text-rose-300 mt-1">${area}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+                    <p class="text-xs font-bold text-slate-500">السبب المحتمل</p>
+                    <p class="text-xs font-bold mt-1">${cause}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#009AC7]/10 border border-[#009AC7]/40 text-center">
+                    <p class="text-xs font-bold text-slate-500">الإجراء</p>
+                    <p class="text-xs font-bold mt-1">${fix}</p>
+                </div>
+            `;
+        }
+
+        function updatePowerSim() {
+            const s = document.getElementById('pwr-state').value;
+            let cards = [], msg = '';
+            if (s === 'pd5') {
+                cards = [['VBUS', '5.0 V', true], ['CC1/CC2', 'سليم', true], ['M92T36', 'نشط', true], ['BQ24193', 'يشحن', true]];
+                msg = '✅ تفاوض 5V طبيعي للشحن المباشر عبر USB-C.';
+            } else if (s === 'pd15') {
+                cards = [['VBUS', '15.0 V', true], ['Dock/DP', 'متصل', true], ['M92T36', 'مستقر', true], ['PI3USB', 'نشط', true]];
+                msg = '✅ تفاوض 15V سليم لتشغيل القاعدة وإخراج الفيديو.';
+            } else {
+                cards = [['VBUS', '0.00 Ω', false], ['CC1/CC2', 'قصر/فتح', false], ['M92T36', 'مشتبه', false], ['الحالة', '2101-0001', false]];
+                msg = '🔥 قصر على مسار USB-C؛ افصل الشاحن والبطارية فوراً.';
+            }
+            document.getElementById('pwr-grid').innerHTML = cards.map(([l, v, ok]) => `
+                <div class="p-4 rounded-2xl border-2 text-center ${ok ? 'bg-[#009AC7]/10 border-[#009AC7]' : 'bg-rose-50 dark:bg-rose-950/30 border-rose-400'}">
+                    <p class="text-xs font-bold text-slate-500">${l}</p>
+                    <p class="font-mono text-sm font-black mt-1 ${ok ? 'text-[#007ba3] dark:text-[#009AC7]' : 'text-rose-600 dark:text-rose-400'}">${v}</p>
+                </div>
+            `).join('');
+            document.getElementById('pwr-note').textContent = msg;
+        }
+
+        function calcSd() {
+            const cap = parseInt(document.getElementById('sd-cap').value, 10);
+            const health = document.getElementById('bat-health').value;
+            const usable = Math.round(cap * 0.931);
+            const batMsg = health === 'good' ? 'جاهزة بعد معايرة الشحن' : 'يوصى باستبدال البطارية فوراً';
+            document.getElementById('sd-grid').innerHTML = `
+                <div class="p-4 rounded-2xl bg-[#009AC7]/10 border border-[#009AC7]/40 text-center">
+                    <p class="text-xs font-bold text-slate-500">السعة الفعلية التقديرية</p>
+                    <p class="font-mono text-lg font-black text-[#007ba3] dark:text-[#009AC7] mt-1">≈ ${usable} GB</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+                    <p class="text-xs font-bold text-slate-500">حالة البطارية</p>
+                    <p class="text-xs font-black mt-1">${batMsg}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#E60012]/10 border border-[#E60012]/40 text-center">
+                    <p class="text-xs font-bold text-slate-500">التنبيه</p>
+                    <p class="text-xs font-black mt-1">احتفظ بنسخة eMMC الآمنة</p>
+                </div>
+            `;
+        }
+
+        function renderFlashcardsTab(lesson, c) {
+            c.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">انقر على أي بطاقة لعرض الإجابة</p>
+                    <span class="px-3 py-1 rounded-full text-xs font-black bg-[#E60012]/10 text-[#E60012] dark:bg-[#E60012]/25 dark:text-rose-300">${lesson.flashcards.length} بطاقات تعليمية</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">${lesson.flashcards.map((fc, i) => `
+                <div onclick="this.querySelector('.fc-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-48 cursor-pointer">
+                    <div class="fc-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+                        <div class="absolute inset-0 backface-hidden rounded-3xl p-6 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-center font-extrabold">س${i+1}: ${fc.q}</div>
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl p-6 bg-gradient-to-br from-[#E60012] to-[#009AC7] text-white flex items-center justify-center text-center font-bold">${fc.a}</div>
+                    </div>
+                </div>`).join('')}</div>`;
+        }
+
+        function renderQuizTab(lesson, c) {
+            currentQuizAnswers = {};
+            c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                ${lesson.quiz.map((q, qi) => `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2">
+                    <p class="font-extrabold">${qi+1}. ${q.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.options.map((o, oi) => `<button onclick="selOpt(${qi},${oi})" class="q-opt-${qi} p-3 rounded-xl text-right text-xs sm:text-sm bg-white dark:bg-slate-900 border">${o}</button>`).join('')}</div>
+                    <div id="exp-${qi}" class="hidden text-xs sm:text-sm font-bold pt-1"></div>
+                </div>`).join('')}
+                <button onclick="submitQuiz(${lesson.id})" class="px-6 py-3 rounded-2xl bg-[#E60012] text-white font-extrabold text-sm">✓ تصحيح الاختبار</button>
+                <div id="quiz-final-result" class="font-black"></div>
+            </div>`;
+        }
+        function selOpt(qi, oi) {
+            currentQuizAnswers[qi] = oi;
+            document.querySelectorAll(`.q-opt-${qi}`).forEach((b, i) => b.className = `q-opt-${qi} p-3 rounded-xl text-right text-xs sm:text-sm border ${i === oi ? 'bg-[#E60012] text-white border-[#E60012]' : 'bg-white dark:bg-slate-900'}`);
+        }
+        function submitQuiz(id) {
+            const l = lessonsData.find(x => x.id === id);
+            if (Object.keys(currentQuizAnswers).length < l.quiz.length) return showToast('⚠️ أجب عن جميع الأسئلة أولاً');
+            let score = 0;
+            l.quiz.forEach((q, qi) => {
+                const ok = currentQuizAnswers[qi] === q.correct; if (ok) score++;
+                const exp = document.getElementById(`exp-${qi}`); exp.classList.remove('hidden');
+                exp.textContent = (ok ? '✅ ' : '❌ ') + q.exp;
+            });
+            appState.quizScores[id] = Math.max(score, appState.quizScores[id] || 0);
+            if (score >= 3 && !appState.completedLessons.includes(id)) appState.completedLessons.push(id);
+            saveState(); renderSidebar();
+            document.getElementById('quiz-final-result').textContent = `النتيجة: ${score} / ${l.quiz.length}`;
+        }
+
+        document.getElementById('global-search').addEventListener('input', e => {
+            const q = e.target.value.trim().toLowerCase(), box = document.getElementById('search-results');
+            if (!q) return box.classList.add('hidden');
+            const m = lessonsData.filter(l => (l.title + l.subtitle).toLowerCase().includes(q));
+            box.innerHTML = m.length ? m.map(x => `<button onclick="jumpLesson(${x.id})" class="w-full text-right p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 block text-xs font-bold">${x.id}. ${x.title}</button>`).join('') : '<p class="p-2 text-xs text-center">لا نتائج</p>';
+            box.classList.remove('hidden');
+        });
+        function jumpLesson(id) { document.getElementById('search-results').classList.add('hidden'); appState.currentLessonId = id; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); }
+
+        function openCertificateModal() {
+            document.getElementById('cert-progress').textContent = `${Math.round((appState.completedLessons.length / lessonsData.length) * 100)}%`;
+            document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ar-EG');
+            const inp = document.getElementById('student-name-input'); inp.value = appState.studentName || '';
+            inp.oninput = e => { appState.studentName = e.target.value; saveState(); };
+            document.getElementById('certificate-modal').classList.remove('hidden'); document.getElementById('certificate-modal').classList.add('flex');
+        }
+        function closeCertificateModal() { document.getElementById('certificate-modal').classList.add('hidden'); document.getElementById('certificate-modal').classList.remove('flex'); }
+
+        document.getElementById('theme-toggle').addEventListener('click', () => { appState.darkMode = !appState.darkMode; saveState(); document.documentElement.classList.toggle('dark', appState.darkMode); });
+        const sidebar = document.getElementById('sidebar'), overlay = document.getElementById('sidebar-overlay');
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => { sidebar.classList.toggle('translate-x-full'); overlay.classList.toggle('hidden'); });
+        function closeMobileSidebar() { sidebar.classList.add('translate-x-full'); overlay.classList.add('hidden'); }
+        overlay.addEventListener('click', closeMobileSidebar);
+        function resetProgress() { localStorage.removeItem(STORAGE_KEY); appState.completedLessons = []; appState.quizScores = {}; appState.currentLessonId = 1; saveState(); renderSidebar(); renderLesson(); showToast('تمت إعادة التعيين'); }
+
+        window.onload = () => { loadState(); updateProgressUI(); renderSidebar(); renderLesson(); };
+    </script>
+</body>
+</html>

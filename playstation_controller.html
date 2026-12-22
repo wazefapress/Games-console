@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية المعرفة لصيانة يد التحكم لـ PlayStation بكافة إصداراتها</title>
+
+    <!-- كود تحسين محركات البحث (SEO) -->
+    <meta name="description" content="منصة تعليمية وتفاعلية متكاملة لصيانة وتشخيص وإصلاح أيادي التحكم لـ PlayStation بكافة إصداراتها (DualShock 1/2/3, DualShock 4 CUH-ZCT1/ZCT2, DualSense CFI-ZCT1W, DualSense Edge CFI-CP1, PS VR2 Sense) تشمل 15 وحدة، محاكيات، بطاقات تعليمية، اختبارات، وشهادة إتمام.">
+    <meta name="keywords" content="صيانة يد PlayStation, إصلاح DualSense, صيانة DualShock 4, JDS-055, BDM-050, Stick Drift, Hall Effect, TMR, LIP1522, LIP1708, MW1201, DualSense Edge">
+    <meta name="author" content="هيثم زيدان">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#003791">
+
+    <!-- Tailwind CSS + الخطوط + الأيقونات -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Cairo', 'Tajawal', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff', 100: '#dbeafe', 500: '#0070d1',
+                            600: '#003791', 700: '#002b73', 800: '#002057', 900: '#00153b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', 'Tajawal', sans-serif; scroll-behavior: smooth; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-modal, #certificate-modal * { visibility: visible; }
+            #certificate-modal { position: fixed; inset: 0; background: white !important; padding: 0 !important; }
+            .no-print { display: none !important; }
+        }
+        .support-section { background: linear-gradient(to left, #eff6ff, #e0f2fe, #f8fafc); border-top: 1px solid #e2e8f0; }
+        .dark .support-section { background: linear-gradient(to left, #00153b, #0f172a, #020617); border-top-color: #1e293b; }
+        .support-card { background-color: rgba(255,255,255,0.95); border: 1px solid rgba(147,197,253,0.8); border-radius: 1.5rem; }
+        .dark .support-card { background-color: rgba(15,23,42,0.9); border-color: rgba(51,65,85,0.8); }
+        .support-heart-icon { width: 48px; height: 48px; border-radius: 1rem; background: linear-gradient(135deg, #0070d1, #003791); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+        .btn-patreon { background: linear-gradient(to left, #ff424d, #e63946); color: #fff !important; border-radius: 1rem; padding: 0.85rem 1.5rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800" aria-label="القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-600 text-white flex items-center justify-center shrink-0">
+                    <i class="fa-brands fa-playstation text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">أكاديمية المعرفة</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">صيانة يد التحكم لـ PlayStation بكافة إصداراتها</p>
+                </div>
+            </div>
+
+            <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+                <input type="text" id="global-search" placeholder="ابحث في الدروس، الموديلات (JDS-055, BDM-050)، أو الشرائح (MW1201)..." class="w-full pr-10 pl-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <div id="search-results" class="hidden absolute top-full mt-2 w-full bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 max-h-80 overflow-y-auto z-50 p-2"></div>
+            </div>
+
+            <div class="flex items-center gap-2 order-2 md:order-3">
+                <div class="hidden xl:flex flex-col items-end min-w-[135px]">
+                    <div class="flex items-center justify-between w-full text-xs font-bold mb-1">
+                        <span>التقدم العام</span>
+                        <span id="progress-text" class="text-brand-600 dark:text-sky-400">0% (0/15)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-sky-400 to-brand-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <button onclick="shareApp()" class="px-3 py-2 rounded-xl bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-share-nodes"></i><span class="hidden sm:inline">مشاركة</span></button>
+                <button onclick="installApp()" class="px-3 py-2 rounded-xl bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-download"></i><span class="hidden sm:inline">تثبيت</span></button>
+                <button onclick="openCertificateModal()" class="px-3 py-2 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-award"></i><span class="hidden md:inline">الشهادة</span></button>
+                <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800" title="الوضع الليلي/النهاري">
+                    <i class="fa-solid fa-moon dark:hidden"></i><i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-[1600px] mx-auto w-full px-3 sm:px-6 pt-3">
+        <a href="https://electronics.haythamzeidan.workers.dev/" class="inline-flex items-center gap-2 text-xs font-bold text-brand-600 dark:text-sky-400 hover:underline">
+            <i class="bi bi-arrow-right-circle-fill text-sm"></i><span>العودة إلى الصفحة الرئيسية</span>
+        </a>
+    </div>
+
+    <!-- المحتوى الرئيسي والقائمة الجانبية -->
+    <div class="flex-1 max-w-[1600px] w-full mx-auto flex relative">
+        <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+        <aside id="sidebar" class="fixed lg:sticky top-[65px] right-0 z-30 w-80 h-[calc(100vh-65px)] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 overflow-y-auto transition-transform duration-300 translate-x-full lg:translate-x-0 shrink-0 flex flex-col justify-between">
+            <div class="p-4 space-y-6">
+                <div>
+                    <h2 class="text-xs font-extrabold text-brand-600 dark:text-sky-400 mb-2.5 px-2">القسم الأول: الأساسيات، الموديلات، الفحص والطاقة</h2>
+                    <nav id="nav-part-1" class="space-y-1.5"></nav>
+                </div>
+                <div>
+                    <h2 class="text-xs font-extrabold text-sky-700 dark:text-sky-300 mb-2.5 pt-2 border-t border-slate-200 dark:border-slate-800 px-2">القسم الثاني: الأنالوج، الأزرار، الشرائح والاختبار</h2>
+                    <nav id="nav-part-2" class="space-y-1.5"></nav>
+                </div>
+            </div>
+            <div class="p-4 m-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-xs space-y-1">
+                <p class="font-bold">إعداد: فني مهندس/ هيثم زيدان</p>
+                <p class="text-slate-500 dark:text-slate-400">طولكرم - فلسطين • جوال: 0599827982</p>
+                <button onclick="resetProgress()" class="mt-2 text-[11px] text-rose-600 dark:text-rose-400 hover:underline font-semibold">إعادة تعيين التقدم المحفوظ</button>
+            </div>
+        </aside>
+
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div class="space-y-2 max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="lesson-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-600 dark:bg-brand-900/60 dark:text-sky-300">الدرس 1 من 15</span>
+                            <span id="lesson-part-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800">القسم الأول</span>
+                            <span id="lesson-status-badge" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300">✓ مكتمل</span>
+                        </div>
+                        <h2 id="lesson-title" class="text-xl sm:text-2xl lg:text-3xl font-black"></h2>
+                        <p id="lesson-subtitle" class="text-sm sm:text-base text-slate-600 dark:text-slate-400"></p>
+                    </div>
+                    <button id="complete-lesson-btn" onclick="toggleLessonComplete()" class="px-4 py-2.5 rounded-2xl font-bold text-sm transition flex items-center gap-2 shrink-0"></button>
+                </div>
+
+                <!-- التبويبات الأربعة -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+                    <button onclick="switchTab('summary')" id="tab-summary" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">📖 الملخص التفاعلي</button>
+                    <button onclick="switchTab('sim')" id="tab-sim" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🔬 الرسوم والمحاكيات</button>
+                    <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🗂️ البطاقات التعليمية</button>
+                    <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🎯 الاختبار القصير</button>
+                </div>
+            </div>
+
+            <div id="tab-content" class="space-y-6"></div>
+
+            <div class="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <button id="prev-lesson-btn" onclick="navigateLesson(-1)" class="px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold text-sm disabled:opacity-40">→ الدرس السابق</button>
+                <button id="next-lesson-btn" onclick="navigateLesson(1)" class="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm disabled:opacity-40">الدرس التالي ←</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- نافذة الشهادة القابلة للطباعة -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 bg-slate-900/75 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white text-slate-900 max-w-3xl w-full rounded-3xl p-6 sm:p-10 shadow-2xl border-8 border-double border-brand-600 relative my-auto text-center space-y-4">
+            <button onclick="closeCertificateModal()" class="no-print absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 font-bold">✕</button>
+            <i class="fa-brands fa-playstation text-5xl text-brand-600"></i>
+            <p class="text-sm font-bold text-brand-600">أكاديمية المعرفة لصيانة يد التحكم لـ PlayStation</p>
+            <h2 class="text-3xl font-black">شهادة إتمام دورة تدريبية متخصصة</h2>
+            <input type="text" id="student-name-input" placeholder="اكتب اسمك الكامل هنا للطباعة..." class="max-w-md w-full text-center text-xl font-black text-brand-600 border-b-2 border-dashed border-brand-500 focus:outline-none py-1 bg-transparent">
+            <p class="text-sm text-slate-700 max-w-2xl mx-auto">قد أتم بنجاح البرنامج التدريبي في صيانة وتشخيص وإصلاح أيادي التحكم لـ PlayStation بكافة إصداراتها (DualShock 1/2/3/4، DualSense، DualSense Edge، و PS VR2 Sense).</p>
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t text-xs sm:text-sm">
+                <div><p class="text-slate-500">نسبة الإنجاز</p><p id="cert-progress" class="font-black text-brand-600 text-base">0%</p></div>
+                <div><p class="text-slate-500">إشراف واعتماد</p><p class="font-black">م. هيثم زيدان</p></div>
+                <div><p class="text-slate-500">تاريخ الإصدار</p><p id="cert-date" class="font-bold"></p></div>
+            </div>
+            <div class="no-print pt-4 flex justify-center gap-3">
+                <button onclick="window.print()" class="px-6 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm">🖨️ طباعة / حفظ PDF</button>
+                <button onclick="closeCertificateModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 font-bold text-sm">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl text-sm font-semibold"></div>
+
+    <!-- قسم الدعم -->
+    <section class="support-section py-4 px-3 sm:px-6">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="support-card p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="support-heart-icon"><i class="fa-solid fa-heart"></i></div>
+                    <p class="font-bold text-sm">إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد:</p>
+                </div>
+                <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                    <i class="fa-brands fa-patreon text-lg"></i><span>ادعم المحتوى على Patreon</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="no-print bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="text-center sm:text-right space-y-1">
+                <p class="font-extrabold">أكاديمية المعرفة لصيانة يد التحكم لـ PlayStation بكافة إصداراتها</p>
+                <p class="text-slate-500 dark:text-slate-400">جميع الحقوق محفوظة © <span id="footer-year">2026</span> — تطوير وتصميم: <strong>هيثم زيدان</strong></p>
+            </div>
+            <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white font-bold">
+                <i class="fa-brands fa-github text-lg"></i><span>GitHub • wazefapress</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        const lessonsData = [
+            {
+                id: 1, part: 1,
+                title: "الفروق المعمارية بين إصدارات يد PlayStation",
+                subtitle: "DualShock 1/2، DualShock 3 SIXAXIS، DualShock 4 V1/V2 (CUH-ZCT1/ZCT2)، DualSense (CFI-ZCT1W)، DualSense Edge (CFI-CP1)، و PS VR2 Sense.",
+                safetyWarning: "تنبيه: تختلف لوحات التغذية والشرائح والأشرطة المرنة بشكل جذري بين DualShock 4 و DualSense؛ تأكد دائماً من رقم الموديل واللوحة (JDM/JDS أو BDM) قبل الفك.",
+                sections: [
+                    { title: "1. DualShock 1/2 و DualShock 3 SIXAXIS", icon: "🎮", symptoms: "أزرار حساسة للضغط عبر شريط كربوني مرن متصل باللوحة.", diagnosis: "DS3 يستخدم بطارية LIP1859/LIP1472 وموصل Mini-USB، مع حساس حركة SIXAXIS.", repair: "الحذر من تمزق شريط الكربون عند إزالة الفوم الضاغط.", verification: "استجابة الأزرار التناظرية واللاسلكية." },
+                    { title: "2. DualShock 4 V1/V2 (CUH-ZCT1 / ZCT2)", icon: "📦", symptoms: "لوحة أم JDM مع لوحة فرعية للشحن JDS-001 إلى JDS-055.", diagnosis: "منفذ Micro-USB، شريط إضاءة (Light Bar)، لوحة لمس (Touchpad)، وبطارية LIP1522.", repair: "مراعاة اختلاف كابلات الفلاتة بين V1 و V2.", verification: "مطابقة ZCT1 أو ZCT2." },
+                    { title: "3. DualSense (CFI-ZCT1W)، DualSense Edge (CFI-CP1)، و PS VR2 Sense", icon: "✨", symptoms: "معمارية BDM-010 إلى BDM-050 مع USB-C ومشغلات تكيفية و Haptics.", diagnosis: "DualSense Edge يضيف وحدات أنالوج قابلة للتبديل وأزرار ظهر، و PS VR2 Sense يضيف استشعار اللمس للأصابع.", repair: "فصل أشرطة الفلاتة بحذر شديد وعدم ثنيها.", verification: "ثبات الإقلاع والمشغلات." }
+                ],
+                dtcTable: [
+                    { code: "CUH-ZCT1/ZCT2", meaning: "DualShock 4 V1 / V2", cause: "Micro-USB • JDS-001..055 • LIP1522" },
+                    { code: "CFI-ZCT1W", meaning: "DualSense PS5", cause: "USB-C • BDM-010..050 • Adaptive Triggers" },
+                    { code: "CFI-CP1", meaning: "DualSense Edge", cause: "وحدات أنالوج قابلة للتبديل • أزرار ظهر" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "ما رمز موديل يد DualSense القياسية؟", a: "CFI-ZCT1W مع لوحات BDM-010 إلى BDM-050." },
+                    { q: "ما الفرق الأبرز بين DS4 V1 و V2؟", a: "V2 (CUH-ZCT2) أضاف نافذة Light Bar في Touchpad وحسّن اللوحات الفرعية JDS-040/055." },
+                    { q: "ما رمز DualSense Edge؟", a: "CFI-CP1 وتتميز بوحدات أنالوج قابلة للتبديل وأقفال مشغلات." },
+                    { q: "بماذا تتميز يد PS VR2 Sense؟", a: "باستشعار اللمس للأصابع وتصميم حلقي مدمج للواقع الافتراضي." }
+                ],
+                quiz: [
+                    { q: "أي إصدار يستخدم لوحات BDM-010 إلى BDM-050؟", options: ["DualShock 3", "DualShock 4", "DualSense", "DualShock 2"], correct: 2, exp: "DualSense تعتمد على سلسلة لوحات BDM." },
+                    { q: "رمز موديل DualSense Edge؟", options: ["CUH-ZCT2", "CFI-CP1", "JDS-055", "LIP1522"], correct: 1, exp: "CFI-CP1 هو الرمز الرسمي لـ DualSense Edge." },
+                    { q: "منفذ الشحن في DualShock 4؟", options: ["USB-C", "Micro-USB", "Mini-USB", "Lightning"], correct: 1, exp: "تستخدم DS4 منفذ Micro-USB." },
+                    { q: "ما ميزة PS VR2 Sense؟", options: ["بطارية AA", "استشعار اللمس للأصابع", "منفذ HDMI", "قرص داخلي"], correct: 1, exp: "تدعم Finger Touch Detection." },
+                    { q: "أي إصدار يمتلك شريط كربون مرن للأزرار؟", options: ["DualShock 3/4", "DualSense Edge فقط", "لا أحد", "PS5 Pro"], correct: 0, exp: "الـ Conductive Film شائع في DS3 و DS4." }
+                ]
+            },
+            {
+                id: 2, part: 1,
+                title: "الأدوات الأساسية ومعدات ورشة صيانة أيادي PlayStation",
+                subtitle: "مفكات JIS/Phillips، Spudger، كاوية لحام دقيقة، محطة هواء ساخن، ملتيميتر، فلكس، قصدير 63/37، أداة معايرة الأنالوج عبر الويب/USB.",
+                safetyWarning: "تجنب استخدام مفكات Phillips غير متوافقة مع براغي JIS اليابانية لتفادي تفويت الرأس (Cam-out) وتلف البراغي.",
+                sections: [
+                    { title: "1. أدوات الفك والميكانيك", icon: "🧰", symptoms: "تلف رؤوس البراغي أو خدش الغلاف.", diagnosis: "استخدام مفكات JIS #00/#0 أو Phillips دقيقة و Spudger بلاستيكي وملاقط غير مغناطيسية.", repair: "تنظيم البراغي حسب الطول والموقع.", verification: "فك سليم دون تشويه." },
+                    { title: "2. أدوات اللحام والمعايرة", icon: "🔥", symptoms: "اقتلاع الوسادات عند فك الأنالوج أو USB-C.", diagnosis: "كاوية دقيقة + محطة هواء ساخن + ملتيميتر + فلكس + قصدير 63/37 + أداة معايرة الأنالوج عبر الويب/USB.", repair: "إضافة قصدير 63/37 لتسهيل الانصهار وتنظيف الوسادات بفتيل النحاس.", verification: "لحامات نظيفة ومعايرة دقيقة." }
+                ],
+                dtcTable: [
+                    { code: "63/37", meaning: "قصدير يوتكتيكي", cause: "انصهار واضح وموثوقية عالية في اللحام" },
+                    { code: "Web/USB Cal", meaning: "معايرة الأنالوج", cause: "لضبط المركز والانحراف بعد الاستبدال" }
+                ],
+                simType: "boardMatrix",
+                flashcards: [
+                    { q: "لماذا نفضل قصدير 63/37 في الصيانة؟", a: "لأنه يوتكتيكي ينصهر ويتجمد مباشرة دون مرحلة عجينية تقلل جودة اللحام." },
+                    { q: "ما فائدة أداة معايرة الأنالوج عبر الويب/USB؟", a: "فحص المركز، الدائرية، وحفظ معايرة Offset للأنالوج." },
+                    { q: "ما خطر استخدام مفك غير مناسب على براغي JIS؟", a: "تآكل رأس البرغي وصعوبة فكه لاحقاً." },
+                    { q: "ما دور الفلكس أثناء فك الأنالوج؟", a: "تحسين نقل الحرارة ومنع الأكسدة وحماية الـ Pads." }
+                ],
+                quiz: [
+                    { q: "أفضل سبيكة قصدير لأعمال الصيانة الدقيقة؟", options: ["63/37", "سلك ألمنيوم", "قصدير سباكة سميك", "نحاس خام"], correct: 0, exp: "سبيكة 63/37 مثالية للوحات الدقيقة." },
+                    { q: "أداة فحص ومعايرة الانحراف؟", options: ["أداة معايرة الأنالوج عبر الويب/USB", "مفك عادي", "مقص", "شريط لاصق"], correct: 0, exp: "تتيح مراقبة المحاور والانحراف لحظياً." },
+                    { q: "أداة آمنة لرفع أشرطة الفلاتة؟", options: ["ملقط غير مغناطيسي أو Spudger", "مفك مسطح كبير", "سكين", "مبرد"], correct: 0, exp: "تمنع تمزق الكابل أو قصر المسارات." },
+                    { q: "مادة إزالة بقايا الفلكس؟", options: ["IPA 99%", "ماء الصنبور", "زيت", "خل"], correct: 0, exp: "تنظيف سريع وآمن." },
+                    { q: "سبب وجود محطة هواء ساخن في الورشة؟", options: ["فك وتركيب القطع الدقيقة والـ USB-C", "تجفيف الغلاف فقط", "تلميع البلاستيك", "لا حاجة لها"], correct: 0, exp: "ضرورية للأعمال الحرارية المتوازنة." }
+                ]
+            },
+            {
+                id: 3, part: 1,
+                title: "التفكيك الآمن وتنظيف الكربون والـ Membranes",
+                subtitle: "تجنب تمزيق شريط الكربون المرن في DS4/DS3، حماية أشرطة الفلاتة Ribbon Cables، الحفاظ على زنبركات R2/L2.",
+                safetyWarning: "شريط الكربون المرن (Conductive Film) في DS4/DS3 حساس للغاية؛ لا تثنه بزاوية حادة ولا تلمس نقاطه بأدوات معدنية.",
+                sections: [
+                    { title: "1. حماية شريط الكربون والـ Membranes", icon: "🧻", symptoms: "توقف أزرار الوجه أو D-Pad بعد التنظيف.", diagnosis: "تمزق المسار الكربوني أو إزاحة الفوم الضاغط.", repair: "تنظيف نقاط التلامس بـ IPA 99% دون فرك عنيف، والتأكد من استقرار الفوم.", verification: "عمل جميع الأزرار دون تأخير." },
+                    { title: "2. أشرطة الفلاتة وزنبركات R2/L2", icon: "🧷", symptoms: "تطاير زنبرك R2/L2 أو قطع كابل Touchpad.", diagnosis: "سحب الغلاف قبل تحرير قفل الفلاتة.", repair: "فتح قفل ZIF برفق وتثبيت زنبركات R2/L2 في محورها الصحيح.", verification: "ارتداد طبيعي للمشغلات." }
+                ],
+                dtcTable: [
+                    { code: "Film/Membrane", meaning: "شريط الكربون المرن", cause: "أي خدش يقطع مسار الزر" },
+                    { code: "R2/L2 Spring", meaning: "زنبرك المشغل", cause: "تركيبه الخاطئ يسبب ارتخاء المشغل" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "ما أخطر جزء عند فتح DualShock 4؟", a: "شريط الكربون المرن (Conductive Film) وكابل Touchpad." },
+                    { q: "كيف نحمي زنبركات R2/L2 أثناء التفكيك؟", a: "بفصل الغلاف ببطء ومراقبة مكان الزنبرك قبل رفعه." },
+                    { q: "بماذا ننظف مسارات الكربون؟", a: "بمسحة قطنية مبللة بـ IPA 99% برفق شديد." },
+                    { q: "ماذا يحدث عند ثني Ribbon Cable بقوة؟", a: "انقطاع المسارات الداخلية وتوقف اللوحة الفرعية." }
+                ],
+                quiz: [
+                    { q: "السبب الأشهر لتوقف أزرار DS4 بعد الفتح؟", options: ["تمزق شريط الكربون المرن", "تغير لون الغلاف", "امتلاء البطارية", "عطل التلفاز"], correct: 0, exp: "يجب التعامل معه بحذر شديد." },
+                    { q: "كيف نتعامل مع زنبرك R2/L2؟", options: ["نحفظ اتجاهه ونثبته في محوره", "نرميه", "نقصه", "نضغطه بمطرقة"], correct: 0, exp: "لضمان الارتداد السليم." },
+                    { q: "أداة فتح قفل الفلاتة؟", options: ["Spudger أو ظفر بحذر", "مفك حاد جداً", "كاوية", "لا يوجد قفل"], correct: 0, exp: "تجنب كسر لسان القفل." },
+                    { q: "هل يُنصح بغسل شريط الكربون بالماء؟", options: ["لا، استخدم IPA 99% بحذر", "نعم بالصابون", "بالخل", "بالبنزين"], correct: 0, exp: "الماء قد يسبب أكسدة أو تلف الفوم." },
+                    { q: "قبل إغلاق اليد نهائياً يجب؟", options: ["التأكد من جلوس جميع الفلاتات في مكانها", "تركها معلقة", "إزالة البطارية", "ثنيها"], correct: 0, exp: "يمنع التماس أو الفصل." }
+                ]
+            },
+            {
+                id: 4, part: 1,
+                title: "الفحص البارد بالملتيميتر واكتشاف القصر",
+                subtitle: "فحص خط البطارية 3.7V/5V، دايودات الحماية، مقاومة الملفات، اكتشاف القصر الصامت.",
+                safetyWarning: "يُجرى الفحص البارد والبطارية والكابل مفصولان تماماً عن اللوحة.",
+                sections: [
+                    { title: "1. فحص خطوط 3.7V و 5V والدايودات", icon: "🔍", symptoms: "سخونة فورية أو عدم استجابة للشحن.", diagnosis: "قياس الممانعة بين خط البطارية/USB و GND وفحص دايودات الحماية.", repair: "عزل المكثف أو الدايود المقصور باستخدام حقن جهد منخفض و IPA.", verification: "زوال القصر وثبات القراءات." }
+                ],
+                dtcTable: [
+                    { code: "3.7V / 5V", meaning: "خطوط التغذية", cause: "أي 0.00Ω مع GND يشير لقصر" },
+                    { code: "ESD Diode", meaning: "دايود الحماية", cause: "قد يقصر لحماية الشرائح" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "ما الجهد الاسمي لبطاريات الليثيوم في أيادي PS؟", a: "حوالي 3.65V - 3.7V (وتصل إلى ~4.2V عند الشحن الكامل)." },
+                    { q: "كيف نكتشف القصر الصامت على خط 5V؟", a: "بقياس المقاومة/الدايود ثم حقن جهد منخفض مع كحول IPA." },
+                    { q: "ما وظيفة ملفات (Inductors) دوائر التغذية؟", a: "تنظيم وتنعيم التيار للوحدات الدقيقة." },
+                    { q: "ماذا نعني بالقصر الصامت؟", a: "وجود قصر دون آثار احتراق ظاهرة بالعين المجردة." }
+                ],
+                quiz: [
+                    { q: "قراءة 0.00Ω على خط البطارية تعني؟", options: ["بطارية ممتلئة", "قصر صريح (Short)", "وضع سليم", "عطل صوت"], correct: 1, exp: "يجب عزل العنصر المسبب فوراً." },
+                    { q: "شرط الفحص البارد؟", options: ["فصل البطارية و USB", "توصيل 5V", "تشغيل البلوتوث", "ضغط R3"], correct: 0, exp: "لضمان دقة القياس والسلامة." },
+                    { q: "أسرع وسيلة لكشف مكثف مقصور؟", options: ["IPA + حقن جهد منخفض آمن", "التخمين", "تبديل الغلاف", "لا توجد"], correct: 0, exp: "يتبخر الكحول فوق العنصر الساخن." },
+                    { q: "دايود الحماية في مدخل الشحن وظيفته؟", options: ["امتصاص الارتفاعات والجهد العكسي", "تقوية الصوت", "تعديل الأنالوج", "زيادة السعة"], correct: 0, exp: "يحمي اللوحة الأم." },
+                    { q: "بعد إزالة مكون مقصور؟", options: ["إعادة الفحص البارد قبل توصيل البطارية", "التسليم فوراً", "إغلاق البراغي", "لا شيء"], correct: 0, exp: "لتأكيد سلامة الخط." }
+                ]
+            },
+            {
+                id: 5, part: 1,
+                title: "دوائر الطاقة والبطاريات LIP1522 / LIP1708 / DualSense Battery و BMS",
+                subtitle: "فحص الجهد، انتفاخ البطارية، دوائر الشحن، منفذ Micro-USB مقابل USB-C.",
+                safetyWarning: "تحذير: لا تثقب أو تشحن بطارية ليثيوم منتفخة أو تالفة؛ افصلها فوراً وتخلص منها بأمان.",
+                sections: [
+                    { title: "1. فحص البطاريات ودائرة BMS", icon: "🔋", symptoms: "انطفاء مفاجئ أو شحن لا يكتمل.", diagnosis: "قياس جهد الخلية؛ الهبوط الشديد تحت 3.0V أو الانتفاخ يعني تلف البطارية.", repair: "استبدال البطارية بـ LIP1522 (DS4) أو بطارية DualSense متوافقة مع الحفاظ على موصل BMS.", verification: "ثبات الجهد والشحن." }
+                ],
+                dtcTable: [
+                    { code: "LIP1522", meaning: "بطارية DualShock 4", cause: "3.65V Li-ion • ~1000mAh" },
+                    { code: "BMS", meaning: "دارة حماية البطارية", cause: "تمنع الشحن الزائد والتفريغ العميق" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "ما رمز البطارية الشائع في DualShock 4؟", a: "LIP1522." },
+                    { q: "ما علامة الخطر الفورية في بطارية الليثيوم؟", a: "الانتفاخ أو السخونة غير الطبيعية أو تسرب السوائل." },
+                    { q: "ما وظيفة BMS؟", a: "حماية الخلية من الجهد الزائد والقصر والتفريغ المفرط." },
+                    { q: "ما الفرق العام بين Micro-USB و USB-C في الشحن؟", a: "USB-C أكثر تحملاً وأسهل في التوصيل المتماثل." }
+                ],
+                quiz: [
+                    { q: "رمز بطارية DualShock 4 الشهير؟", options: ["LIP1522", "AA-100", "CR2032", "LiFePO4-12V"], correct: 0, exp: "LIP1522 هي البطارية القياسية لـ DS4." },
+                    { q: "الإجراء الصحيح مع بطارية منتفخة؟", options: ["استبدالها فوراً والتخلص منها بأمان", "ضغطها لتفريغ الهواء", "شحنها لساعات", "تجميدها"], correct: 0, exp: "الانتفاخ خطر جداً." },
+                    { q: "تعمل اليد بالكابل وتنطفئ فور فصله؟", options: ["تلف البطارية أو فصل موصلها", "عطل HDMI", "كسر R2", "تحديث النظام"], correct: 0, exp: "افحص البطارية أولاً." },
+                    { q: "جهد الليثيوم الكامل تقريباً؟", options: ["1.5V", "4.2V", "12V", "9V"], correct: 1, exp: "يتراوح بين ~3.3V فارغ و ~4.2V مشحون." },
+                    { q: "منفذ الشحن في DualSense؟", options: ["USB-C", "Micro-USB", "Mini-USB", "VGA"], correct: 0, exp: "يدعم USB-C." }
+                ]
+            },
+            {
+                id: 6, part: 1,
+                title: "أعطال الشحن ومنافذ Micro-USB و USB-C",
+                subtitle: "JDS-001/011/030/040/055 و BDM-010/020/030/040/050.",
+                safetyWarning: "في منافذ USB-C الدقيقة، تجنب السحب الميكانيكي قبل ذوبان القصدير لتفادي اقتلاع المسارات.",
+                sections: [
+                    { title: "1. تشخيص أعطال الشحن", icon: "🔌", symptoms: "عدم الشحن أو فصل متقطع عند تحريك الكيبل.", diagnosis: "انفصال أرجل المنفذ أو تلف اللوحة الفرعية (JDS في DS4 / مدخل BDM في DualSense).", repair: "إعادة لحام المنفذ أو استبدال لوحة JDS المطابقة.", verification: "شحن مستقر ونقل بيانات سليم." }
+                ],
+                dtcTable: [
+                    { code: "JDS-001..055", meaning: "لوحات شحن DS4", cause: "يجب مطابقة رقم اللوحة عند الاستبدال" },
+                    { code: "BDM-010..050", meaning: "معماريات DualSense", cause: "تختلف في مسار الشحن والفلاتات" }
+                ],
+                simType: "boardMatrix",
+                flashcards: [
+                    { q: "ما هي لوحات JDS في DualShock 4؟", a: "لوحات فرعية للشحن و USB مثل JDS-001، 011، 030، 040، 055." },
+                    { q: "هل لوحة JDS-055 متوافقة مع JDS-011؟", a: "لا، تختلف في شكل الكابل والموصلات." },
+                    { q: "أول خطوة عند ضعف الشحن؟", a: "تجربة كابل بيانات موثوق وتنظيف المنفذ من الغبار." },
+                    { q: "ما فائدة فحص خطوط البيانات D+/D-؟", a: "التأكد من إمكانية التوصيل السلكي والمعايرة." }
+                ],
+                quiz: [
+                    { q: "سلسلة لوحات JDS تعود إلى؟", options: ["DualShock 4", "DualSense", "PS3", "PSP"], correct: 0, exp: "لوحات فرعية لـ DS4." },
+                    { q: "انقطاع الشحن عند تحريك الكيبل يشير إلى؟", options: ["خلل لحام أو كسر في منفذ USB", "عطل Touchpad", "تلف الربر", "عطل السماعة"], correct: 0, exp: "افحص المنفذ تحت المجهر." },
+                    { q: "عند استبدال لوحة JDS في DS4 يجب؟", options: ["مطابقة رقم اللوحة", "أخذ أي لوحة", "إزالة البطارية", "قص الكابل"], correct: 0, exp: "لتفادي عدم التوافق." },
+                    { q: "أداة تنظيف القصدير من فتحات المنفذ؟", options: ["Solder Wick + Flux", "مفك حاد", "الماء", "المطرقة"], correct: 0, exp: "تحافظ على المسارات." },
+                    { q: "بعد تبديل المنفذ نختبر؟", options: ["الشحن والبيانات معاً", "الشحن فقط", "الإضاءة فقط", "لا شيء"], correct: 0, exp: "لضمان اكتمال الإصلاح." }
+                ]
+            },
+            {
+                id: 7, part: 2,
+                title: "صيانة عصا الأنالوج ومعايرة الانجراف (Stick Drift)",
+                subtitle: "تقنيات Hall Effect / TMR مقابل Potentiometers (ALPS RKJXV).",
+                safetyWarning: "تأكد من توافق قطبية وحدات Hall Effect / TMR مع معمارية PlayStation لتفادي انعكاس أو تشوه القراءة.",
+                sections: [
+                    { title: "1. Potentiometers مقابل Hall Effect / TMR", icon: "🕹️", symptoms: "حركة تلقائية (Drift) أو عدم دقة الدائرة.", diagnosis: "ALPS RKJXV تتآكل ميكانيكياً، بينما Hall Effect / TMR تعتمد على الاستشعار المغناطيسي.", repair: "استبدال الوحدة بقصدير 63/37 ثم إجراء معايرة Offset عبر أداة الويب/USB.", verification: "انحراف قريب من الصفر ودائرية منتظمة." }
+                ],
+                dtcTable: [
+                    { code: "RKJXV", meaning: "مقياس جهد ALPS", cause: "عرضة للتآكل والانجراف مع الزمن" },
+                    { code: "Hall / TMR", meaning: "استشعار مغناطيسي", cause: "مقاومة أعلى للانجراف الميكانيكي" }
+                ],
+                simType: "driftSim",
+                flashcards: [
+                    { q: "ما السبب الرئيسي لانجراف الأنالوج في RKJXV؟", a: "تآكل المسار المقاوم والاحتكاك الميكانيكي." },
+                    { q: "بماذا تختلف TMR عن Potentiometer؟", a: "تعتمد على الاستشعار المغناطيسي دون احتكاك مباشر." },
+                    { q: "لماذا نُجري معايرة بعد تركيب وحدة جديدة؟", a: "لضبط نقطة المنتصف والمدى الفعلي." },
+                    { q: "ما أهمية فحص الدائرية (Circularity)؟", a: "التأكد من تغطية كامل نطاق الحركة بسلاسة." }
+                ],
+                quiz: [
+                    { q: "السبب الأشهر لـ Stick Drift في ALPS RKJXV؟", options: ["تآكل المسار المقاوم", "ضعف الشاشة", "انقطاع الإنترنت", "كسر البطارية"], correct: 0, exp: "الاحتكاك يسبب انحراف القراءة." },
+                    { q: "ميزة Hall Effect / TMR؟", options: ["تقليل الانجراف الميكانيكي", "زيادة الوزن فقط", "إلغاء البلوتوث", "عدم الحاجة للمعايرة"], correct: 0, exp: "بدون احتكاك كربوني مباشر." },
+                    { q: "بعد استبدال الأنالوج نستخدم؟", options: ["أداة معايرة الأنالوج عبر الويب/USB", "تبديل الغلاف", "فصل البطارية", "لا شيء"], correct: 0, exp: "للتحقق من المركز والدائرية." },
+                    { q: "أي سبيكة تُنصح لتسهيل الفك؟", options: ["63/37 مع فلكس", "لا قصدير", "غراء", "ماء"], correct: 0, exp: "تسهل إزالة القصدير القديم." },
+                    { q: "نقطة المركز المثالية تقريباً؟", options: ["قريبة من (0,0)", "(1,1)", "(-1,-1)", "عشوائية"], correct: 0, exp: "لتفادي الحركة التلقائية." }
+                ]
+            },
+            {
+                id: 8, part: 2,
+                title: "صيانة الأزرار والـ Conductive Film والمفاتيح الدقيقة",
+                subtitle: "أزرار الوجه، D-Pad، المفاتيح الدقيقة (Microswitches)، وتنظيف التلامسات.",
+                safetyWarning: "لا تستخدم مواد مذيبة قوية على أغطية الأزرار أو أغشية الكربون.",
+                sections: [
+                    { title: "1. الأزرار والمفاتيح الدقيقة", icon: "🔘", symptoms: "ضغط مزدوج أو عدم استجابة زر.", diagnosis: "تلف Microswitch أو اتساخ وسادة الكربون.", repair: "تنظيف بـ IPA أو استبدال المفتاح الدقيق/الفيلم.", verification: "استجابة فورية في اختبار الأزرار." }
+                ],
+                dtcTable: [
+                    { code: "Microswitch", meaning: "مفتاح دقيق", cause: "يستخدم في بعض الأزرار والكتف" },
+                    { code: "Conductive Film", meaning: "غشاء موصل", cause: "يربط الأزرار باللوحة" }
+                ],
+                simType: "boardMatrix",
+                flashcards: [
+                    { q: "ما أعراض تلف المفتاح الدقيق؟", a: "فقدان النقرة أو الضغط المزدوج." },
+                    { q: "كيف نعالج التصاق أزرار الوجه؟", a: "تنظيف الغلاف والوسادات وإزالة أي بقايا سوائل." },
+                    { q: "لماذا نختبر كل زر بعد التجميع؟", a: "للتأكد من عدم وجود تماس أو تأخير." },
+                    { q: "ما أثر الرطوبة على الغشاء الموصل؟", a: "تسبب استجابات وهمية أو انقطاعاً." }
+                ],
+                quiz: [
+                    { q: "الضغط المزدوج على زر غالباً سببه؟", options: ["تلف المفتاح أو التلامس", "عطل البطارية", "انقطاع الكيبل", "تحديث النظام"], correct: 0, exp: "يتطلب تنظيفاً أو استبدالاً." },
+                    { q: "منظف آمن للوحات والأزرار؟", options: ["IPA 99%", "الماء الساخن", "الأسيتون", "الكلور"], correct: 0, exp: "يجف سريعاً دون إتلاف." },
+                    { q: "توقف مجموعة أزرار متجاورة يشير لـ؟", options: ["خلل في الغشاء أو موصله", "تلف السماعة", "نقص الذاكرة", "عطل HDMI"], correct: 0, exp: "افحص مسار الفيلم." },
+                    { q: "فحص الأزرار يتم عبر؟", options: ["اختبار الإدخال الرقمي", "قياس الحرارة", "فك البطارية", "تغيير اللون"], correct: 0, exp: "يظهر كل زر بوضوح." },
+                    { q: "الربر الممزق يُعالج بـ؟", options: ["استبداله بقطعة سليمة", "لصقه بشريط عريض", "تجاهله", "ثقبه"], correct: 0, exp: "لاستعادة الارتداد." }
+                ]
+            },
+            {
+                id: 9, part: 2,
+                title: "صيانة مشغلات R2/L2 ومحركات الاهتزاز والـ Haptics",
+                subtitle: "مشغلات DualSense التكيفية، نوابض الـ Trigger، محركات Rumble و Voice Coil.",
+                safetyWarning: "افصل كوابل مشغلات DualSense التكيفية ومحركات الاهتزاز برفق لتفادي قطع الأسلاك أو الموصلات.",
+                sections: [
+                    { title: "1. المشغلات التكيفية و Haptics", icon: "🎛️", symptoms: "ارتخاء R2/L2 أو صوت طقطقة في المشغل التكيفي.", diagnosis: "انكسار زنبرك المشغل أو تآكل تروس وحدة Adaptive Trigger.", repair: "استبدال الزنبرك أو التروس الداخلية وفحص محرك Voice Coil.", verification: "مقاومة واهتزاز متوازنان." }
+                ],
+                dtcTable: [
+                    { code: "Adaptive R2/L2", meaning: "مشغل تكيفي", cause: "تروس وزنبركات دقيقة في DualSense" },
+                    { code: "Voice Coil", meaning: "مشغل لمسي", cause: "يوفر استجابة Haptic دقيقة" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "ما السبب الأشهر لارتخاء مشغل R2/L2 في DS4؟", a: "انكسار أو انفلات زنبرك المشغل." },
+                    { q: "بماذا تختلف مشغلات DualSense عن DS4؟", a: "تضم آلية تروس ومحرّكاً لتغيير المقاومة ديناميكياً." },
+                    { q: "ما علامة تلف تروس المشغل التكيفي؟", a: "صوت احتكاك أو توقف المقاومة في الألعاب الداعمة." },
+                    { q: "ماذا نفحص عند ضعف الاهتزاز؟", a: "الأسلاك، الموصلات، والمحركات." }
+                ],
+                quiz: [
+                    { q: "ارتخاء R2/L2 المفاجئ غالباً سببه؟", options: ["زنبرك المشغل", "بطارية ضعيفة", "عطل الميكروفون", "انقطاع الواي فاي"], correct: 0, exp: "الزنبرك مسؤول عن الإرجاع." },
+                    { q: "المشغلات التكيفية موجودة في؟", options: ["DualSense", "DualShock 2", "DualShock 3", "PS1"], correct: 0, exp: "ميزة رئيسية ليد PS5." },
+                    { q: "صوت طقطقة في وحدة R2 داخل DualSense؟", options: ["تآكل أو كسر ترس داخلي", "انخفاض الصوت", "تحديث اليد", "شحن كامل"], correct: 0, exp: "تحتاج فحص التروس أو استبدال الوحدة." },
+                    { q: "قبل إغلاق الغلاف نختبر؟", options: ["حركة وارتداد R2/L2", "السطوع فقط", "البطارية فقط", "لا شيء"], correct: 0, exp: "لضمان عدم انحشارها." },
+                    { q: "مشغل Haptic يعتمد على؟", options: ["استجابة لمسية دقيقة", "أقراص ضوئية", "بطاريات AA", "كابل فيديو"], correct: 0, exp: "يعزز الواقعية." }
+                ]
+            },
+            {
+                id: 10, part: 2,
+                title: "شرائح إدارة الطاقة والبلوتوث",
+                subtitle: "MW1201، Dialog DA، شرائح RF/Bluetooth، هوائيات PCB.",
+                safetyWarning: "تجنب الحرارة العشوائية على شرائح RF/Bluetooth والـ PMIC لتفادي تلفها أو تقوس اللوحة.",
+                sections: [
+                    { title: "1. PMIC و RF/Bluetooth", icon: "📡", symptoms: "فصل متكرر أو ضعف مدى الاتصال أو عدم الشحن.", diagnosis: "فحص تغذية الشرائح، سلامة هوائي PCB، ومقاومة الخطوط المحيطة.", repair: "إصلاح المسارات أو استبدال المكون التالف بأدوات دقيقة.", verification: "اقتران سريع وثبات الإشارة." }
+                ],
+                dtcTable: [
+                    { code: "MW1201", meaning: "شريحة إدارة طاقة/شحن", cause: "مرتبطة بمسارات التغذية في DS4" },
+                    { code: "RF / PCB Ant", meaning: "هوائي لاسلكي", cause: "يتأثر بالخدوش أو الانفصال" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "ما دور شريحة MW1201؟", a: "إدارة الطاقة والشحن في دوائر DualShock 4." },
+                    { q: "كيف نتحقق من ضعف مدى البلوتوث؟", a: "فحص الهوائي، التغذية، وتجربة الاتصال عن قرب." },
+                    { q: "ما خطر إزالة الهوائي أو خدشه؟", a: "تراجع حاد في استقرار الاتصال اللاسلكي." },
+                    { q: "متى نشك في PMIC؟", a: "عند غياب الجهود الفرعية رغم سلامة البطارية والمنفذ." }
+                ],
+                quiz: [
+                    { q: "شريحة MW1201 ترتبط أساساً بـ؟", options: ["إدارة الطاقة والشحن", "الإضاءة فقط", "الصوت الخارجي", "الذاكرة"], correct: 0, exp: "من عناصر التغذية المهمة." },
+                    { q: "انقطاع الاتصال المستمر قد يشير إلى؟", options: ["مشكلة RF/هوائي أو تداخل", "كسر زر X", "امتلاء الشاشة", "عطل المروحة"], correct: 0, exp: "افحص المسار اللاسلكي." },
+                    { q: "قبل الشك في شريحة البلوتوث نختبر؟", options: ["تغذية البطارية وتحديث النظام", "تغيير الغلاف", "إزالة الأزرار", "لا شيء"], correct: 0, exp: "استبعاد الأسباب البسيطة أولاً." },
+                    { q: "تلف هوائي PCB يسبب؟", options: ["ضعف المدى والاستقرار", "زيادة الشحن", "تحسن الصوت", "لا أثر"], correct: 0, exp: "يجب الحفاظ عليه سليماً." },
+                    { q: "أداة فحص الشرائح الدقيقة؟", options: ["مجهر وملتيميتر", "مفك كبير", "شريط قياس", "مبرد"], correct: 0, exp: "للدقة والسلامة." }
+                ]
+            },
+            {
+                id: 11, part: 2,
+                title: "صيانة اللوحات الفرعية في DualShock 4 وتوافقها مع JDM",
+                subtitle: "JDS-001 إلى JDS-055 وتوافقها مع لوحات JDM.",
+                safetyWarning: "تأكد من رقم الكابل وعدد المسارات بين JDM و JDS قبل الطلب أو التركيب.",
+                sections: [
+                    { title: "1. مصفوفة JDS و JDM", icon: "🧩", symptoms: "عدم عمل منفذ الشحن أو LED بعد التبديل.", diagnosis: "عدم تطابق إصدار JDS (مثل 001/011/030/040/055) مع لوحة JDM.", repair: "استخدام اللوحة الفرعية والكابل المطابقين لإصدار اليد.", verification: "عمل الشحن والبيانات والضوء." }
+                ],
+                dtcTable: [
+                    { code: "JDS-001/011", meaning: "إصدارات مبكرة لـ DS4", cause: "كابل عريض مختلف عن JDS-040/055" },
+                    { code: "JDS-040/055", meaning: "إصدارات أحدث لـ DS4", cause: "توافق مع ZCT2 المتأخرة" }
+                ],
+                simType: "boardMatrix",
+                flashcards: [
+                    { q: "لماذا نفحص رقم JDS قبل الشراء؟", a: "لأن اختلاف الكابل والموصل يمنع التوافق." },
+                    { q: "ما وظيفة لوحة JDS الرئيسية؟", a: "منفذ الشحن، البيانات، وبعض مسارات المؤشر." },
+                    { q: "كيف نتجنب تلف الكابل أثناء التركيب؟", a: "بمحاذاته تماماً دون ثني أو ضغط مائل." },
+                    { q: "ما خطوة التحقق بعد التبديل؟", a: "اختبار الشحن، التوصيل السلكي، والضوء." }
+                ],
+                quiz: [
+                    { q: "أي لوحة تنتمي لسلسلة JDS؟", options: ["DualShock 4", "DualSense", "PS2", "PS Vita"], correct: 0, exp: "اللوحات الفرعية لـ DS4." },
+                    { q: "سبب عدم تركيب JDS-055 مكان JDS-011؟", options: ["اختلاف التصميم والكابل", "نفس الحجم تماماً", "لون مختلف فقط", "لا يوجد سبب"], correct: 0, exp: "يجب مطابقة الإصدار." },
+                    { q: "بعد تركيب JDS نتحقق من؟", options: ["الشحن والبيانات", "القرص", "المروحة", "الكاميرا"], correct: 0, exp: "وظائفها الأساسية." },
+                    { q: "تلف مسار الفلاتة يسبب؟", options: ["انقطاع الاتصال بين اللوحتين", "زيادة السعة", "تحسن الدقة", "لا شيء"], correct: 0, exp: "يتطلب استبدال الكابل." },
+                    { q: "المرجع الصحيح للتوافق؟", options: ["رقم اللوحة والكيبل", "لون الغلاف", "سعر الكابل", "اسم اللعبة"], correct: 0, exp: "دقة المطابقة تمنع الأعطال." }
+                ]
+            },
+            {
+                id: 12, part: 2,
+                title: "صيانة لوحات DualSense ومشاكل الميكروفون والـ Touchpad والـ Speaker",
+                subtitle: "BDM-010 إلى BDM-050 ومشاكل الميكروفون والـ Touchpad والـ Speaker.",
+                safetyWarning: "أشرطة الفلاتة في DualSense حساسة للغاية؛ افتح أقفال ZIF قبل سحب أي كابل.",
+                sections: [
+                    { title: "1. BDM-010 إلى BDM-050 والملحقات", icon: "🎧", symptoms: "توقف الميكروفون أو اللمس أو السماعة الداخلية.", diagnosis: "انفصال فلاتة Touchpad، تلف Speaker، أو انسداد فتحة الميكروفون.", repair: "إعادة تثبيت الفلاتات وتنظيف أو استبدال المكون المتضرر.", verification: "اختبار الصوت واللمس والميكروفون." }
+                ],
+                dtcTable: [
+                    { code: "BDM-010..050", meaning: "لوحات DualSense", cause: "تطورات متتالية في المشغلات والتركيب" },
+                    { code: "Touchpad FPC", meaning: "فلاتة اللمس", cause: "تحتاج تثبيتاً دقيقاً" }
+                ],
+                simType: "boardMatrix",
+                flashcards: [
+                    { q: "ما سبب ضعف صوت السماعة الداخلية في DualSense؟", a: "تلف السماعة أو ضعف التلامس أو إعدادات النظام." },
+                    { q: "كيف نتجنب تلف فلاتة الـ Touchpad؟", a: "بفصلها من قفلها المخصص دون شد." },
+                    { q: "ما الذي يسبب عدم التقاط الميكروفون؟", a: "انسداد الغبار أو تلف الوحدة أو كتمها." },
+                    { q: "هل تختلف نقاط اللحام بين BDM-010 و BDM-050؟", a: "نعم، توجد فروق تصميمية يجب مراعاتها." }
+                ],
+                quiz: [
+                    { q: "سلسلة BDM خاصة بـ؟", options: ["DualSense", "DualShock 3", "PS1", "DualShock 2"], correct: 0, exp: "لوحات يد PS5." },
+                    { q: "توقف اللمس في Touchpad غالباً سببه؟", options: ["فلاتة غير مثبتة أو تالفة", "عطل البطارية", "كسر R1", "تحديث التلفاز"], correct: 0, exp: "أعد فحص الكابل والموصل." },
+                    { q: "قبل فحص الميكروفون نتحقق من؟", options: ["عدم وجود كتم أو أوساخ", "تغيير الأنالوج", "فصل البطارية للأبد", "لا شيء"], correct: 0, exp: "استبعاد الأسباب السريعة." },
+                    { q: "السماعة الداخلية تصدر تشويشاً؟", options: ["افحص السماعة ومسارها", "بدّل الغلاف", "أزل الكابل", "لا تفعل شيئاً"], correct: 0, exp: "قد تكون تالفة ميكانيكياً." },
+                    { q: "أداة فتح موصلات FPC؟", options: ["أداة بلاستيكية دقيقة", "مفك حديدي كبير", "مقص", "إبرة ساخنة"], correct: 0, exp: "لحماية الأقفال." }
+                ]
+            },
+            {
+                id: 13, part: 2,
+                title: "صيانة DualSense Edge",
+                subtitle: "وحدات الأنالوج القابلة للتبديل، أزرار الظهر، قفل المشغلات، البطارية.",
+                safetyWarning: "لا تضغط على آلية قفل وحدة الأنالوج القابلة للتبديل وهي مغلقة لتفادي كسر المزلاج.",
+                sections: [
+                    { title: "1. الوحدات القابلة للتبديل والملحقات", icon: "🏆", symptoms: "انجراف وحدة أو تعليق قفل المشغل أو ضعف البطارية.", diagnosis: "تبديل Stick Module أو فحص أزرار الظهر ومفاتيح قفل المشغلات.", repair: "تركيب وحدة جديدة وإعادة معايرة الملفات الشخصية.", verification: "ثبات الوحدات والأزرار الخلفية." }
+                ],
+                dtcTable: [
+                    { code: "Stick Module", meaning: "وحدة أنالوج قابلة للفك", cause: "تستبدل دون لحام في Edge" },
+                    { code: "Trigger Lock", meaning: "قفل المشغلات", cause: "3 مستويات للتحكم بالمدى" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "ما أبرز ميزة صيانة في DualSense Edge؟", a: "إمكانية استبدال وحدات الأنالوج بسهولة." },
+                    { q: "ما وظيفة مفاتيح قفل المشغلات؟", a: "تحديد عمق حركة R2/L2 بثلاث درجات." },
+                    { q: "ماذا نفعل بعد تركيب وحدة أنالوج بديلة؟", a: "اختبار المركز والمدى وضبط الملفات." },
+                    { q: "هل أزرار الظهر قابلة للتخصيص؟", a: "نعم، عبر إعدادات النظام والملفات." }
+                ],
+                quiz: [
+                    { q: "استبدال وحدة الأنالوج في DualSense Edge يحتاج؟", options: ["فك المزلاج وتركيب الوحدة", "لحام 14 رجلاً", "تغيير اللوحة", "كسر الغلاف"], correct: 0, exp: "صُممت للتبديل السريع." },
+                    { q: "قفل المشغلات يتحكم في؟", options: ["عمق حركة R2/L2", "سعة البطارية", "لون الإضاءة", "حجم الشاشة"], correct: 0, exp: "يوفر استجابة أسرع." },
+                    { q: "أزرار الظهر في Edge؟", options: ["قابلة للتخصيص", "ثابتة لا تعمل", "للتزيين", "غير موجودة"], correct: 0, exp: "تُبرمج حسب اللعبة." },
+                    { q: "بعد تغيير الوحدة نتحقق من؟", options: ["المعايرة والاستجابة", "القرص", "الكابل فقط", "لا شيء"], correct: 0, exp: "لضمان الدقة." },
+                    { q: "عند ضعف البطارية في Edge؟", options: ["فحص البطارية ومسار الشحن", "إزالة الأزرار", "تجاهلها", "تغيير الأنالوج"], correct: 0, exp: "صيانة الطاقة أولاً." }
+                ]
+            },
+            {
+                id: 14, part: 2,
+                title: "تشخيص الأعطال الصامتة وبدون تشغيل",
+                subtitle: "No Power / Blinking Blue / لا يستجيب للشحن.",
+                safetyWarning: "اتبع تسلسل التشخيص من الأبسط إلى الأعمق لتفادي التسخين العشوائي للوحة.",
+                sections: [
+                    { title: "1. شجرة تشخيص عدم التشغيل", icon: "🧭", symptoms: "No Power أو وميض أزرق متكرر أو لا يشحن.", diagnosis: "فحص الكابل والبطارية ثم الفحص البارد لخطوط 3.7V/5V واللوحات الفرعية.", repair: "عزل القصر أو استبدال البطارية/المنفذ/اللوحة الفرعية المتضررة.", verification: "إقلاع سليم واستقرار الشحن." }
+                ],
+                dtcTable: [
+                    { code: "No Power", meaning: "غياب التشغيل", cause: "بطارية ميتة، منفذ، أو قصر" },
+                    { code: "Blinking Blue", meaning: "وميض أزرق", cause: "مشكلة اقتران، طاقة، أو نظام" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "أول خطوة عند عطل No Power؟", a: "اختبار كابل ومنفذ موثوق وفحص جهد البطارية." },
+                    { q: "ماذا يعني الوميض الأزرق المستمر؟", a: "عدم إتمام الاقتران أو خلل في التغذية/البرمجيات." },
+                    { q: "متى نلجأ لحقن الجهد؟", a: "بعد ثبوت وجود قصر في الفحص البارد." },
+                    { q: "ما فائدة عزل اللوحات الفرعية؟", a: "تحديد هل العطل في الشحن أم اللوحة الأم." }
+                ],
+                quiz: [
+                    { q: "أول إجراء عند عدم استجابة اليد للشحن؟", options: ["تغيير الكابل وفحص المنفذ", "استبدال المعالج", "إزالة الأزرار", "تحديث التلفاز"], correct: 0, exp: "استبعاد الأعطال الخارجية أولاً." },
+                    { q: "وميض أزرق دون اتصال يشير غالباً إلى؟", options: ["مشكلة اقتران أو تغذية", "بطارية ممتلئة", "كسر الغلاف", "لا شيء"], correct: 0, exp: "أعد المزامنة وافحص الطاقة." },
+                    { q: "وجود قصر صامت يتطلب؟", options: ["فحصاً بارداً وعزلاً دقيقاً", "تشغيلاً متكرراً", "تجاهله", "زيادة الجهد"], correct: 0, exp: "لحماية الشرائح." },
+                    { q: "فصل البطارية أثناء التشخيص يفيد في؟", options: ["عزل الأعطال وحماية اللوحة", "زيادة السرعة", "تنظيف الغبار", "لا يفيد"], correct: 0, exp: "إجراء احترافي." },
+                    { q: "بعد زوال العطل نختبر؟", options: ["الشحن والاتصال معاً", "الشحن فقط", "الإضاءة فقط", "لا شيء"], correct: 0, exp: "تأكيد الجاهزية." }
+                ]
+            },
+            {
+                id: 15, part: 2,
+                title: "الصيانة الوقائية ومعايرة المدى والخطية واختبارات التسليم النهائية",
+                subtitle: "بروتوكول التسليم: معايرة المدى والخطية، فحص الأزرار والاهتزاز والبطارية، وتوثيق الإصلاح.",
+                safetyWarning: "لا تسلّم اليد للعميل قبل التحقق من جميع الأزرار والمشغلات والاتصال اللاسلكي والبطارية.",
+                sections: [
+                    { title: "1. قائمة التحقق النهائية", icon: "✅", symptoms: "عودة العميل لملاحظة غير مكتشفة.", diagnosis: "فحص المدى والخطية للأنالوج، R2/L2، الأزرار، الصوت، اللمس، والشحن.", repair: "توثيق نتيجة الفحص وتقديم إرشادات العناية اليومية.", verification: "اجتياز جميع بنود الفحص." }
+                ],
+                dtcTable: [
+                    { code: "Linearity", meaning: "خطية الاستجابة", cause: "تدرج سلس من المركز للحافة" },
+                    { code: "QA Check", meaning: "فحص التسليم", cause: "يضمن جودة الإصلاح وثقة العميل" }
+                ],
+                simType: "driftSim",
+                flashcards: [
+                    { q: "ما المقصود بخطية الأنالوج؟", a: "تدرج القراءة بشكل منتظم دون قفزات أو مناطق ميتة." },
+                    { q: "ما أهم بند في قائمة التسليم؟", a: "اختبار جميع الأزرار والمشغلات والاتصال اللاسلكي." },
+                    { q: "كيف نطيل عمر اليد بعد الصيانة؟", a: "بالتنظيف الدوري وتجنب السوائل والصدمات." },
+                    { q: "ما فائدة توثيق الإصلاح؟", a: "حفظ سجل الصيانة والضمان." }
+                ],
+                quiz: [
+                    { q: "اختبار المدى والخطية يضمن؟", options: ["تدرجاً دقيقاً للأنالوج", "زيادة سعة البطارية", "تغيير اللون", "لا شيء"], correct: 0, exp: "مهم جداً بعد الصيانة." },
+                    { q: "قبل التسليم النهائي نتحقق من؟", options: ["الأزرار والمشغلات والشحن واللاسلكي", "الغلاف فقط", "البطارية فقط", "لا شيء"], correct: 0, exp: "فحص شامل." },
+                    { q: "الصيانة الوقائية لليد تشمل؟", options: ["تنظيف الغبار وتجنب السوائل", "فتحها يومياً", "ثني الكوابل", "استخدام ماء"], correct: 0, exp: "تقلل الأعطال." },
+                    { q: "توثيق الإصلاح يساعد في؟", options: ["الضمان والمصداقية", "إضاعة الوقت", "زيادة الأعطال", "لا فائدة"], correct: 0, exp: "ممارسة مهنية." },
+                    { q: "ظهور انحراف بعد التجميع يعني؟", options: ["إعادة المعايرة أو فحص التركيب", "التسليم فوراً", "إهماله", "تغيير الشاشة"], correct: 0, exp: "لا تُسلّم يداً بها انحراف." }
+                ]
+            }
+        ];
+
+        const STORAGE_KEY = 'haitham_pscontroller_academy_v1';
+        let appState = { currentLessonId: 1, activeTab: 'summary', completedLessons: [], quizScores: {}, studentName: '', darkMode: false };
+        let deferredInstallPrompt = null, currentQuizAnswers = {};
+
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+        window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; showToast('✅ تم تثبيت التطبيق بنجاح!'); });
+
+        async function shareApp() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            if (navigator.share) {
+                try { await navigator.share({ title: 'أكاديمية المعرفة - يد التحكم PlayStation', text: lesson.title, url: location.href }); return; } catch (e) {}
+            }
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = location.href;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('🔗 تم نسخ رابط التطبيق');
+            } catch (e) {}
+        }
+
+        async function installApp() {
+            if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; return; }
+            showToast('💡 استخدم قائمة المتصفح لاختيار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".');
+        }
+
+        function loadState() {
+            try { const s = localStorage.getItem(STORAGE_KEY); if (s) appState = { ...appState, ...JSON.parse(s) }; } catch (e) {}
+            document.documentElement.classList.toggle('dark', appState.darkMode);
+        }
+        function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {} updateProgressUI(); }
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg; box.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        function renderSidebar() {
+            const n1 = document.getElementById('nav-part-1'), n2 = document.getElementById('nav-part-2');
+            n1.innerHTML = ''; n2.innerHTML = '';
+            lessonsData.forEach(l => {
+                const active = l.id === appState.currentLessonId, done = appState.completedLessons.includes(l.id);
+                const b = document.createElement('button');
+                b.onclick = () => { appState.currentLessonId = l.id; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); closeMobileSidebar(); };
+                b.className = `w-full text-right p-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between gap-2 ${active ? 'bg-brand-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+                b.innerHTML = `<span class="truncate">${l.id}. ${l.title}</span>${done ? '<span>✓</span>' : ''}`;
+                (l.part === 1 ? n1 : n2).appendChild(b);
+            });
+        }
+
+        function updateProgressUI() {
+            const total = lessonsData.length, done = appState.completedLessons.length, pct = Math.round((done / total) * 100);
+            document.getElementById('progress-text').textContent = `${pct}% (${done}/${total})`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        function renderLesson() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            const isCompleted = appState.completedLessons.includes(lesson.id);
+            document.getElementById('lesson-badge').textContent = `الدرس ${lesson.id} من ${lessonsData.length}`;
+            document.getElementById('lesson-part-badge').textContent = lesson.part === 1 ? 'القسم الأول' : 'القسم الثاني';
+            document.getElementById('lesson-title').textContent = lesson.title;
+            document.getElementById('lesson-subtitle').textContent = lesson.subtitle;
+            document.getElementById('lesson-status-badge').classList.toggle('hidden', !isCompleted);
+
+            const btn = document.getElementById('complete-lesson-btn');
+            btn.className = isCompleted
+                ? 'px-4 py-2.5 rounded-2xl font-bold text-sm bg-brand-600 text-white'
+                : 'px-4 py-2.5 rounded-2xl font-bold text-sm bg-slate-100 dark:bg-slate-800';
+            btn.textContent = isCompleted ? '✓ تم إكمال الدرس' : '○ تحديد كمكتمل';
+
+            document.getElementById('prev-lesson-btn').disabled = lesson.id === 1;
+            document.getElementById('next-lesson-btn').disabled = lesson.id === lessonsData.length;
+
+            ['summary', 'sim', 'flashcards', 'quiz'].forEach(t => {
+                document.getElementById(`tab-${t}`).className = `tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold ${t === appState.activeTab ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}`;
+            });
+
+            const c = document.getElementById('tab-content');
+            if (appState.activeTab === 'summary') renderSummaryTab(lesson, c);
+            else if (appState.activeTab === 'sim') renderSimTab(lesson, c);
+            else if (appState.activeTab === 'flashcards') renderFlashcardsTab(lesson, c);
+            else renderQuizTab(lesson, c);
+        }
+
+        function switchTab(t) { appState.activeTab = t; saveState(); renderLesson(); }
+        function toggleLessonComplete() {
+            const id = appState.currentLessonId;
+            appState.completedLessons = appState.completedLessons.includes(id)
+                ? appState.completedLessons.filter(x => x !== id)
+                : [...appState.completedLessons, id];
+            saveState(); renderSidebar(); renderLesson();
+        }
+        function navigateLesson(d) {
+            const n = appState.currentLessonId + d;
+            if (n >= 1 && n <= lessonsData.length) { appState.currentLessonId = n; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); scrollTo({ top: 0, behavior: 'smooth' }); }
+        }
+
+        function renderSummaryTab(lesson, c) {
+            c.innerHTML = `
+                <div class="p-4 rounded-3xl bg-amber-50 dark:bg-amber-950/40 border border-amber-400/60 text-xs sm:text-sm font-semibold">⚠️ ${lesson.safetyWarning}</div>
+                ${lesson.sections.map(s => `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+                        <h4 class="font-extrabold text-base sm:text-lg">${s.icon} ${s.title}</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                            <div class="p-3.5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30"><strong>الأعراض:</strong> ${s.symptoms}</div>
+                            <div class="p-3.5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30"><strong>التشخيص:</strong> ${s.diagnosis}</div>
+                            <div class="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30"><strong>الإصلاح:</strong> ${s.repair}</div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-sky-700 dark:text-sky-300 font-bold">✅ التحقق: ${s.verification}</p>
+                    </div>
+                `).join('')}
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+                    <table class="w-full text-right text-xs sm:text-sm">
+                        <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-3">الكود/القيمة</th><th class="p-3">المعنى</th><th class="p-3">الملاحظة</th></tr></thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                            ${(lesson.dtcTable || []).map(r => `<tr><td class="p-3 font-mono font-black text-brand-600 dark:text-sky-400">${r.code}</td><td class="p-3 font-bold">${r.meaning}</td><td class="p-3">${r.cause}</td></tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
+        }
+
+        function renderSimTab(lesson, c) {
+            if (lesson.simType === 'modelCompare') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">🎮 محاكي مقارنة إصدارات أيادي PlayStation</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر الإصدار لاستعراض المواصفات واللوحات وأبرز نقاط الصيانة.</p>
+                    </div>
+                    <select id="model-sel" onchange="updateModelCompare()" class="w-full sm:w-auto p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="ds3">DualShock 3 SIXAXIS</option>
+                        <option value="ds4">DualShock 4 V1/V2 (CUH-ZCT1/ZCT2)</option>
+                        <option value="dualsense" selected>DualSense (CFI-ZCT1W)</option>
+                        <option value="edge">DualSense Edge (CFI-CP1)</option>
+                    </select>
+                    <div id="model-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                </div>`;
+                updateModelCompare();
+                return;
+            }
+
+            if (lesson.simType === 'driftSim') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">🕹️ محاكي فحص ومعايرة عصا الأنالوج (Stick Drift)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">حرك المحورين X و Y لمقارنة Deadzone وتقييم الترقية بين Potentiometer و Hall Effect / TMR.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-xs font-bold">انجراف المحور X: <span id="x-val" class="font-mono text-brand-600 dark:text-sky-400">0.07</span></label>
+                            <input id="drift-x" type="range" min="-0.35" max="0.35" step="0.01" value="0.07" oninput="updateDriftSim()" class="w-full accent-brand-600">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs font-bold">انجراف المحور Y: <span id="y-val" class="font-mono text-brand-600 dark:text-sky-400">-0.05</span></label>
+                            <input id="drift-y" type="range" min="-0.35" max="0.35" step="0.01" value="-0.05" oninput="updateDriftSim()" class="w-full accent-brand-600">
+                        </div>
+                    </div>
+                    <div id="drift-out" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                </div>`;
+                updateDriftSim();
+                return;
+            }
+
+            if (lesson.simType === 'powerSim') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">⚡ محاكي فحص جهود البطارية ومنفذ الشحن</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر حالة الفحص لمعاينة القيم المتوقعة لـ Micro-USB و USB-C وحالات القصر.</p>
+                    </div>
+                    <select id="pwr-state" onchange="updatePowerSim()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="batt">بطارية ليثيوم سليمة (LIP1522 / DualSense)</option>
+                        <option value="micro">منفذ Micro-USB (DS4 - JDS)</option>
+                        <option value="usbc">منفذ USB-C (DualSense - BDM)</option>
+                        <option value="short">قصر صامت (Short Circuit)</option>
+                    </select>
+                    <div id="pwr-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                    <div id="pwr-note" class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-bold"></div>
+                </div>`;
+                updatePowerSim();
+                return;
+            }
+
+            c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                <div>
+                    <h3 class="font-black text-lg">🧩 مصفوفة توافق اللوحات والأعطال (JDS-001..055 و BDM-010..050)</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">مرجع سريع لتفادي أخطاء الاستبدال واللحام.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
+                        <p class="font-extrabold text-brand-600 dark:text-sky-400">DualShock 4 (JDS-001 إلى JDS-055)</p>
+                        <p>اللوحة الفرعية تختلف في شكل الكابل والتوافق مع لوحات JDM؛ انتبه لسلامة شريط الكربون.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
+                        <p class="font-extrabold text-brand-600 dark:text-sky-400">DualSense (BDM-010 إلى BDM-050)</p>
+                        <p>منفذ USB-C ومشغلات تكيفية وفلاتات متعددة؛ استخدم قصدير 63/37 وفلكس دقيق.</p>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function updateModelCompare() {
+            const data = {
+                ds3: [['المنفذ', 'Mini-USB'], ['الأزرار', 'شريط كربون مرن'], ['المستشعرات', 'SIXAXIS'], ['البطارية', 'ليثيوم مدمجة'], ['المشغلات', 'تقليدية'], ['ملاحظة', 'حذر من تمزق الفيلم']],
+                ds4: [['المنفذ', 'Micro-USB'], ['اللوحات', 'JDM + JDS-001..055'], ['البطارية', 'LIP1522'], ['اللمس', 'Touchpad + Light Bar'], ['المشغلات', 'زنبركات R2/L2'], ['ملاحظة', 'فروق بين V1 و V2']],
+                dualsense: [['المنفذ', 'USB-C'], ['اللوحات', 'BDM-010..050'], ['البطارية', 'ليثيوم DualSense'], ['اللمس', 'Haptics + Mic + Speaker'], ['المشغلات', 'Adaptive Triggers'], ['ملاحظة', 'معايرة أنالوج عبر الويب/USB']],
+                edge: [['المنفذ', 'USB-C'], ['الأنالوج', 'وحدات قابلة للتبديل'], ['أزرار الظهر', 'قابلة للتخصيص'], ['المشغلات', 'قفل 3 مستويات'], ['البطارية', 'ليثيوم مدمجة'], ['ملاحظة', 'CFI-CP1']]
+            };
+            const sel = document.getElementById('model-sel').value;
+            document.getElementById('model-grid').innerHTML = data[sel].map(([k, v]) => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+                    <p class="text-xs font-bold text-slate-500">${k}</p>
+                    <p class="font-extrabold text-brand-600 dark:text-sky-400 mt-1">${v}</p>
+                </div>
+            `).join('');
+        }
+
+        function updateDriftSim() {
+            const x = parseFloat(document.getElementById('drift-x').value);
+            const y = parseFloat(document.getElementById('drift-y').value);
+            document.getElementById('x-val').textContent = x.toFixed(2);
+            document.getElementById('y-val').textContent = y.toFixed(2);
+            const mag = Math.sqrt(x * x + y * y);
+            const dz = Math.min(35, Math.ceil((mag + 0.02) * 100));
+            const status = mag < 0.06 ? 'سليم (معايرة خفيفة)' : mag < 0.14 ? 'انجراف متوسط (معايرة/تنظيف)' : 'انجراف مرتفع (استبدال / Hall أو TMR)';
+            document.getElementById('drift-out').innerHTML = `
+                <div class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/30 border border-brand-500/40 text-center">
+                    <p class="text-xs font-bold text-slate-500">نسبة الانحراف</p>
+                    <p class="font-mono text-xl font-black text-brand-600 dark:text-sky-400 mt-1">${(mag * 100).toFixed(1)}%</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-300 text-center">
+                    <p class="text-xs font-bold text-slate-500">Deadzone المقترح</p>
+                    <p class="font-mono text-xl font-black text-sky-700 dark:text-sky-300 mt-1">${dz}%</p>
+                </div>
+                <div class="p-4 rounded-2xl ${mag < 0.06 ? 'bg-sky-50 dark:bg-sky-950/30 border-sky-300' : 'bg-rose-50 dark:bg-rose-950/30 border-rose-300'} border text-center">
+                    <p class="text-xs font-bold text-slate-500">التوصية الفنية</p>
+                    <p class="text-xs font-black mt-1">${status}</p>
+                </div>
+            `;
+        }
+
+        function updatePowerSim() {
+            const s = document.getElementById('pwr-state').value;
+            let cards = [], msg = '';
+            if (s === 'batt') {
+                cards = [['جهد الخلية', '3.78 V DC', true], ['حالة BMS', 'سليمة', true], ['الانتفاخ', 'لا يوجد', true]];
+                msg = '✅ البطارية ضمن النطاق الآمن؛ تأكد من سلامة الموصل قبل الإغلاق.';
+            } else if (s === 'micro') {
+                cards = [['دخل Micro-USB', '5.01 V DC', true], ['لوحة JDS', 'متصلة', true], ['البيانات', 'سليمة', true]];
+                msg = '✅ منفذ Micro-USB في DS4 يعمل؛ راقب عدم انقطاع التماس عند التحريك.';
+            } else if (s === 'usbc') {
+                cards = [['دخل USB-C', '5.03 V DC', true], ['معمارية BDM', 'مستقرة', true], ['الشحن', 'نشط', true]];
+                msg = '✅ منفذ USB-C في DualSense سليم؛ اختبر الشحن والاتصال معاً.';
+            } else {
+                cards = [['ممانعة الخط', '0.00 Ω', false], ['الحرارة', 'سخونة فورية', false], ['الاستجابة', 'No Power', false]];
+                msg = '🔥 قصر صامت على خط التغذية؛ افصل البطارية فوراً واعزل العنصر المقصور باستخدام IPA.';
+            }
+            document.getElementById('pwr-grid').innerHTML = cards.map(([l, v, ok]) => `
+                <div class="p-4 rounded-2xl border-2 text-center ${ok ? 'bg-sky-50 dark:bg-sky-950/30 border-sky-400' : 'bg-rose-50 dark:bg-rose-950/30 border-rose-400'}">
+                    <p class="text-xs font-bold text-slate-500">${l}</p>
+                    <p class="font-mono text-lg font-black mt-1 ${ok ? 'text-brand-600 dark:text-sky-300' : 'text-rose-600 dark:text-rose-400'}">${v}</p>
+                </div>
+            `).join('');
+            document.getElementById('pwr-note').textContent = msg;
+        }
+
+        function renderFlashcardsTab(lesson, c) {
+            c.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">انقر على أي بطاقة لعرض الإجابة</p>
+                    <span class="px-3 py-1 rounded-full text-xs font-black bg-brand-100 text-brand-600 dark:bg-brand-900/60 dark:text-sky-300">${lesson.flashcards.length} بطاقات تعليمية</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">${lesson.flashcards.map((fc, i) => `
+                <div onclick="this.querySelector('.fc-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-48 cursor-pointer">
+                    <div class="fc-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+                        <div class="absolute inset-0 backface-hidden rounded-3xl p-6 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-center font-extrabold">س${i+1}: ${fc.q}</div>
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl p-6 bg-brand-600 text-white flex items-center justify-center text-center font-bold">${fc.a}</div>
+                    </div>
+                </div>`).join('')}</div>`;
+        }
+
+        function renderQuizTab(lesson, c) {
+            currentQuizAnswers = {};
+            c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                ${lesson.quiz.map((q, qi) => `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2">
+                    <p class="font-extrabold">${qi+1}. ${q.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.options.map((o, oi) => `<button onclick="selOpt(${qi},${oi})" class="q-opt-${qi} p-3 rounded-xl text-right text-xs sm:text-sm bg-white dark:bg-slate-900 border">${o}</button>`).join('')}</div>
+                    <div id="exp-${qi}" class="hidden text-xs sm:text-sm font-bold pt-1"></div>
+                </div>`).join('')}
+                <button onclick="submitQuiz(${lesson.id})" class="px-6 py-3 rounded-2xl bg-brand-600 text-white font-extrabold text-sm">✓ تصحيح الاختبار</button>
+                <div id="quiz-final-result" class="font-black"></div>
+            </div>`;
+        }
+        function selOpt(qi, oi) {
+            currentQuizAnswers[qi] = oi;
+            document.querySelectorAll(`.q-opt-${qi}`).forEach((b, i) => b.className = `q-opt-${qi} p-3 rounded-xl text-right text-xs sm:text-sm border ${i === oi ? 'bg-brand-600 text-white border-brand-600' : 'bg-white dark:bg-slate-900'}`);
+        }
+        function submitQuiz(id) {
+            const l = lessonsData.find(x => x.id === id);
+            if (Object.keys(currentQuizAnswers).length < l.quiz.length) return showToast('⚠️ أجب عن جميع الأسئلة أولاً');
+            let score = 0;
+            l.quiz.forEach((q, qi) => {
+                const ok = currentQuizAnswers[qi] === q.correct; if (ok) score++;
+                const exp = document.getElementById(`exp-${qi}`); exp.classList.remove('hidden');
+                exp.textContent = (ok ? '✅ ' : '❌ ') + q.exp;
+            });
+            appState.quizScores[id] = Math.max(score, appState.quizScores[id] || 0);
+            if (score >= 3 && !appState.completedLessons.includes(id)) appState.completedLessons.push(id);
+            saveState(); renderSidebar();
+            document.getElementById('quiz-final-result').textContent = `النتيجة: ${score} / ${l.quiz.length}`;
+        }
+
+        document.getElementById('global-search').addEventListener('input', e => {
+            const q = e.target.value.trim().toLowerCase(), box = document.getElementById('search-results');
+            if (!q) return box.classList.add('hidden');
+            const m = lessonsData.filter(l => (l.title + l.subtitle).toLowerCase().includes(q));
+            box.innerHTML = m.length ? m.map(x => `<button onclick="jumpLesson(${x.id})" class="w-full text-right p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 block text-xs font-bold">${x.id}. ${x.title}</button>`).join('') : '<p class="p-2 text-xs text-center">لا نتائج</p>';
+            box.classList.remove('hidden');
+        });
+        function jumpLesson(id) { document.getElementById('search-results').classList.add('hidden'); appState.currentLessonId = id; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); }
+
+        function openCertificateModal() {
+            document.getElementById('cert-progress').textContent = `${Math.round((appState.completedLessons.length / lessonsData.length) * 100)}%`;
+            document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ar-EG');
+            const inp = document.getElementById('student-name-input'); inp.value = appState.studentName || '';
+            inp.oninput = e => { appState.studentName = e.target.value; saveState(); };
+            document.getElementById('certificate-modal').classList.remove('hidden'); document.getElementById('certificate-modal').classList.add('flex');
+        }
+        function closeCertificateModal() { document.getElementById('certificate-modal').classList.add('hidden'); document.getElementById('certificate-modal').classList.remove('flex'); }
+
+        document.getElementById('theme-toggle').addEventListener('click', () => { appState.darkMode = !appState.darkMode; saveState(); document.documentElement.classList.toggle('dark', appState.darkMode); });
+        const sidebar = document.getElementById('sidebar'), overlay = document.getElementById('sidebar-overlay');
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => { sidebar.classList.toggle('translate-x-full'); overlay.classList.toggle('hidden'); });
+        function closeMobileSidebar() { sidebar.classList.add('translate-x-full'); overlay.classList.add('hidden'); }
+        overlay.addEventListener('click', closeMobileSidebar);
+        function resetProgress() { localStorage.removeItem(STORAGE_KEY); appState.completedLessons = []; appState.quizScores = {}; appState.currentLessonId = 1; saveState(); renderSidebar(); renderLesson(); showToast('تمت إعادة التعيين'); }
+
+        window.onload = () => { loadState(); updateProgressUI(); renderSidebar(); renderLesson(); };
+    </script>
+</body>
+</html>

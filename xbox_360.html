@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية المعرفة لصيانة أجهزة Xbox 360 (Fat / Slim / E)</title>
+
+    <!-- كود تحسين محركات البحث (SEO) -->
+    <meta name="description" content="منصة تعليمية وتفاعلية متكاملة لصيانة وتشخيص وإصلاح أجهزة Xbox 360 بكافة إصداراتها (Xenon, Zephyr, Falcon, Jasper, Trinity, Corona, Winchester) تشمل 15 وحدة، محاكيات RROD، بطاقات تعليمية، اختبارات، وشهادة إتمام.">
+    <meta name="keywords" content="صيانة Xbox 360, إصلاح اللمبة الحمراء RROD, أكواد الأعطال الثانوية, Trinity, Corona, Jasper, Falcon, Winchester, NAND, Reballing, قارئ الأقراص Lite-On, HANA, KSB">
+    <meta name="author" content="هيثم زيدان">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#107C10">
+
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط عربية حديثة وواضحة Cairo و Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#107C10', // لون Xbox الأخضر الرسمي
+                            700: '#0e6b0e',
+                            800: '#0b530b',
+                            900: '#073b07',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* تأثيرات تقليب البطاقات التعليمية ثلاثية الأبعاد */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+        /* تنسيقات الطباعة للشهادة */
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-modal, #certificate-modal * { visibility: visible; }
+            #certificate-modal {
+                position: fixed;
+                inset: 0;
+                background: white !important;
+                padding: 0 !important;
+            }
+            .no-print { display: none !important; }
+        }
+
+        /* تنسيق قسم الدعم وزر Patreon */
+        .support-section {
+            background: linear-gradient(to left, #f0fdf4, #ecfdf5, #f8fafc);
+            border-top: 1px solid #e2e8f0;
+        }
+        .dark .support-section {
+            background: linear-gradient(to left, #052e16, #0f172a, #020617);
+            border-top-color: #1e293b;
+        }
+        .support-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(187, 247, 208, 0.8);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(16, 124, 16, 0.05);
+        }
+        .dark .support-card {
+            background-color: rgba(15, 23, 42, 0.9);
+            border-color: rgba(51, 65, 85, 0.8);
+        }
+        .support-heart-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #22c55e, #107C10);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(16, 124, 16, 0.25);
+        }
+        .btn-patreon {
+            background: linear-gradient(to left, #ff424d, #e63946);
+            color: #ffffff !important;
+            border: none;
+            border-radius: 1rem;
+            padding: 0.85rem 1.5rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.3);
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .btn-patreon:hover {
+            background: linear-gradient(to left, #e63946, #d62839);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -4px rgba(225, 29, 72, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي الثابت (Header) -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- الشعار والعنوان -->
+            <div class="flex items-center gap-3">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-slate-700" aria-label="القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-600 to-emerald-800 text-white flex items-center justify-center shadow-lg shadow-brand-600/20 shrink-0">
+                    <i class="fa-brands fa-xbox text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">أكاديمية المعرفة</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">صيانة أجهزة Xbox 360 (Fat / Slim / E)</p>
+                </div>
+            </div>
+
+            <!-- شريط البحث الفوري -->
+            <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+                <input type="text" id="global-search" placeholder="ابحث في الدروس، أكواد RROD (0102, 0001)، أو اللوحات (Corona, Jasper)..." class="w-full pr-10 pl-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
+                <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <div id="search-results" class="hidden absolute top-full mt-2 w-full bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 max-h-80 overflow-y-auto z-50 p-2"></div>
+            </div>
+
+            <!-- شريط التقدم والأزرار -->
+            <div class="flex items-center gap-2 sm:gap-2.5 order-2 md:order-3">
+                <div class="hidden xl:flex flex-col items-end min-w-[135px]">
+                    <div class="flex items-center justify-between w-full text-xs font-bold mb-1">
+                        <span class="text-slate-600 dark:text-slate-300">التقدم العام</span>
+                        <span id="progress-text" class="text-brand-600 dark:text-brand-500">0% (0/15)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-emerald-400 to-brand-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- زر مشاركة التطبيق -->
+                <button id="share-app-btn" onclick="shareApp()" class="px-3 py-2 rounded-xl bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/30 hover:bg-sky-500/20 text-xs font-bold flex items-center gap-1.5 transition" title="مشاركة التطبيق">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span class="hidden sm:inline">مشاركة</span>
+                </button>
+
+                <!-- زر تثبيت التطبيق -->
+                <button id="install-app-btn" onclick="installApp()" class="px-3 py-2 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20 text-xs font-bold flex items-center gap-1.5 transition" title="تثبيت التطبيق">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden sm:inline">تثبيت</span>
+                </button>
+
+                <button id="cert-btn" onclick="openCertificateModal()" class="px-3 py-2 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/20 text-xs font-bold flex items-center gap-1.5 transition" title="شهادة الإتمام">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                    <span class="hidden md:inline">الشهادة</span>
+                </button>
+
+                <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="تبديل الوضع الليلي/النهاري">
+                    <svg id="sun-icon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <svg id="moon-icon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-[1600px] mx-auto w-full px-3 sm:px-6 pt-3">
+        <a href="https://electronics.haythamzeidan.workers.dev/" class="inline-flex items-center gap-2 text-xs font-bold text-brand-700 dark:text-brand-500 hover:underline">
+            <i class="bi bi-arrow-right-circle-fill text-sm"></i>
+            <span>العودة إلى الصفحة الرئيسية</span>
+        </a>
+    </div>
+
+    <!-- الهيكل الرئيسي للمنصة -->
+    <div class="flex-1 max-w-[1600px] w-full mx-auto flex relative">
+        
+        <!-- خلفية القائمة الجانبية للجوال -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+        <!-- القائمة الجانبية (Sidebar) -->
+        <aside id="sidebar" class="fixed lg:sticky top-[65px] right-0 z-30 w-80 h-[calc(100vh-65px)] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 overflow-y-auto transition-transform duration-300 translate-x-full lg:translate-x-0 shrink-0 flex flex-col justify-between">
+            <div class="p-4 space-y-6">
+                <!-- القسم الأول -->
+                <div>
+                    <div class="flex items-center gap-2 px-2 mb-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-600"></span>
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-brand-700 dark:text-brand-500">القسم الأول: الأساسيات والفحص والأدوات</h2>
+                    </div>
+                    <nav id="nav-part-1" class="space-y-1.5"></nav>
+                </div>
+
+                <!-- القسم الثاني -->
+                <div>
+                    <div class="flex items-center gap-2 px-2 mb-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">القسم الثاني: الأعطال المتقدمة واللوحات</h2>
+                    </div>
+                    <nav id="nav-part-2" class="space-y-1.5"></nav>
+                </div>
+            </div>
+
+            <!-- تذييل بيانات المعد -->
+            <div class="p-4 m-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs space-y-1">
+                <p class="font-bold text-slate-800 dark:text-slate-200">إعداد: فني مهندس/ هيثم زيدان</p>
+                <p class="text-slate-500 dark:text-slate-400">طولكرم - فلسطين • جوال: 0599827982</p>
+                <button onclick="resetProgress()" class="mt-2 text-[11px] text-rose-600 dark:text-rose-400 hover:underline font-semibold">إعادة تعيين التقدم المحفوظ</button>
+            </div>
+        </aside>
+
+        <!-- منطقة المحتوى الرئيسي -->
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+            <!-- بطاقة رأس الدرس -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div class="space-y-2 max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="lesson-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-500">الدرس 1 من 15</span>
+                            <span id="lesson-part-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">القسم الأول</span>
+                            <span id="lesson-status-badge" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">✓ مكتمل</span>
+                        </div>
+                        <h2 id="lesson-title" class="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 dark:text-white leading-snug"></h2>
+                        <p id="lesson-subtitle" class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+                    </div>
+                    <button id="complete-lesson-btn" onclick="toggleLessonComplete()" class="px-4 py-2.5 rounded-2xl font-bold text-sm transition flex items-center gap-2 shrink-0 shadow-sm"></button>
+                </div>
+
+                <!-- التبويبات الأربعة التفاعلية -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+                    <button onclick="switchTab('summary')" id="tab-summary" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+                        <span>📖</span><span>الملخص التفاعلي</span>
+                    </button>
+                    <button onclick="switchTab('sim')" id="tab-sim" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+                        <span>🔬</span><span>الرسوم والمحاكيات</span>
+                    </button>
+                    <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+                        <span>🗂️</span><span>البطاقات التعليمية</span>
+                    </button>
+                    <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+                        <span>🎯</span><span>الاختبار القصير</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- حاوية محتوى التبويب النشط -->
+            <div id="tab-content" class="space-y-6"></div>
+
+            <!-- أزرار التنقل بين الدروس -->
+            <div class="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <button id="prev-lesson-btn" onclick="navigateLesson(-1)" class="px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 font-bold text-sm flex items-center gap-2 transition disabled:opacity-40">
+                    <span>→</span><span>الدرس السابق</span>
+                </button>
+                <button id="next-lesson-btn" onclick="navigateLesson(1)" class="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-brand-600/20 transition disabled:opacity-40">
+                    <span>الدرس التالي</span><span>←</span>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- نافذة الشهادة التفاعلية القابلة للطباعة -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white text-slate-900 max-w-3xl w-full rounded-3xl p-6 sm:p-10 shadow-2xl border-8 border-double border-brand-600 relative my-auto">
+            <button onclick="closeCertificateModal()" class="no-print absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-600">✕</button>
+            
+            <div class="text-center space-y-4">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-100 text-brand-600 mx-auto">
+                    <i class="fa-brands fa-xbox text-4xl"></i>
+                </div>
+                <p class="text-sm font-bold text-brand-700 tracking-wide">أكاديمية المعرفة لصيانة أجهزة Xbox 360</p>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900">شهادة إتمام دورة تدريبية متخصصة</h2>
+                <p class="text-slate-600 text-sm">تشهد الأكاديمية بأن المتدرب المهندس / الفني:</p>
+                
+                <div class="max-w-md mx-auto">
+                    <input type="text" id="student-name-input" placeholder="اكتب اسمك الكامل هنا للطباعة..." class="w-full text-center text-xl sm:text-2xl font-black text-brand-700 border-b-2 border-dashed border-brand-500 focus:outline-none py-1 bg-transparent">
+                </div>
+
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+                    قد أتم بنجاح البرنامج التدريبي الشامل في <strong>تشخيص وصيانة وإصلاح أجهزة Xbox 360 بكافة إصداراتها (Fat / Slim / E)</strong> شاملاً الفحص البارد، قراءة أكواد RROD الثانوية، صيانة دوائر الطاقة ومنافذ العرض، وإصلاح لوحات Xenon, Falcon, Jasper, Trinity, Corona, Winchester.
+                </p>
+
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 text-xs sm:text-sm">
+                    <div>
+                        <p class="text-slate-500">نسبة الإنجاز</p>
+                        <p id="cert-progress" class="font-black text-brand-600 text-base">0%</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-500">إشراف واعتماد</p>
+                        <p class="font-black text-slate-900">م. هيثم زيدان</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-500">تاريخ الإصدار</p>
+                        <p id="cert-date" class="font-bold text-slate-800"></p>
+                    </div>
+                </div>
+
+                <div class="no-print pt-4 flex justify-center gap-3">
+                    <button onclick="window.print()" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-lg">🖨️ طباعة / حفظ PDF</button>
+                    <button onclick="closeCertificateModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm">إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة تنبيه مخصصة بدلاً من alert -->
+    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-sm font-semibold flex items-center gap-3"></div>
+
+    <!-- قسم الدعم / Patreon -->
+    <section class="support-section py-4 px-3 sm:px-6">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="support-card p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-right gap-3">
+                    <div class="support-heart-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-800 dark:text-slate-100 mb-0 leading-relaxed text-sm">
+                            إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد من المحتوى المجاني:
+                        </p>
+                    </div>
+                </div>
+                <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                    <i class="fa-brands fa-patreon text-lg"></i>
+                    <span>ادعم المحتوى على Patreon</span>
+                    <i class="fa-solid fa-arrow-up-left-from-square text-xs opacity-75"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل التطبيق الاحترافي (Footer) -->
+    <footer class="no-print bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="text-center sm:text-right space-y-1">
+                <p class="font-extrabold text-slate-900 dark:text-white">
+                    أكاديمية المعرفة لصيانة أجهزة Xbox 360 (Fat / Slim / E)
+                </p>
+                <p class="text-slate-500 dark:text-slate-400">
+                    جميع الحقوق محفوظة © <span id="footer-year">2026</span> — تطوير وتصميم: <strong class="text-slate-700 dark:text-slate-200">هيثم زيدان</strong>
+                </p>
+            </div>
+            <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold border border-slate-700 shadow-sm transition hover:-translate-y-0.5">
+                <i class="fa-brands fa-github text-lg"></i>
+                <span>GitHub • wazefapress</span>
+                <i class="fa-solid fa-arrow-up-left-from-square text-xs opacity-75"></i>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // قاعدة البيانات الشاملة للدروس الـ 15 (Xbox 360)
+        // ==========================================
+        const lessonsData = [
+            // ================= القسم الأول: الأساسيات والفحص والأدوات (1-8) =================
+            {
+                id: 1,
+                part: 1,
+                title: "الفروق المعمارية بين إصدارات Xbox 360",
+                subtitle: "دليل التعرف على اللوحات الأم: Xenon, Zephyr, Falcon, Jasper (إصدار Fat)، Trinity و Corona (إصدار Slim)، و Winchester (إصدار E).",
+                safetyWarning: "تنبيه سلامة: تختلف مزودات الطاقة (PSU) بين إصدارات Xbox 360! لا تحاول أبداً تعديل فيشة مزود طاقة 203W أو إجباره على العمل مع لوحة غير مخصصة له إلا وفق جدول التوافق العكسي المعتمد، لتجنب حرق دائرة الدخل.",
+                sections: [
+                    {
+                        title: "1. جيل Fat / Phat (Xenon, Zephyr, Falcon, Jasper)",
+                        icon: "📦",
+                        symptoms: "تفاوت كبير في الاعتمادية ومشاكل الحرارة (RROD) بين الإصدارات المبكرة (90nm) والمتأخرة (65nm).",
+                        diagnosis: "التمييز عبر منفذ الطاقة والـ HDMI وتاريخ الصنع: Xenon (203W، بدون HDMI)، Zephyr (203W، مع HDMI)، Falcon (175W)، Jasper (150W، الأكثر اعتمادية في جيل Fat، معالج 65nm + ذاكرة داخلية 256/512MB في Kronos).",
+                        repair: "التعرف على المراجعة الصحيحة ضروري لاختيار ملف الـ NAND المناسب وقيم المكثفات وبدائل القطع.",
+                        verification: "مطابقة شكل مقبس الطاقة (Power Socket) ومقارنة اللوحة بجدول المراجعات."
+                    },
+                    {
+                        title: "2. جيل Slim / S (Trinity و Corona V1-V6)",
+                        icon: "✨",
+                        symptoms: "دمج المعالج المركزي والرسومي في شريحة واحدة (XCGPU 45nm) مما قلل استهلاك الطاقة والحرارة.",
+                        diagnosis: "Trinity (10.83A / 135W، تحتوي على شريحة HANA منفصلة). Corona (9.6A / 120W، تم دمج وظيفة HANA داخل الجسر الجنوبي KSB). الإصدارات V2/V4/V6 تأتي بذاكرة eMMC 4GB بدلاً من SPI 16MB.",
+                        repair: "ملاحظة وجود مقاومات 0 أوم في Corona (مفقودة في بعض اللوحات) وضرورة فحص مسارات التغذية بدقة.",
+                        verification: "قراءة رقم الأمبير (10.83A أو 9.6A) من الملصق الخلفي للجهاز قبل الفك."
+                    },
+                    {
+                        title: "3. جيل Xbox 360 E (Corona V5/V6 و Winchester)",
+                        icon: "🎮",
+                        symptoms: "تصميم خارجي يشبه Xbox One مع إزالة منفذ AV التقليدي واستبداله بمنفذ 3.5mm للصوت والفيديو.",
+                        diagnosis: "تأتي اللوحات المبكرة من E بمعالج Corona (2013)، بينما تأتي المراجعات المتأخرة (منتصف 2014 فما فوق) بلوحة Winchester التي أزالت معدن التغطية عن المعالج (No IHS) وألغت إمكانية RGH.",
+                        repair: "في Winchester يجب الحذر الشديد عند فك المشتت الحراري لعدم وجود غطاء معدني واقٍ فوق نواة XCGPU.",
+                        verification: "النظر من فتحات التهوية أو فك المشتت للتأكد من وجود أو غياب الـ Postfix ومعدن الحماية."
+                    }
+                ],
+                dtcTable: [
+                    { code: "Xenon / Zephyr", meaning: "203W (16.5A) — معمارية 90nm", cause: "أكثر اللوحات عرضة للـ RROD بسبب حرارة الـ GPU العالية" },
+                    { code: "Falcon / Opus", meaning: "175W (14.2A) — CPU 65nm / GPU 80nm", cause: "تحسن ملحوظ مع بقاء بعض مشاكل الـ GPU eDRAM" },
+                    { code: "Jasper / Kronos", meaning: "150W (12.1A) — CPU 65nm / GPU 65nm", cause: "أقوى وأكثر لوحات جيل Fat اعتمادية وبرودة" },
+                    { code: "Trinity (Slim)", meaning: "135W (10.83A) — XCGPU 45nm", cause: "تحتوي على شريحة HANA منفصلة وذاكرة NAND 16MB" },
+                    { code: "Corona (Slim/E)", meaning: "120W (9.6A) — XCGPU 45nm + KSB", cause: "تم دمج HANA داخل KSB؛ توجد بنسخ 16MB و 4GB eMMC" },
+                    { code: "Winchester (E)", meaning: "120W (9.6A) — بدون غطاء IHS", cause: "آخر مراجعة من مايكروسوفت؛ لا تدعم تعديل RGH" }
+                ],
+                simType: "boardCompare",
+                flashcards: [
+                    { q: "ما هي أكثر لوحة اعتمادية وبرودة في إصدار Xbox 360 Fat؟", a: "لوحة Jasper (وخاصة مراجعة Kronos) بقوة 150W ومعمارية 65nm." },
+                    { q: "كيف تميز بسرعة بين لوحة Trinity ولوحة Corona في Xbox 360 Slim؟", a: "من الأمبير على الملصق الخلفي: Trinity تستهلك 10.83A وتحتوي على شريحة HANA، بينما Corona تستهلك 9.6A وتم دمج HANA داخل KSB." },
+                    { q: "ما هي الميزة الفريدة في معالج لوحة Winchester (إصدار E)؟", a: "تمت إزالة الغطاء المعدني الواقي (IHS) من فوق نواة XCGPU، وهي لا تقبل تعديل RGH." },
+                    { q: "كم تبلغ قدرة مزود الطاقة للوحات Xenon و Zephyr؟", a: "203 واط (16.5 أمبير على خط 12V)." }
+                ],
+                quiz: [
+                    { q: "أي لوحة من إصدارات Xbox 360 Fat لا تحتوي على منفذ HDMI؟", options: ["Jasper", "Falcon", "Xenon", "Zephyr"], correct: 2, exp: "لوحة Xenon هي الإصدار الأول تماماً ولم تكن مزودة بمنفذ HDMI." },
+                    { q: "ما هو الاستهلاك المكتوب على الملصق الخلفي لجهاز Xbox 360 Slim بلوحة Corona؟", options: ["16.5A", "14.2A", "10.83A", "9.6A"], correct: 3, exp: "لوحات Corona تستهلك 9.6A (120W) مقارنة بـ 10.83A في لوحات Trinity." },
+                    { q: "ما هو الاسم الرمزي للمعالج المدمج (CPU+GPU) في لوحات Slim و E؟", options: ["XCGPU", "Renesas SH", "TriCore", "C167"], correct: 0, exp: "دمجت مايكروسوفت المعالج المركزي والرسومي في شريحة واحدة باسم XCGPU بدقة تصنيع 45nm." },
+                    { q: "في أي لوحة تم دمج وظيفة شريحة HANA داخل شريحة الجسر الجنوبي (KSB)؟", options: ["Xenon", "Trinity", "Corona", "Falcon"], correct: 2, exp: "في لوحات Corona، أزيلت شريحة HANA المنفصلة ودُمجت داخل KSB." },
+                    { q: "ما هي أبرز سمة في معالج لوحة Winchester بإصدار Xbox 360 E؟", options: ["يعمل بجهد 24V", "لا يحتوي على غطاء معدني (IHS) فوق النواة", "يحتوي على معالجين منفصلين", "يدعم بطاقة SD"], correct: 1, exp: "معالج Winchester يأتي بنواة مكشوفة بدون غطاء معدني واقٍ (IHS)." }
+                ]
+            },
+            {
+                id: 2,
+                part: 1,
+                title: "الأدوات الأساسية ومعدات ورشة صيانة Xbox 360",
+                subtitle: "تجهيز الورشة الاحترافية: كاوية اللحام، محطة الهواء الساخن، أداة X-Clamp، الملتيميتر، مبرمجات الـ NAND، ومعجون التبريد.",
+                safetyWarning: "تنبيه سلامة: استخدم دائماً سوار تفريغ الشحنات الكهروستاتيكية (ESD Wrist Strap) ومحصلاً مناسباً للتأريض قبل لمس لوحات Xbox 360 لتفادي تلف شريحة KSB أو الـ NAND.",
+                sections: [
+                    {
+                        title: "1. أدوات الفك الميكانيكي الآمن (Torx & X-Clamp Tool)",
+                        icon: "🧰",
+                        symptoms: "خدش مسارات اللوحة الأم حول المعالج أثناء محاولة فك مشبك X-Clamp بمفك عادي.",
+                        diagnosis: "تحتاج الورشة إلى مفكات Torx T8 و T10 (بثقب أمان)، أداة بلاستيكية لفك الأغطية (Spudger)، وأداة مخصصة لفك X-Clamp دون لمس البوردة.",
+                        repair: "فك المشبك بزاوية قائمة لطيفة لمنع انزلاق الأداة وقطع المسارات النحاسية الدقيقة أسفل المعالج.",
+                        verification: "سلامة جميع المسارات والمقاومات المجاورة لأطراف الـ X-Clamp."
+                    },
+                    {
+                        title: "2. محطة اللحام والهواء الساخن ومعدات BGA",
+                        icon: "🔥",
+                        symptoms: "عدم ذوبان القصدير الخالي من الرصاص (Lead-Free) في نقاط الأرضي السميكة بلوحة Xbox 360.",
+                        diagnosis: "تحتاج كاوية لحام احترافية (مثل Hakko/JBC أو بديل بقوة 60W+) مع فلكس نوعية ممتازة (Amtech/No-Clean)، محطة هواء ساخن (350°C-400°C)، ولوح تسخين سفلي (Preheater) عند العمل على منافذ HDMI أو شرائح BGA.",
+                        repair: "تنظيف رأس الكاوية باستمرار واستخدام قصدير 63/37 لتسهيل خلط وفك اللحامات الصلبة.",
+                        verification: "لحامات لامعة ومتينة خالية من التكلسات أو القصر (Bridging)."
+                    },
+                    {
+                        title: "3. أجهزة القياس والمبرمجات (DMM & NAND Flashers)",
+                        icon: "📟",
+                        symptoms: "العجز عن قراءة الـ NAND أو تشخيص أعطال الباور والشورت.",
+                        diagnosis: "ملتيميتر رقمي دقيق (True RMS) يدعم وضع الدايود والاستمرارية (Beep). مبرمجات الناند الأساسية مثل: JR-Programmer v2 أو NAND-X أو Raspberry Pi Pico (PicoFlasher) للوحات 16MB و 4GB eMMC.",
+                        repair: "تجهيز أسلاك توصيل دقيقة (30AWG Kynar Wire) لعمليات القراءة والكتابة وإصلاح المسارات.",
+                        verification: "اختبار استمرارية الأسلاك وسلامة قراءة الملتيميتر قبل العمل."
+                    }
+                ],
+                dtcTable: [
+                    { code: "Torx T8 / T10", meaning: "مفكات البراغي الرئيسية لجهاز Xbox 360", cause: "T10 للهيكل الخارجي و T8 لبراغي المشتت الحراري (X-Clamp)" },
+                    { code: "X-Clamp Tool", meaning: "أداة فك مشبك المشتت الحراري", cause: "تحمي مسارات اللوحة من القطع والانزلاق القاتل" },
+                    { code: "PicoFlasher", meaning: "مبرمجة NAND حديثة واقتصادية عبر Raspberry Pi Pico", cause: "تدعم قراءة وكتابة SPI 16MB و eMMC 4GB بسرعة عالية" },
+                    { code: "MX-4 / NT-H1", meaning: "معجون حراري عالي الكفاءة (Thermal Paste)", cause: "غير موصل للكهرباء لضمان تبريد مثالي ومنع الـ RROD" }
+                ],
+                simType: "smdCalc",
+                flashcards: [
+                    { q: "ما هو مقاس المفك المطلوب لفك براغي المشتت الحراري (X-Clamp) في Xbox 360؟", a: "مفك Torx T8." },
+                    { q: "لماذا يُمنع استخدام معجون حراري موصل للكهرباء (مثل المعدن السائل) على أطراف المعالج المكشوفة؟", a: "لأنه إذا تسرب إلى المكثفات السطحية المحيطة بنواة المعالج سيسبب قصراً كهربائياً وتلفاً فورياً." },
+                    { q: "ما هي أحدث وأرخص مبرمجة لقراءة وكتابة ذاكرة NAND في Xbox 360؟", a: "مبرمجة PicoFlasher المبنية على شريحة Raspberry Pi Pico." },
+                    { q: "ما هي الأداة التي تحمي البوردة من الخدش أثناء فك المشتت؟", a: "أداة X-Clamp Removal Tool المخصصة." }
+                ],
+                quiz: [
+                    { q: "ما مقاس المفك المستخدم لفك البراغي السوداء الطويلة للهيكل المعدني في Xbox 360؟", options: ["Torx T4", "Torx T10", "مفك صليبي كبير", "Torx T25"], correct: 1, exp: "مفك Torx T10 هو القياسي للهيكل المعدني، و T8 لمسامير المشتت الحراري." },
+                    { q: "ما فائدة استخدام قصدير مخلوط بالرصاص (63/37) عند فك لحامات بوردة Xbox 360 الخالية من الرصاص؟", options: ["لزيادة سعر الصيانة", "لخفض نقطة انصهار اللحام وتسهيل فكه دون إتلاف الوسادات النحاسية", "لتقوية إشارة الواي فاي", "لإزالة الغبار"], correct: 1, exp: "خلط قصدير 63/37 يخفض درجة الانصهار بشكل كبير ويساعد على فك المكونات بأمان." },
+                    { q: "أي من المعاجين الحرارية التالية يُعد خياراً آمناً وممتازاً لمعالجات Xbox 360؟", options: ["معجون أسنان", "Arctic MX-4 / Noctua NT-H1 (غير موصل للكهرباء)", "شحم سيارات", "غراء سيليكون"], correct: 1, exp: "المعاجين غير الموصلة للكهرباء مثل MX-4 توفر تبديداً حرارياً ممتازاً دون خطر القصر." },
+                    { q: "ما هي وظيفة أداة PicoFlasher في ورشة صيانة Xbox 360؟", options: ["فحص جودة العدسة", "قراءة وكتابة ذاكرة NAND (16MB و 4GB)", "شحن يد التحكم", "قياس حرارة المعالج"], correct: 1, exp: "PicoFlasher هي مبرمجة NAND سريعة ومجانية المصدر مبنية على Raspberry Pi Pico." },
+                    { q: "ماذا قد يحدث إذا انزلق المفك العادي أثناء فك مشبك X-Clamp؟", options: ["يتوقف المروحة عن الدوران فقط", "تُقطع المسارات النحاسية الدقيقة أسفل المعالج وقد يموت الجهاز", "تتحسن سرعة الإطارات", "لا يحدث أي ضرر"], correct: 1, exp: "قطع المسارات حول X-Clamp يؤدي لأعطال معقدة وغالباً RROD (0102/0020)." }
+                ]
+            },
+            {
+                id: 3,
+                part: 1,
+                title: "تفكيك وتنظيف أجهزة Xbox 360 وإعادة وضع المعجون الحراري",
+                subtitle: "خطوات الفك الآمن لإصدارات Fat و Slim و E، إزالة الغبار المتراكم، تنظيف المعجون القديم بالكحول، وفك مشبك X-Clamp.",
+                safetyWarning: "تنبيه مهم في إصدار Slim و E: أثناء فك الواجهة الأمامية (Faceplate)، احذر من قطع شريط البيانات المرن (Ribbon Cable) الخاص بأزرار التشغيل وإخراج القرص (RF Module Ribbon)! يُعد من أكثر الأعطال شيوعاً أثناء التفكيك.",
+                sections: [
+                    {
+                        title: "1. تفكيك الإصدار الأول (Fat / Phat)",
+                        icon: "📦",
+                        symptoms: "ارتفاع صوت المراوح وانطفاء الجهاز بسبب جفاف المعجون الحراري المصنعي وتراكم الغبار.",
+                        diagnosis: "فك الغطاء الأمامي ثم الشبكتين الجانبيتين (أعلى وأسفل) ثم الضغط على الأقفال الخلفية للهيكل البلاستيكي، وفك براغي T10 لإخراج اللوحة الأم من القفص المعدني.",
+                        repair: "فك مشبك X-Clamp بحذر، تنظيف النواة والمشتت بالكحول الإيزوبروبيلي 99% (IPA)، ووضع نقطة معجون حراري بحجم حبة البازلاء في منتصف كل شريحة.",
+                        verification: "تأكد من دوران المروحتين بسلاسة وانخفاض حرارة المعالجين بعد التجميع."
+                    },
+                    {
+                        title: "2. تفكيك الإصدار النحيف (Slim / S) وإصدار E",
+                        icon: "✨",
+                        symptoms: "صعوبة الوصول للمعالج وتراكم الوبر في مروحة التبريد المدمجة أعلى المشتت.",
+                        diagnosis: "إخراج القرص الصلب، فك الشبكات الجانبية والأقفال المخفية تحت الملصقات، ثم فك اللوحة الأمامية ببطء شديد وفصل كيبل RF المرن برفق.",
+                        repair: "فك براغي X-Clamp (T8) والمروحة، إزالة المعجون المتحجر باستخدام أداة بلاستيكية و IPA 99%، وإعادة وضع المعجون وتثبيت المشبك بشكل متوازن.",
+                        verification: "اختبار استجابة أزرار اللمس في الواجهة الأمامية وعمل المروحة بهدوء."
+                    }
+                ],
+                dtcTable: [
+                    { code: "IPA 99%", meaning: "كحول إيزوبروبيلي نقي للتنظيف", cause: "يذيب المعجون الجاف دون ترك أي رواسب أو رطوبة" },
+                    { code: "RF Ribbon", meaning: "شريط التاتش الأمامي في Slim و E", cause: "ينقطع بسهولة عند سحب الواجهة بقوة أثناء الفك" },
+                    { code: "Pea Method", meaning: "طريقة نقطة المعجون في المنتصف", cause: "توزع المعجون بالتساوي عند ضغط المشتت دون فقاعات هواء" }
+                ],
+                simType: "powerRails",
+                flashcards: [
+                    { q: "ما هو أخطر جزء يمكن قطعه بالخطأ عند فك واجهة Xbox 360 Slim؟", a: "شريط البيانات المرن (Ribbon Cable) الخاص بأزرار التشغيل وإخراج القرص." },
+                    { q: "ما هي أفضل مادة لإزالة المعجون الحراري القديم المتحجر عن معالج Xbox 360؟", a: "الكحول الإيزوبروبيلي عالي النقاء (IPA 99%) مع قطعة قماش خالية من الوبر." },
+                    { q: "ما هي الطريقة الصحيحة لوضع المعجون الحراري على معالج XCGPU؟", a: "وضع كمية صغيرة بحجم حبة البازلاء في منتصف النواة وترك ضغط المشتت يوزعها بالتساوي." }
+                ],
+                quiz: [
+                    { q: "ماذا يجب فعله أولاً قبل فك الواجهة الأمامية لجهاز Xbox 360 Slim؟", options: ["فصل المروحة", "إزالة محرك الأقراص الصلب والضغط برفق لفصل كيبل التاتش (RF Ribbon)", "فك المعالج", "تشغيل الجهاز"], correct: 1, exp: "يجب الحذر الشديد من كيبل التاتش الأمامي قبل سحب الواجهة." },
+                    { q: "ما هي المادة الممنوع استخدامها في تنظيف معالج Xbox 360 من المعجون القديم؟", options: ["IPA 99%", "الماء أو المنظفات العطرية", "قطن طبي مع كحول نقي", "مناديل إلكترونيات"], correct: 1, exp: "الماء يترك أملاحاً ورطوبة تسبب التأكسد والقصر الكهربائي." },
+                    { q: "ما هو العيب الناتج عن وضع كمية مبالغ فيها جداً من المعجون الحراري؟", options: ["زيادة سرعة الإنترنت", "تراجع كفاءة التبريد وتسرب المعجون حول النواة", "تعطل قارئ الأقراص", "تحسن الصورة"], correct: 1, exp: "الطبقة السميكة جداً تعزل الحرارة بدلاً من نقلها إلى المشتت." },
+                    { q: "متى يجب استبدال المعجون الحراري لجهاز Xbox 360؟", options: ["كل أسبوع", "عند ارتفاع صوت المراوح أو جفاف المعجون القديم بعد سنوات من الاستخدام", "عند تحديث النظام فقط", "لا يحتاج استبدالاً أبداً"], correct: 1, exp: "يجف المعجون المصنعي بعد سنوات ويحتاج للتجديد لحماية المعالج." },
+                    { q: "ما هو السبب الرئيسي لانطفاء Xbox 360 مع وميض لمبتين حمراوين؟", options: ["تلف قارئ الأقراص", "ارتفاع درجة الحرارة (Overheating) وجفاف المعجون أو تعطل المروحة", "تلف سلك HDMI", "انتهاء مساحة الهارد"], correct: 1, exp: "وميض لمبتين حمراوين في Fat (أو نقطة حمراء مع سرعة المروحة في Slim) يعني ارتفاعاً خطيراً في الحرارة." }
+                ]
+            },
+            {
+                id: 4,
+                part: 1,
+                title: "الفحص البارد بالملتيميتر (Cold Testing) واكتشاف القصر",
+                subtitle: "تشخيص لوحة Xbox 360 بدون كهرباء، قياس ممانعة خطوط 12V و 5V و 3.3V و 1.2V، وكشف المكثفات والموسفتات المقصورة.",
+                safetyWarning: "تنبيه: الفحص البارد (Cold Testing) يتم واللوحة مفصولة تماماً عن مزود الطاقة! لا تقم بقياس المقاومة أو الدايود على لوحة متصلة بالكهرباء حتى لا تحترق شاشة الملتيميتر أو المعالج.",
+                sections: [
+                    {
+                        title: "1. فحص خطوط التغذية الرئيسية بالأرضي (GND)",
+                        icon: "🔍",
+                        symptoms: "إضاءة لمبة مزود الطاقة (PSU) باللون الأحمر فور توصيلها أو تشغيل الجهاز.",
+                        diagnosis: "وضع الملتيميتر على الجرس/الأوم، تثبيت الطرف الأسود على غلاف منفذ AV أو USB (الأرضي GND)، وفحص خط 12V على مدخل الطاقة وعلى ملفات المعالج، وخطوط 5V و 3.3V و 1.2V Standby.",
+                        repair: "أي خط يعطي 0.00Ω أو صفارة مستمرة مع الأرضي (باستثناء خط VCORE ذي الممانعة المنخفضة طبيعياً) يحتوي على قصر صريح.",
+                        verification: "ارتفاع الممانعة للوضع الطبيعي بعد عزل المكون التالف."
+                    },
+                    {
+                        title: "2. تمييز الممانعة الطبيعية المنخفضة لخطوط المعالج (CPU/GPU)",
+                        icon: "📉",
+                        symptoms: "ظن الفني المبتدئ أن المعالج تالف بسبب صفارة الملتيميتر على مكثفات خط VCORE.",
+                        diagnosis: "خطوط تغذية نواة المعالج (V_CPU / V_GPU) تمتلك مقاومة طبيعية منخفضة جداً تتراوح بين 1Ω و 8Ω، مما يجعل الملتيميتر يصفر رغم سلامة المعالج!",
+                        repair: "استخدام وضع قياس المقاومة (Ω) وليس الجرس فقط للمقارنة مع القيم القياسية للوحة.",
+                        verification: "عدم التسرع برفع المعالج قبل قياس القيمة الأومية الدقيقة."
+                    }
+                ],
+                dtcTable: [
+                    { code: "12V Main", meaning: "خط تغذية المعالج والموسفتات الرئيسي", cause: "قراءة طبيعية: عالية (> 100Ω)؛ قصر 0Ω يحوّل لمبة PSU للأحمر" },
+                    { code: "5V / 3.3V STBY", meaning: "جهود وضع الاستعداد (Standby)", cause: "قصرها يمنع الجهاز من إصدار أي صوت (Beep) أو إقلاع" },
+                    { code: "V_CPU / V_GPU", meaning: "جهد نواة المعالج والرسوميات (~1.1V)", cause: "مقاومتها الطبيعية منخفضة جداً (1Ω - 8Ω)، لا تعتمد على الجرس فقط" }
+                ],
+                simType: "mosfetTester",
+                flashcards: [
+                    { q: "ما سبب تحول لمبة مزود الطاقة (PSU) إلى الأحمر فور الضغط على زر تشغيل Xbox 360؟", a: "وجود قصر صريح (Short Circuit) غالباً على خط 12V أو موسفتات دائرة المعالج." },
+                    { q: "لماذا يصفر الملتيميتر أحياناً على مكثفات نواة المعالج رغم أنه سليم؟", a: "لأن ممانعة خطوط التغذية ذات الجهد المنخفض والتيار العالي (VCORE) منخفضة طبيعياً (1 إلى 8 أوم)." },
+                    { q: "أين يُثبت الطرف الأسود (COM) للملتيميتر أثناء الفحص البارد؟", a: "على أي نقطة أرضي (GND) مثل جسم منفذ USB أو AV المعدني." }
+                ],
+                quiz: [
+                    { q: "إذا وجدت قراءة 0.00Ω بين خط 12V الرئيسي والأرضي (GND)، فما هو العطل المتوقع؟", options: ["عدسة الليزر ضعيفة", "قصر صريح في أحد موسفتات دائرة الطاقة أو المكثفات الكبيرة", "بطارية السيموس فارغة", "تحديث النظام ناقص"], correct: 1, exp: "القراءة الصفرية تعني قصراً مباشراً يسبب فصل مزود الطاقة وحمايته." },
+                    { q: "ما هو الوضع الصحيح للملتيميتر لقياس الممانعة المنخفضة لخط نواة المعالج بدقة؟", options: ["وضع AC Volts", "وضع المقاومة بالأوم (Resistance Ω)", "وضع الأمبير 10A", "وضع التردد"], correct: 1, exp: "وضع الأوم يعطيك القيمة الدقيقة (مثل 3.5Ω) بدلاً من مجرد صفارة الجرس." },
+                    { q: "قبل إجراء الفحص البارد للوحة Xbox 360، يجب التأكد من:", options: ["تشغيل اللعبة", "فصل مزود الطاقة (PSU) تماماً وتفريغ المكثفات", "رفع درجة حرارة المروحة", "تركيب قارئ الأقراص"], correct: 1, exp: "الفحص البارد يتم دائماً بدون أي مصدر طاقة." },
+                    { q: "ما هو السلوك المتوقع للوحة فيها قصر على خط 5V Standby؟", options: ["الجهاز يعمل بدون صورة", "الجهاز ميت تماماً ولا يصدر صوت البيب عند اللمس", "قارئ الأقراص لا يفتح", "ارتفاع سرعة المروحة"], correct: 1, exp: "غياب أو قصر 5V/3.3V Standby يمنع شريحة KSB/SMC من العمل واستقبال أمر التشغيل." },
+                    { q: "أي مكون هو الأكثر عرضة للانهيار وإحداث قصر على خطوط التغذية في لوحات Xbox 360؟", options: ["أزرار التشغيل", "المكثفات السيراميكية (MLCC) وموسفتات القدرة (MOSFETs)", "هيكل الجهاز البلاستيكي", "كابل الشاشة"], correct: 1, exp: "المكثفات السيراميكية والموسفتات هي السبب الأول في أغلب حالات القصر الصريح." }
+                ]
+            },
+            {
+                id: 5,
+                part: 1,
+                title: "نظام الطاقة والجهود المرجعية (Standby Rails & PSU)",
+                subtitle: "فهم عمل مزودات الطاقة (PSU) وحالات لمباتها (برتقالي، أخضر، أحمر)، وقياس جهود وضع الاستعداد (5V, 3.3V, 1.2V) الضرورية للإقلاع.",
+                safetyWarning: "تحذير: عند فتح مزود الطاقة (PSU) نفسه للصيانة، المكثف الرئيسي الكبير يخزن أكثر من 300V DC حتى بعد فصل الفيشة! قم بتفريغه بحذر شديد قبل لمس اللوحة.",
+                sections: [
+                    {
+                        title: "1. دلالات ألوان لمبة مزود الطاقة (PSU LED)",
+                        icon: "💡",
+                        symptoms: "الجهاز لا يعمل أو ينطفئ فجأة مع تغير لون لمبة المحول.",
+                        diagnosis: "برتقالي ثابت: وضع استعداد سليم (5V Standby متوفر). أخضر ثابت: تشغيل طبيعي (12V Main يعمل). أحمر ثابت أو وامض: حماية من قصر كهربائي أو تلف داخلي بالمحول. مطفأة تماماً: فيوز تالف أو انقطاع تام بالمحول.",
+                        repair: "فصل المحول وتجربة محول آخر موثوق أولاً قبل فتح الجهاز.",
+                        verification: "تحول اللمبة من البرتقالي إلى الأخضر واستقرارها عند التشغيل."
+                    },
+                    {
+                        title: "2. قياس جهود الاستعداد (Standby Rails) على اللوحة",
+                        icon: "⚡",
+                        symptoms: "الجهاز يصدر صوت (Beep/Ding) عند لمس زر التشغيل ولكنه لا يقلع (No Power).",
+                        diagnosis: "قم بتوصيل المحول (اللمبة برتقالية) دون تشغيل الجهاز، ثم قس الجهد على ملفات الـ Standby: يجب وجود 5.0V و 3.3V و 1.2V (في Trinity/Corona). إذا غاب 3.3V أو 1.2V فلن تعمل شريحة SMC/KSB لقراءة الـ NAND.",
+                        repair: "فحص منظمات الجهد الخطية (LDOs مثل U5B1/U5B2) واستبدال التالف منها.",
+                        verification: "عودة الجهود الثلاثة (5V, 3.3V, 1.2V) بدقة متناهية."
+                    }
+                ],
+                dtcTable: [
+                    { code: "5V STBY", meaning: "الجهد الأولي القادم مباشرة من مزود الطاقة", cause: "يغذي منظمات الـ 3.3V و 1.2V ومنافذ USB" },
+                    { code: "3.3V STBY", meaning: "تغذية شريحة NAND ووحدة التحكم بالنظام (SMC)", cause: "غيابه يمنع الجهاز تماماً من إصدار صوت الإقلاع" },
+                    { code: "1.2V STBY", meaning: "تغذية منطق الجسر الجنوبي / KSB / HANA", cause: "غيابه يسبب (Beep بدون تشغيل) أو كود RROD 0002/0003" }
+                ],
+                simType: "powerRails",
+                flashcards: [
+                    { q: "ماذا يعني لون اللمبة البرتقالي الثابت على مزود طاقة Xbox 360؟", a: "أن المحول في وضع الاستعداد السليم ويوفر جهد 5V Standby للوحة الأم." },
+                    { q: "ما هي جهود وضع الاستعداد الثلاثة الأساسية التي يجب توافرها قبل تشغيل Slim/E؟", a: "5V و 3.3V و 1.2V Standby." },
+                    { q: "ماذا يعني سماع صوت (Beep) عند لمس زر التشغيل دون أن تدور المروحة أو يعمل الجهاز؟", a: "غالباً غياب أو ضعف أحد جهود الـ Standby (خاصة 1.2V/3.3V) أو عطل في شريحة KSB/NAND." }
+                ],
+                quiz: [
+                    { q: "إذا أضاءت لمبة مزود الطاقة باللون الأحمر فور الضغط على زر التشغيل، فأين المشكلة غالباً؟", options: ["عدم وجود قرص", "قصر كهربائي (Short Circuit) على خط 12V في اللوحة الأم أو عطل بالمحول", "تلف سلك HDMI", "نقص مساحة التخزين"], correct: 1, exp: "اللون الأحمر يعني تفعيل دائرة الحماية بسبب قصر كهربائي أو حمل زائد." },
+                    { q: "كم يبلغ الجهد الذي يخرجه مزود الطاقة في وضع الاستعداد (Standby)؟", options: ["12 فولت", "5 فولت", "24 فولت", "1.2 فولت"], correct: 1, exp: "يزود المحول اللوحة بـ 5V Standby فقط حتى يتم الضغط على زر التشغيل." },
+                    { q: "أي مكون داخل اللوحة الأم مسؤول عن تحويل 5V Standby إلى 3.3V و 1.2V؟", options: ["قارئ الأقراص", "منظمات الجهد الخطية (Voltage Regulators / LDOs)", "مروحة التبريد", "منفذ الإيثرنت"], correct: 1, exp: "منظمات الجهد (مثل U5B1/U5B2) هي المسؤولة عن خفض 5V إلى 3.3V و 1.2V." },
+                    { q: "إذا كانت لمبة المحول مطفأة تماماً عند توصيلها بالكهرباء، فما الإجراء الأول؟", options: ["عمل Reballing للمعالج", "تجربة مزود طاقة (PSU) آخر سليم", "مسح الـ NAND", "فك المشتت الحراري"], correct: 1, exp: "دائماً ابدأ باختبار مصدر الطاقة الخارجي قبل فتح الجهاز." },
+                    { q: "ما الجهد الرئيسي الذي يُفعل عند تحول لمبة مزود الطاقة إلى اللون الأخضر؟", options: ["12V Main", "1.5V", "3.3V فقط", "0.5V"], correct: 0, exp: "اللون الأخضر يؤكد تفعيل خط 12V الرئيسي المغذي للمعالج والرسوميات." }
+                ]
+            },
+            {
+                id: 6,
+                part: 1,
+                title: "قراءة أكواد اللمبة الحمراء الثانوية (RROD / Secondary Error Codes)",
+                subtitle: "طريقة استخراج الكود الرباعي عبر زر المزامنة (Sync) وزر إخراج القرص (Eject)، وفك شفرة أشهر الأكواد: 0001, 0002, 0003, 0020, 0102, 0110, 1022.",
+                safetyWarning: "قاعدة ذهبية في التشخيص: لا تبدأ أبداً بتسخين المعالج أو تغييره قبل قراءة الكود الثانوي (Secondary Error Code)! الكود يخبرك بدقة ما إذا كانت المشكلة في الطاقة، الرام، أو لحام المعالج.",
+                sections: [
+                    {
+                        title: "1. كيفية استخراج الكود الثانوي (4 أرقام)",
+                        icon: "🔢",
+                        symptoms: "ظهور اللمبة الحمراء (3 لمبات حمراء في Fat أو نقطة حمراء في منتصف Slim/E).",
+                        diagnosis: "أثناء وميض اللمبة الحمراء: اضغط باستمرار على زر Sync (مزامنة اليد) ثم اضغط على زر Eject (إخراج القرص) 4 مرات متتالية وسجّل عدد اللمبات الوامضة في كل مرة: 4 لمبات = 0، 1 لمبة = 1، 2 لمبة = 2، 3 لمبات = 3.",
+                        repair: "ادخل النتيجة في محاكي أكواد RROD داخل التبويب الثاني لهذا الدرس لتحديد العطل فوراً.",
+                        verification: "تأكد من تكرار الضغط 4 مرات ثم العودة للوضع الأصلي."
+                    },
+                    {
+                        title: "2. تصنيف الأكواد حسب الدائرة المسؤولة",
+                        icon: "📊",
+                        symptoms: "أكواد الطاقة (0001-0003)، أكواد الحرارة (0010-0013)، أكواد المعالج والرام (0020, 0102, 0110)، وأكواد الصورة (1022).",
+                        diagnosis: "0001: عطل PSU أو شورت 12V. 0002/0003: عطل دوائر V_CPU/V_GPU وموسفتاتها. 0102/0020: فقدان اتصال BGA تحت الـ GPU أو المعالج. 0110: عطل في شرائح الرام. 1022 (E74): عطل شريحة HANA أو خط eDRAM في الـ GPU.",
+                        repair: "إصلاح الدائرة المحددة بالكود بدلاً من التخمين العشوائي.",
+                        verification: "اختفاء الكود الثانوي وإقلاع الجهاز إلى الشاشة الرئيسية (Dashboard)."
+                    }
+                ],
+                dtcTable: [
+                    { code: "0001", meaning: "Power Supply Problem / 12V Short", cause: "تلف PSU أو قصر في خط 12V/مكثفات الطاقة" },
+                    { code: "0002 / 0003", meaning: "CPU / GPU Power Rail Failure", cause: "تلف موسفتات، ملفات، أو منظم جهد المعالج/الرسوميات" },
+                    { code: "0020 / 0021", meaning: "Cold Solder / Boot Error", cause: "تشقق لحامات BGA أسفل المعالج أو مشكلة في Southbridge" },
+                    { code: "0102", meaning: "Unknown Error (أشهر كود RROD)", cause: "فقدان اتصال BGA أسفل GPU/XCGPU أو شرائح الرام" },
+                    { code: "0110", meaning: "RAM Error", cause: "تلف شريحة رام أو تشقق لحاماتها السفلية" },
+                    { code: "1022 (E74)", meaning: "AV/HANA / GPU eDRAM Error", cause: "تلف شريحة HANA أو ضعف لحامات نواة الرسوميات eDRAM" }
+                ],
+                simType: "rrodDecoder",
+                flashcards: [
+                    { q: "كم يمثل الرقم 0 عند قراءة الكود الثانوي باللمبات الأربع؟", a: "تمثل 4 لمبات حمراء وامضة الرقم (0)." },
+                    { q: "ما معنى الكود الثانوي 0001؟", a: "مشكلة في مزود الطاقة (PSU) أو وجود قصر في خط 12V الرئيسي على اللوحة." },
+                    { q: "ما هو أشهر كود RROD مرتبط بفقدان اتصال لحامات BGA تحت الـ GPU أو الرام؟", a: "الكود 0102." },
+                    { q: "ما معنى الكود 1022 (رسالة الشاشة E74)؟", a: "خلل في شريحة الفيديو HANA أو تلف في توصيل الـ GPU/eDRAM." }
+                ],
+                quiz: [
+                    { q: "إذا أومضت اللمبات بالترتيب: 4 لمبات، 1 لمبة، 4 لمبات، 2 لمبة؛ فما هو الكود الثانوي؟", options: ["4142", "0102", "0001", "1022"], correct: 1, exp: "4 لمبات تمثل الرقم 0، وبالتالي التسلسل هو 0 - 1 - 0 - 2 أي 0102." },
+                    { q: "ما هي الأزرار المستخدمة لاستخراج الكود الثانوي في Xbox 360؟", options: ["تشغيل + سحب السلك", "Sync (مزامنة) + Eject (إخراج القرص)", "زر الباور 4 مرات", "توصيل يد USB"], correct: 1, exp: "الضغط المستمر على Sync ثم نقر Eject أربع مرات يظهر الكود الثانوي." },
+                    { q: "أي كود ثانوي يشير إلى مشكلة مباشرة في مزود الطاقة أو خط 12V؟", options: ["0001", "0102", "1022", "0110"], correct: 0, exp: "كود 0001 هو الكود الخاص بمشاكل الطاقة وخط 12V." },
+                    { q: "ما معنى الكود الثانوي 0110؟", options: ["عطل قارئ الأقراص", "عطل أو ضعف لحام في شرائح الذاكرة العشوائية (RAM)", "مشكلة في كابل الشبكة", "ارتفاع حرارة"], correct: 1, exp: "0110 يرتبط بأعطال شرائح الـ RAM أو مساراتها." },
+                    { q: "في أي إصدارات تظهر رسالة E74 المرتبطة بالكود 1022؟", options: ["جميع الأجهزة عند تلف شريحة HANA أو eDRAM بالـ GPU", "عند نفاد بطارية اليد", "عند تلف المروحة فقط", "عند إزالة القرص الصلب"], correct: 0, exp: "E74 / 1022 ترتبط بمسار الفيديو بين GPU وشريحة HANA." }
+                ]
+            },
+            {
+                id: 7,
+                part: 1,
+                title: "صيانة واستبدال المكثفات والموسفتات ومنظمات الجهد",
+                subtitle: "تشخيص المكثفات المنتفخة في جيل Fat، فحص ترانزستورات MOSFET بوضع الدايود، واستبدال منظمات الجهد الخطية والملفات.",
+                safetyWarning: "تنبيه: عند استبدال المكثفات الكيميائية (Electrolytic)، انتبه للقطبية (+/-) بدقة شديدة! تركيب المكثف معكوساً يسبب انفجاره فور توصيل الكهرباء.",
+                sections: [
+                    {
+                        title: "1. المكثفات المنتفخة ومنخفضة الجودة",
+                        icon: "🔋",
+                        symptoms: "تأخر في إقلاع الجهاز، انطفاء عشوائي، أو ظهور كود 0001 / 0002 / 0003.",
+                        diagnosis: "فحص بصري للسطح العلوي للمكثفات الكيميائية حول المعالج ودخل الـ 12V (هل هناك انتفاخ أو تسرب سائل بني؟). وفحص المكثفات السيراميكية بالملتيميتر للتأكد من عدم وجود قصر.",
+                        repair: "استبدال المكثف التالف بمكثف Low ESR بنفس السعة (µF) ونفس الجهد أو أعلى (مثلاً 6.3V أو 16V).",
+                        verification: "استقرار جهود التغذية وخلو الخط من التموج (Ripple)."
+                    },
+                    {
+                        title: "2. فحص واستبدال موسفتات القدرة (Power MOSFETs)",
+                        icon: "⚡",
+                        symptoms: "قصر صريح على خط 12V، وتحول لمبة المحول إلى اللون الأحمر فوراً.",
+                        diagnosis: "في وضع الدايود بالملتيميتر: قياس بين Drain و Source؛ القراءة السليمة 0.4V-0.65V في اتجاه واحد. القراءة 0.00V تعني قصراً داخلياً.",
+                        repair: "رفع الموسفت التالف باستخدام الهوت إير (380°C) مع تسخين سفلي إن أمكن، واستبداله بقطعة مطابقة في تحمل الجهد والتيار.",
+                        verification: "اختفاء القصر عن خط 12V وتشغيل الجهاز بثبات."
+                    }
+                ],
+                dtcTable: [
+                    { code: "Low ESR", meaning: "مكثفات ذات مقاومة داخلية منخفضة", cause: "ضرورية جداً لتنعيم تيار المعالج عالي التردد" },
+                    { code: "0.4V - 0.65V", meaning: "قراءة الدايود السليمة للموسفت", cause: "تثبت سلامة الوصلة الداخلية بين المصب والمصدر" },
+                    { code: "6.3V / 16V", meaning: "جهد تحمل المكثفات حول المعالج والـ 12V", cause: "يمكن الترقية لجهد أعلى ولكن لا يقل عن الأصلي" }
+                ],
+                simType: "mosfetTester",
+                flashcards: [
+                    { q: "ما هي العلامة البصرية الواضحة لتلف المكثفات الكيميائية حول معالج Xbox 360؟", a: "انتفاخ السطح العلوي للمكثف أو تسرب سائل إلكتروليتي بني اللون." },
+                    { q: "ما نوع المكثفات التي يجب استخدامها عند الاستبدال في دوائر الباور؟", a: "مكثفات Low ESR بنفس السعة (µF) ونفس الجهد أو أعلى." },
+                    { q: "ماذا تعني قراءة 0.00V مع صفارة بين Drain و Source لموسفت؟", a: "تلف الموسفت بحدوث قصر داخلي (Short Circuit)." }
+                ],
+                quiz: [
+                    { q: "أي من الأعراض التالية يسببها انتفاخ مكثفات دائرة تغذية المعالج؟", options: ["ظهور كود 0001 / 0002 وعدم استقرار التشغيل", "تعطل زر المزامنة فقط", "زيادة مساحة التخزين", "إضاءة الشاشة باللون الأخضر"], correct: 0, exp: "فشل تنعيم الجهد يؤدي لاضطراب تغذية المعالج وظهور أكواد الطاقة." },
+                    { q: "عند استبدال مكثف بقيمة 1500µF / 6.3V، أي بديل هو الأنسب؟", options: ["470µF / 6.3V", "1500µF / 10V Low ESR", "100µF / 50V", "مقاومة 10kΩ"], correct: 1, exp: "الحفاظ على نفس السعة مع جهد مساوٍ أو أعلى وخاصية Low ESR هو الخيار الصحيح." },
+                    { q: "ما هو الخطأ القاتل عند تركيب مكثف كيميائي جديد؟", options: ["تنظيف البوردة بالكحول", "عكس القطبية (+ مكان -)", "استخدام قصدير جيد", "التأكد من السعة"], correct: 1, exp: "عكس القطبية يؤدي لتلف وانفجار المكثف عند التوصيل." },
+                    { q: "ما هي الأداة الأفضل لرفع موسفت ملحوم بقاعدة معدنية عريضة؟", options: ["كاوية صغيرة 15W فقط", "محطة الهواء الساخن مع فلكس وتسخين متوازن", "مفك عادي", "مقص أظافر"], correct: 1, exp: "القاعدة المعدنية تمتص الحرارة وتحتاج هواء ساخناً مع تسخين كافٍ." },
+                    { q: "كيف تتأكد من نجاح استبدال الموسفت قبل تشغيل الجهاز بالكامل؟", options: ["لمسه بالإصبع", "إعادة قياس الممانعة بين 12V و GND والتأكد من زوال القصر", "إغلاق الهيكل بسرعة", "توصيل الإنترنت"], correct: 1, exp: "التأكد من اختفاء القصر بالملتيميتر يحمي القطعة الجديدة والمحول." }
+                ]
+            },
+            {
+                id: 8,
+                part: 1,
+                title: "صيانة منافذ HDMI و AV و USB وشرائح التحكم (HANA / KSB)",
+                subtitle: "تشخيص وإصلاح انعدام الصورة (No Video)، استبدال منفذ HDMI المتضرر، فحص فلاتر ESD، وأعطال شرائح HANA و Southbridge.",
+                safetyWarning: "تنبيه: عند استخدام الهوت إير لاستبدال منفذ HDMI، قم بحماية المكونات البلاستيكية المجاورة بشريط حراري (Kapton Tape) ولا تضغط على المنفذ أثناء التسخين حتى لا تقتلع الوسادات النحاسية الدقيقة (Pads).",
+                sections: [
+                    {
+                        title: "1. أعطال منفذ HDMI وفلاتر الحماية (ESD/EMI)",
+                        icon: "📺",
+                        symptoms: "الجهاز يعمل وتظهر اللمبات الخضراء وتدور الدائرة الترحيبية ولكن لا توجد صورة على التلفاز (No Signal).",
+                        diagnosis: "فحص بصري تحت المجهر للأسنان الداخلية لمنفذ HDMI (التأكد من عدم انحنائها للداخل). اختبار الجهاز عبر كابل AV إن وجد للتحقق من سلامة المعالج. فحص ممانعة خطوط البيانات ومكثفات/فلاتر ESD خلف المنفذ.",
+                        repair: "رفع المنفذ التالف بالتسخين المتوازن، تنظيف الثقوب بفتيل النحاس (Wick)، ولحام منفذ جديد مع تدعيم أرجل التثبيت الجانبية.",
+                        verification: "ظهور الصورة بدقة 1080p وثبات الكابل داخل المنفذ."
+                    },
+                    {
+                        title: "2. شرائح التحكم (HANA و KSB و Southbridge)",
+                        icon: "🧠",
+                        symptoms: "عدم تعرف الجهاز على منافذ USB، عدم استجابة يد التحكم السلكية، أو غياب الصورة نهائياً رغم سلامة المنفذ.",
+                        diagnosis: "في Xenon-Trinity: شريحة HANA تدير إشارة الفيديو. في Corona: شريحة KSB تجمع بين Southbridge و HANA. فحص تغذية الشريحة (3.3V و 1.2V) والتأكد من عدم ارتفاع حرارتها بشكل مفرط عند اللمس.",
+                        repair: "إذا كانت الشريحة تحترق أو قصرت خط 3.3V، يلزم استبدالها عبر محطة BGA Rework.",
+                        verification: "عودة عمل منافذ USB واستقرار الصورة والصوت."
+                    }
+                ],
+                dtcTable: [
+                    { code: "No Video", meaning: "إقلاع سليم بدون إشارة صورة", cause: "انحناء سنون HDMI أو تلف فلاتر ESD أو شريحة HANA/KSB" },
+                    { code: "Kapton Tape", meaning: "شريط عازل حراري أصفر", cause: "يحمي المكونات البلاستيكية المجاورة أثناء لحام HDMI" },
+                    { code: "USB Short", meaning: "انحناء أرجل منفذ USB للداخل وتلامسها", cause: "يسبب قصر خط 5V ويمنع الجهاز من التشغيل" }
+                ],
+                simType: "boardCompare",
+                flashcards: [
+                    { q: "كيف تتأكد أن سبب انعدام الصورة هو منفذ HDMI وليس المعالج؟", a: "بالتأكد من إقلاع الجهاز (لمبات الترحيب) وتجربة مخرج AV إن وجد أو فحص المنفذ تحت المجهر." },
+                    { q: "ما هو الاسم الشائع للشريط الأصفر المقاوم للحرارة المستخدم عند استبدال منفذ HDMI؟", a: "شريط الكابتون (Kapton Tape)." },
+                    { q: "ما هي الشريحة التي أصبحت تدير الصورة ومنافذ USB معاً في لوحات Corona؟", a: "شريحة KSB (الجسر الجنوبي المدمج)." }
+                ],
+                quiz: [
+                    { q: "ما هو أول فحص يجب فعله عند وصول جهاز يعمل بدون صورة (No Video)؟", options: ["عمل Reballing للمعالج", "فحص منفذ HDMI بصرياً تحت المجهر وتجربة كابل آخر/مخرج AV", "استبدال قارئ الأقراص", "قراءة الـ NAND"], correct: 1, exp: "دائماً ابدأ بالفحص البصري البسيط للكابل والمنفذ قبل التدخل في اللوحة." },
+                    { q: "ما سبب عدم تشغيل جهاز Xbox 360 أحياناً بعد انكسار القطعة البلاستيكية داخل منفذ USB؟", options: ["نفاد المساحة", "تلامس أرجل المنفذ المعدنية مما يسبب قصراً على خط 5V", "ضعف البطارية", "تحديث خاطئ"], correct: 1, exp: "تلامس الأسنان النحاسية للـ USB يقصر خط الـ 5V ويمنع البوردة من الإقلاع." },
+                    { q: "في أي إصدارات توجد شريحة HANA منفصلة عن الجسر الجنوبي؟", options: ["Corona V1-V6", "Zephyr, Falcon, Jasper, Trinity", "Winchester", "Xbox One"], correct: 1, exp: "شريحة HANA منفصلة في كل الإصدارات قبل Corona." },
+                    { q: "ما هو السبب الرئيسي لاحتراق شريحة HDMI/HANA في أجهزة الألعاب؟", options: ["كثرة اللعب", "التوصيل الساخن (Hot Plugging) لكابل HDMI أو صواعق كهربائية عبر التلفاز", "تنظيف الغبار", "استبدال المعجون"], correct: 1, exp: "فرق الجهد أثناء توصيل/فصل HDMI والجهازان يعملان يولد شرارة ساكنة تتلف المنفذ والشريحة." },
+                    { q: "عند إزالة منفذ HDMI تالف، ما هي الأداة الأفضل لتنظيف ثقوب التثبيت من القصدير القديم؟", options: ["إبرة خياطة", "فتيل سحب القصدير (Desoldering Wick) أو شفاط قصدير كهربائي", "ماء ساخن", "سلك شاحن"], correct: 1, exp: "فتيل النحاس مع الفلكس ينظف الثقوب بسلاسة دون اقتلاع المسارات." }
+                ]
+            },
+
+            // ================= القسم الثاني: الأعطال المتقدمة، اللوحات، والتعديل البرمجي (9-15) =================
+            {
+                id: 9,
+                part: 2,
+                title: "صيانة لوحات الإصدار الأول Fat (Xenon, Zephyr, Falcon, Jasper)",
+                subtitle: "الأعطال الشائعة للجيل الأول: اللمبة الحمراء الثلاثية (RROD 0102/0020)، مشاكل الـ GPU eDRAM، وإصلاح دوائر الطاقة القديمة.",
+                safetyWarning: "تنبيه هام: حيلة الـ Bolt Mod (استبدال X-Clamp بمسامير عادية وشدها بقوة) أو لف الجهاز بمنشفة (Towel Trick) هي طرق مدمرة تثني اللوحة الأم وتؤدي لموت المعالج نهائياً! لا تستخدمها أبداً.",
+                sections: [
+                    {
+                        title: "1. سبب انتشار RROD في لوحات Xenon و Zephyr و Falcon",
+                        icon: "🔥",
+                        symptoms: "ظهور 3 لمبات حمراء مع كود 0102 أو 0020 أو 1022 (E74).",
+                        diagnosis: "بسبب استخدام قصدير خالٍ من الرصاص هش (Lead-Free) وحرارة تشغيل مرتفعة (معمارية 90nm/80nm)، تتمدد شريحة السيليكون وتنكمش مما يسبب تشققاً في لحامات BGA أو في الطبقة الداخلية (Underfill) لنواة GPU.",
+                        repair: "الإصلاح الجذري الوحيد هو استبدال شريحة GPU أو إعادة كراتها (Reballing) بالرصاص 63/37 وتحديث نظام التبريد.",
+                        verification: "تشغيل الجهاز تحت ضغط لعدة ساعات مع مراقبة الحرارة."
+                    },
+                    {
+                        title: "2. تميز لوحة Jasper / Kronos وأعطالها النادرة",
+                        icon: "🏆",
+                        symptoms: "موثوقية عالية جداً، وتنحصر أعطالها غالباً في المكثفات الكيميائية أو قارئ الأقراص أو منفذ HDMI.",
+                        diagnosis: "فحص المكثفات بجوار المعالج وقياس جهود 12V و 5V و 3.3V.",
+                        repair: "استبدال المكثفات التالفة وتجديد المعجون الحراري يمنح الجهاز عمراً طويلاً جداً.",
+                        verification: "اجتياز اختبار الضغط دون تجاوز الحرارة 70°C."
+                    }
+                ],
+                dtcTable: [
+                    { code: "0102", meaning: "فقدان اتصال BGA تحت الـ GPU أو RAM", cause: "الحل الجذري هو Reballing وليس Bolt Mod" },
+                    { code: "1022 (E74)", meaning: "عطل خط eDRAM أو شريحة HANA", cause: "يتطلب فحص HANA أو استبدال شريحة الـ GPU" },
+                    { code: "Bolt Mod", meaning: "استبدال مشبك X-Clamp بمسامير شد", cause: "طريقة خاطئة تثني اللوحة الأم وتدمر المسارات" }
+                ],
+                simType: "rrodDecoder",
+                flashcards: [
+                    { q: "لماذا تُعد طريقة لف الجهاز بمنشفة (Towel Trick) أو شد المسامير (Bolt Mod) خطيرة؟", a: "لأنها تثني اللوحة الأم وتدمر المسارات النحاسية والطبقة الداخلية للمعالج، وتوفر إصلاحاً مؤقتاً لساعات فقط." },
+                    { q: "ما هو السبب الجذري لانتشار RROD في لوحات Xenon و Zephyr؟", a: "ارتفاع الحرارة الناتج عن معمارية 90nm واستخدام قصدير خالٍ من الرصاص هش." },
+                    { q: "ما هو الحل الهندسي الصحيح لعطل لحامات BGA تحت الـ GPU؟", a: "إعادة بناء الكرات (Reballing) بقصدير مخلوط بالرصاص أو استبدال الشريحة التالفة." }
+                ],
+                quiz: [
+                    { q: "ما هو السبب الرئيسي لكون لوحة Jasper أفضل بكثير من Xenon؟", options: ["لون البوردة", "معمارية تصنيع أصغر (65nm) وحرارة أقل بكثير", "وجود 4 منافذ HDMI", "حجم أكبر"], correct: 1, exp: "معمارية 65nm قللت استهلاك الطاقة والحرارة بشكل جذري في Jasper." },
+                    { q: "ما هي نتيجة تطبيق حيلة Bolt Mod على لوحة Xbox 360 Fat؟", options: ["تحسين جودة الصورة", "انحناء اللوحة الأم (PCB Warping) وتدميرها على المدى القصير", "إلغاء الحاجة للمعجون الحراري", "رفع سرعة المعالج"], correct: 1, exp: "الشد الزائد بالمسامير يثني البوردة ويفصل مسارات أخرى." },
+                    { q: "أي كود يظهر عادة عند تعطل شريحة eDRAM في GPU لوحة Falcon/Zephyr؟", options: ["0001", "1022 (E74)", "0003", "4040"], correct: 1, exp: "E74 / 1022 يرتبط مباشرة بمسار الفيديو وذاكرة eDRAM داخل GPU." },
+                    { q: "ما نوع القصدير الذي يفضله الفنيون عند عمل Reballing لإصلاح RROD؟", options: ["قصدير خالي من الرصاص", "قصدير مخلوط بالرصاص 63/37 (Leaded)", "سلك نحاس", "شريط لاصق"], correct: 1, exp: "القصدير المخلوط بالرصاص أكثر مرونة ومقاومة للإجهاد الحراري." },
+                    { q: "ماذا يجب فعله قبل إعادة لحام أي شريحة BGA في لوحات Fat؟", options: ["غسلها بالماء", "تجفيف الرطوبة من البوردة (Pre-baking) واستخدام فلكس مناسب", "ثنيها باليد", "توصيل 12V"], correct: 1, exp: "التسخين المسبق يمنع انتفاخ طبقات البوردة (Popcorning) أثناء عملية الـ BGA." }
+                ]
+            },
+            {
+                id: 10,
+                part: 2,
+                title: "صيانة لوحات الإصدار Slim (Trinity و Corona V1-V6)",
+                subtitle: "الأعطال الشهيرة لـ Slim: مشكلة المقاومات الصفرية (0 Ohm Resistors) في Corona، حساس الحرارة الوهمي، ومشكلة الـ Postfix.",
+                safetyWarning: "تنبيه شهير في لوحات Corona: عطل \"الحرارة المرتفعة الوهمية\" (Red Dot + Fast Fan) لا يعني دائماً جفاف المعجون الحراري! سببه غالباً تلف أو زيادة مقاومة المقاومات الصفرية (R4D3-R4D8).",
+                sections: [
+                    {
+                        title: "1. عطل المقاومات الصفرية (0 Ohm Resistors) في Corona",
+                        icon: "🌡️",
+                        symptoms: "بمجرد الضغط على زر التشغيل، تدور المروحة بأقصى سرعة (100%) ثم تومض لمبة حمراء وينطفئ الجهاز خلال ثانيتين!",
+                        diagnosis: "فحص مجموعة المقاومات الست المجاورة لشريحة XCGPU (R4D3, R4D4, R4D5, R4D6, R4D7, R4D8) باستخدام الملتيميتر في وضع الأوم. المقاومة السليمة تقرأ 0.0Ω - 1.5Ω. إذا قرأت قيمة عالية (مثل 50Ω أو ميجا أوم) فهي تالفة!",
+                        repair: "إزالة المقاومة التالفة ووضع مقاومة صفرية جديدة أو توصيل جسر قصدير/سلك نحاسي دقيق (Jumper) مكانها.",
+                        verification: "دوران المروحة بسرعة هادئة طبيعية وإقلاع الجهاز بالكامل."
+                    },
+                    {
+                        title: "2. لوحات Corona V3/V4/V5/V6 وإشارة POST_OUT المفقودة",
+                        icon: "📡",
+                        symptoms: "حاجة الفني لتوصيل إشارة POST عند عمل RGH واكتشاف غياب مساراتها على سطح البوردة.",
+                        diagnosis: "بدءاً من Corona V3، ألغت مايكروسوفت نقاط الـ POST النحاسية على البوردة مما جعل مسار الكرة السفلية للمعالج مخفياً.",
+                        repair: "استخدام أداة Postfix Adapter الدقيقة التي تتلامس مع كرة الـ POST الرابعة أسفل معالج XCGPU دون الحاجة لفكه.",
+                        verification: "قياس الممانعة على طرف المحول (~400-500 أوم على وضع الدايود)."
+                    }
+                ],
+                dtcTable: [
+                    { code: "R4D3 - R4D8", meaning: "مقاومات استشعار الحرارة الصفرية (0Ω)", cause: "ارتفاع قيمتها يسبب خطأ حرارة وهمياً وفوريّاً في Corona" },
+                    { code: "Postfix V1/V2", meaning: "محول قراءة إشارة POST أسفل XCGPU", cause: "ضروري في لوحات Corona V3 وما بعدها" },
+                    { code: "eMMC 4GB", meaning: "ذاكرة NAND مدمجة في V2/V4/V6", cause: "تلفها يسبب شاشة سوداء أو أخطاء تحديث مستمرة" }
+                ],
+                simType: "coronaResistor",
+                flashcards: [
+                    { q: "ما هو أشهر سبب لظهور لمبة حمراء مع دوران المروحة بأقصى سرعة فوراً في Xbox 360 Slim Corona؟", a: "تلف أو تغير قيمة المقاومات الصفرية الست (R4D3 - R4D8) الخاصة بقراءة حرارة المعالج." },
+                    { q: "كم يجب أن تكون قراءة المقاومات الصفرية (R4D3-R4D8) بالملتيميتر؟", a: "قريبة جداً من الصفر (0.0Ω إلى 1.5Ω)." },
+                    { q: "ما هي وظيفة قطعة Postfix Adapter في لوحات Corona V3/V4؟", a: "الوصول إلى كرة إشارة POST_OUT المخفية أسفل معالج XCGPU دون فكه." }
+                ],
+                quiz: [
+                    { q: "عند تشغيل لوحة Corona، دارت المروحة بأقصى سرعة لثانيتين ثم ظهر ضوء أحمر، أين تفحص أولاً؟", options: ["قارئ الأقراص", "المقاومات الصفرية R4D3 إلى R4D8 بجانب المعالج", "سلك الطاقة", "زر المزامنة"], correct: 1, exp: "هذه المقاومات مسؤولة عن نقل إشارة حرارية، وتلف إحداها يوهم النظام بارتفاع الحرارة فوراً." },
+                    { q: "ما هو الحل السريع والعملي عند اكتشاف مقاومة صفرية (R4D4) تالفة تقرأ 10kΩ؟", options: ["استبدال المعالج بالكامل", "استبدالها بمقاومة 0Ω جديدة أو عمل جسر قصدير (Bridge/Jumper)", "رمي اللوحة", "تحديث النظام"], correct: 1, exp: "بما أنها مقاومة 0 أوم (موصل)، يمكن استبدالها أو توصيل طرفيها مباشرة." },
+                    { q: "في أي إصدارات Corona تكون ذاكرة الـ NAND من نوع 4GB eMMC؟", options: ["V1 و V3 و V5", "V2 و V4 و V6", "جميع الإصدارات", "لا توجد"], correct: 1, exp: "النسخ ذات الأرقام الزوجية (V2/V4/V6) تأتي بذاكرة داخلية 4GB eMMC." },
+                    { q: "لماذا يحتاج الفني أداة Postfix Adapter في Corona V3؟", options: ["لتقوية الواي فاي", "لأن مايكروسوفت أزالت مسار POST_OUT السطحي وأخفته أسفل المعالج", "لزيادة الرام", "لتشغيل ألعاب PS3"], correct: 1, exp: "تلامس إبرة الـ Postfix كرة الـ BGA أسفل المعالج مباشرة." },
+                    { q: "ما القراءة الطبيعية لجهد المروحة أثناء التشغيل الهادئ في لوحة Trinity؟", options: ["حوالي 5V-7V PWM", "24V", "110V AC", "0V دائماً"], correct: 0, exp: "يتحكم النظام بسرعة المروحة حسب الحرارة عبر إشارة PWM." }
+                ]
+            },
+            {
+                id: 11,
+                part: 2,
+                title: "صيانة الإصدار E (Corona / Winchester) واختلافات التصميم",
+                subtitle: "الفروق الدقيقة في لوحات Xbox 360 E، إصلاح منفذ الصوت/الفيديو الجديد 3.5mm، والحذر عند التعامل مع معالج Winchester المكشوف.",
+                safetyWarning: "تنبيه شديد الحذر: معالج Winchester في Xbox 360 E لا يملك غطاءً معدنياً (IHS). عند تركيب المشتت الحراري، تأكد من وضعه بشكل مستوٍ تماماً؛ أي ميلان أو ضغط غير متوازن سيكسر حافة نواة السيليكون الهشة ويموت الجهاز نهائياً!",
+                sections: [
+                    {
+                        title: "1. منفذ الصوت والفيديو الجديد (3.5mm AV Jack)",
+                        icon: "🎧",
+                        symptoms: "توقف الصورة عبر AV أو عدم وجود صوت خارج من المنفذ التناظري.",
+                        diagnosis: "ألغت مايكروسوفت منفذ AV العريض واستبدلته بمقبس 3.5mm رباعي الأقطاب (TRRS). يتعرض المنفذ للتلف الميكانيكي بسهولة أو لانقطاع لحامات أرجله.",
+                        repair: "فحص الممانعة على أرجل المقبس وإعادة لحامها أو استبدال المقبس بالكامل.",
+                        verification: "اختبار الصوت والصورة بكابل 3.5mm أصلي."
+                    },
+                    {
+                        title: "2. التمييز بين لوحة Corona و Winchester داخل إصدار E",
+                        icon: "🔎",
+                        symptoms: "عدم معرفة ما إذا كان الجهاز يقبل تعديل RGH أو يتطلب صيانة خاصة.",
+                        diagnosis: "انظر لتاريخ الصنع خلف الجهاز: الأجهزة المصنعة قبل أغسطس 2014 غالباً Corona، وبعدها Winchester. كما يمكن فحص شريحة الرام أو وجود/غياب الغطاء المعدني للمعالج.",
+                        repair: "معاملة نواة Winchester المكشوفة بلطف بالغ عند التنظيف ووضع المعجون.",
+                        verification: "إقلاع الجهاز بصوت هادئ ودون أي تلف في حواف النواة."
+                    }
+                ],
+                dtcTable: [
+                    { code: "TRRS 3.5mm", meaning: "مقبس الصوت والفيديو التناظري الجديد", cause: "يتحمل الأعطال الميكانيكية وكسر اللحامات" },
+                    { code: "No IHS", meaning: "غياب الغطاء المعدني عن نواة XCGPU", cause: "حذر شديد عند فك وتركيب المشتت في Winchester" },
+                    { code: "Winchester", meaning: "آخر لوحة أم أنتجت لجهاز Xbox 360", cause: "معالج محصن ولا يدعم RGH" }
+                ],
+                simType: "boardCompare",
+                flashcards: [
+                    { q: "ما هو المنفذ الذي استبدل منفذ AV التقليدي العريض في جهاز Xbox 360 E؟", a: "منفذ 3.5mm رباعي الأقطاب (TRRS AV Jack)." },
+                    { q: "ما هي أكبر خطورة ميكانيكية عند تنظيف وتركيب مشتت معالج Winchester؟", a: "كسر حواف نواة السيليكون المكشوفة بسبب عدم وجود غطاء معدني واقٍ (IHS)." },
+                    { q: "هل تدعم لوحة Winchester تعديل RGH؟", a: "لا، لوحة Winchester محصنة ضد جميع ثغرات RGH." }
+                ],
+                quiz: [
+                    { q: "كيف تميز جهاز Xbox 360 E خارجياً عن إصدار Slim؟", options: ["تصميم مربع يشبه Xbox One، زر تشغيل دائري ميكانيكي، ومنفذ AV دائري 3.5mm", "وجود 3 لمبات حمراء كبيرة", "لون أخضر كامل", "لا يوجد فرق"], correct: 0, exp: "إصدار E يتميز بالتصميم الصندوقي والزر الميكانيكي ومقبس 3.5mm." },
+                    { q: "ما هو الإجراء الضروري عند تركيب مشتت الحرارة على معالج Winchester؟", options: ["ضربه برفق", "تثبيته بشكل أفقي مستوٍ ومتوازن تماماً لعدم كسر النواة المكشوفة", "عدم وضع معجون", "استخدام مسامير طويلة"], correct: 1, exp: "أي ضغط مائل يكسر شريحة السيليكون المكشوفة فوراً." },
+                    { q: "متى بدأت مايكروسوفت تقريباً بإنتاج لوحات Winchester في Xbox 360 E؟", options: ["عام 2005", "عام 2010", "منتصف/أواخر عام 2014", "عام 2022"], correct: 2, exp: "بدأت لوحات Winchester بالظهور في منتصف عام 2014 تقريباً." },
+                    { q: "كم يبلغ عدد منافذ USB في إصدار Xbox 360 E؟", options: ["5 منافذ", "4 منافذ (2 أمام و 2 خلف)", "منفذ واحد", "8 منافذ"], correct: 1, exp: "يحتوي E على 4 منافذ USB فقط (مقارنة بـ 5 في Slim)." },
+                    { q: "إذا لم يعمل الصوت عبر منفذ 3.5mm في إصدار E، ماذا تفحص؟", options: ["المروحة", "لحامات مقبس 3.5mm والتأكد من استخدام كابل متوافق", "الـ NAND", "قارئ الأقراص"], correct: 1, exp: "فصل أو ضعف لحامات المقبس هو السبب الأكثر شيوعاً." }
+                ]
+            },
+            {
+                id: 12,
+                part: 2,
+                title: "تقنيات إعادة اللحام وإعادة الكرات (Reflow vs Reballing)",
+                subtitle: "الفرق الهندسي بين الـ Reflow والـ Reballing، تجهيز ملف الحرارة (Thermal Profile)، واستخدام شابلونات (Stencils) و كرات القصدير.",
+                safetyWarning: "تحذير: لا تحاول عمل Reballing باستخدام مدفأة أو هوت إير يدوي فقط بدون مسخن سفلي (Preheater)! التسخين غير المتوازن يحرق المعالج ويثني اللوحة الأم بشكل دائم.",
+                sections: [
+                    {
+                        title: "1. الفرق بين الـ Reflow والـ Reballing",
+                        icon: "⚖️",
+                        symptoms: "فقدان اتصال نقاط الـ BGA تحت شريحة GPU أو XCGPU أو HANA (أكواد 0102/0020).",
+                        diagnosis: "Reflow: إعادة صهر القصدير القديم نفسه مع الفلكس (حل مؤقت لأن القصدير الخالي من الرصاص يبقى هشاً). Reballing: رفع الشريحة بالكامل، تنظيفها وتنظيف البوردة، وضع كرات قصدير جديدة مخلوطة بالرصاص (63/37) ثم إعادة تركيبها (حل جذري احترافي).",
+                        repair: "استخدام محطة BGA Rework Station ذات تسخين سفلي وعلوي متحكم به بالحاسوب.",
+                        verification: "اختبار الضغط الحراري لساعات دون عودة العطل."
+                    },
+                    {
+                        title: "2. خطوات الـ Reballing الصحيحة",
+                        icon: "🛠️",
+                        symptoms: "الحاجة لإعادة تركيب معالج أو شريحة KSB/GPU.",
+                        diagnosis: "1) تجفيف الرطوبة (Pre-baking). 2) التسخين حسب Profile (وصول لنقطة الذوبان ~225°C للقصدير الخالي من الرصاص). 3) تنظيف الوسادات بفتيل النحاس. 4) استخدام Stencil مناسب لنوع الشريحة مع كرات 0.6mm أو 0.55mm. 5) إعادة اللحام على البوردة (~183°C-215°C).",
+                        repair: "الحرص على استخدام فلكس أصلي عالي الجودة مثل Amtech NC-559.",
+                        verification: "تطابق علامة Pin 1 واستقرار عمل الجهاز."
+                    }
+                ],
+                dtcTable: [
+                    { code: "217°C - 225°C", meaning: "نقطة انصهار القصدير الخالي من الرصاص", cause: "درجة الفك الأصلية لمعالجات Xbox 360" },
+                    { code: "183°C", meaning: "نقطة انصهار قصدير 63/37 بالرصاص", cause: "أكثر أماناً ومرونة عند إعادة اللحام" },
+                    { code: "Pre-baking", meaning: "تجفيف الرطوبة من البوردة (100°C-120°C)", cause: "يمنع انتفاخ البوردة وتقشرها (Popcorning)" }
+                ],
+                simType: "rrodDecoder",
+                flashcards: [
+                    { q: "ما هو الفرق الجوهري بين Reflow و Reballing؟", a: "Reflow يصهر القصدير القديم نفسه (مؤقت)، بينما Reballing يستبدل القصدير بكرات جديدة مخلوطة بالرصاص (حل جذري)." },
+                    { q: "لماذا يتم تجفيف اللوحة الأم (Pre-baking) قبل عمل Reballing؟", a: "لإخراج الرطوبة المخزنة داخل طبقات الفايبر جلاس ومنع انتفاخ اللوحة أو تقشرها." },
+                    { q: "ما هي نقطة انصهار قصدير الرصاص 63/37 المستخدم في الـ Reballing؟", a: "183 درجة مئوية." }
+                ],
+                quiz: [
+                    { q: "أي من التقنيتين تعد الحل الهندسي الدائم والاحترافي لعطل لحامات BGA؟", options: ["Towel Trick", "Reflow سريع", "Reballing بكرات رصاص 63/37", "استخدام مسدس حرارة يدوي"], correct: 2, exp: "الـ Reballing يزيل الأكسدة والقصدير الهش ويستبدله بكرات مرنة جديدة." },
+                    { q: "ما سبب ظهور فقاعات أو انتفاخات على سطح لوحة Xbox 360 أثناء التسخين؟", options: ["نوع الفلكس", "وجود رطوبة داخل البوردة وعدم تجفيفها (Popcorning)", "سرعة المروحة", "لون القصدير"], correct: 1, exp: "تتبخر الرطوبة بسرعة عند الحرارة العالية فتسبب انتفاخ الطبقات." },
+                    { q: "ما هي الأداة المثقوبة التي تُستخدم لرص كرات القصدير الجديدة تحت المعالج؟", options: ["Stencil (شابلونة)", "Spudger", "Kapton Tape", "Jumper Wire"], correct: 0, exp: "الشابلونة (Stencil) تحاذي الكرات بدقة فوق وسادات الشريحة." },
+                    { q: "ماذا يجب فعله قبل تنظيف وسادات المعالج بفتيل النحاس (Wick)؟", options: ["غسله بالماء", "وضع كمية مناسبة من الفلكس وخفض درجة الكاوية للحد الآمن", "كشطه بسكين", "تركه يبرد"], correct: 1, exp: "الفلكس يمنع التصاق الفتيل واقتلاع الوسادات النحاسية." },
+                    { q: "أين تكمن نقطة الخطورة الكبرى أثناء رفع المعالج عن البوردة؟", options: ["الضغط على الشريحة أو سحبها قبل ذوبان جميع الكرات تماماً مما يقتلع الوسادات", "استخدام كحول IPA", "التقاط صورة", "وضع علامة"], correct: 0, exp: "محاولة رفع الشريحة ولو بنصف ثانية مبكرة تقتلع النحاس من البوردة." }
+                ]
+            },
+            {
+                id: 13,
+                part: 2,
+                title: "قراءة وكتابة ذاكرة NAND واستخراج مفتاح CPU Key",
+                subtitle: "بنية ذاكرة NAND (16MB و 4GB eMMC)، التعامل مع القطاعات التالفة (Bad Blocks)، وحل مشاكل الشاشة السوداء والنظام المعطوب.",
+                safetyWarning: "قاعدة ذهبية لا تُكسر: لا تقم أبداً بكتابة أي ملف NAND جديد أو معدّل قبل سحب قراءتين متطابقتين تماماً (2 Matching Dumps) وحفظهما في مكان آمن على حاسوبك!",
+                sections: [
+                    {
+                        title: "1. أنواع ذاكرة الـ NAND وطرق قراءتها",
+                        icon: "💾",
+                        symptoms: "توقف الجهاز على شاشة سوداء بعد تحديث فاشل، أو خطأ E79/E71.",
+                        diagnosis: "توجد ذواكر SPI بحجم 16MB (في أغلب اللوحات)، وذاكرة 256/512MB (في Jasper)، وذاكرة eMMC بحجم 4GB (في Corona V2/V4/V6). تتم القراءة عبر لحام أسلاك المبرمجة (PicoFlasher / JR-Programmer) على نقاط SPI/SD المخصصة على اللوحة.",
+                        repair: "سحب نسختين والتأكد من تطابقهما عبر برنامج J-Runner with Extras.",
+                        verification: "ظهور رسالة (Nands are the same) في J-Runner."
+                    },
+                    {
+                        title: "2. أهمية مفتاح المعالج (CPU Key) وإصلاح الـ NAND التالف",
+                        icon: "🔑",
+                        symptoms: "تلف ذاكرة الـ NAND بالكامل وفقدان النسخة الاحتياطية.",
+                        diagnosis: "مفتاح CPU Key هو مفتاح فريد بطول 128-bit محفور داخل معالج الجهاز ولا يمكن تغييره. بدون هذا المفتاح، لا يمكن فك تشفير الـ NAND أو بناء نظام جديد.",
+                        repair: "يتم استخراجه عبر تشغيل Xell Reloaded، ثم إعادة بناء ملف Retail/RGH سليم (Donor NAND) باستخدام برنامج J-Runner مع حقن الـ CPU Key وبيانات KV الخاصة بالجهاز.",
+                        verification: "إقلاع الجهاز بالكامل إلى واجهة Xbox 360 الرئيسية."
+                    }
+                ],
+                dtcTable: [
+                    { code: "CPU Key", meaning: "مفتاح فريد لكل معالج بطول 32 خانة Hex", cause: "ضروري لبناء ملف NAND وفك تشفير مفتاح قارئ الأقراص" },
+                    { code: "Bad Blocks", meaning: "قطاعات تالفة مصنعياً في الـ NAND", cause: "يعالجها برنامج J-Runner تلقائياً (Remapping)" },
+                    { code: "E71 / E79", meaning: "أخطاء في ملفات النظام أو الـ Dashboard", cause: "تحدث عند تلف الـ NAND أو انقطاع التحديث" }
+                ],
+                simType: "flashEeprom",
+                flashcards: [
+                    { q: "ما هو الشرط الإلزامي قبل كتابة أي ملف على ذاكرة NAND؟", a: "سحب نسختين احتياطيتين متطابقتين تماماً (2 Matching Dumps) والتحقق منهما عبر J-Runner." },
+                    { q: "ما هو البرنامج القياسي عالمياً للتعامل مع ملفات NAND وبنائها؟", a: "برنامج J-Runner with Extras." },
+                    { q: "ما اسم الواجهة الزرقاء التي يُستخرج منها مفتاح CPU Key؟", a: "واجهة Xell Reloaded." }
+                ],
+                quiz: [
+                    { q: "كم عدد النسخ المتطابقة التي يجب سحبها من الـ NAND قبل البدء بأي تعديل؟", options: ["نسخة واحدة غير مفحوصة", "نسختان متطابقتان على الأقل (Matching Dumps)", "لا داعي للسحب", "10 نسخ"], correct: 1, exp: "التأكد من تطابق نسختين يضمن عدم وجود أخطاء لحام أو تشويش في القراءة." },
+                    { q: "ما هي الميزة التي تفصل شريحة 4GB eMMC في Corona V2/V4 عن 16MB SPI؟", options: ["تُقرأ عبر بروتوكول SD Card Adapter وليس SPI العادي", "تعمل لاسلكياً", "تقع داخل المروحة", "لا تحتوي على بيانات"], correct: 0, exp: "ذاكرة 4GB eMMC تستخدم قراءة SD Card مع قفل الكريستالة (Crystal Grounding)." },
+                    { q: "ماذا يعني ظهور رسالة (Bad Block Remapped) في برنامج J-Runner؟", options: ["المبرمجة تالفة", "وجود قطاع تالف طبيعياً قام البرنامج بإعادة توجيه بياناته تلقائياً", "المعالج محترق", "انقطاع الكهرباء"], correct: 1, exp: "القطاعات التالفة القليلة طبيعية في ذواكر NAND ويقوم البرنامج بمعالجتها بأمان." },
+                    { q: "هل يمكن استبدال لوحة Xbox 360 NAND بملف NAND مسحوب من جهاز آخر دون معرفة CPU Key؟", options: ["نعم دائماً", "لا، يجب معرفة CPU Key للجهاز المستهدف لبناء نظام مشفر يخصه", "فقط إذا كان اللون أبيض", "نعم بدون برامج"], correct: 1, exp: "كل ملف NAND مشفر بمفتاح الـ CPU Key الخاص بالمعالج." },
+                    { q: "ماذا يجب فعله بالكريستالة في لوحة Corona 4GB أثناء قراءة الـ eMMC؟", options: ["تكسيرها", "تأريضها بالأرضي (Short Crystal to GND) لتعطيل SMC مؤقتاً", "تسخينها لـ 400°C", "لا شيء"], correct: 1, exp: "تأريض الكريستالة يوقف عمل وحدة SMC أثناء قراءة ذاكرة الـ eMMC." }
+                ]
+            },
+            {
+                id: 14,
+                part: 2,
+                title: "صيانة قارئ الأقراص (DVD Drive) واستبدال العدسة",
+                subtitle: "الأنواع الأربعة: Lite-On, BenQ, Samsung, Hitachi، أعطال فتح الدرج، استبدال العدسة (Laser)، ومفتاح DVD Key.",
+                safetyWarning: "تنبيه هام جداً: لا يمكنك استبدال قارئ أقراص Xbox 360 بآخر مستعمل مباشرة! كل قارئ يحتوي على مفتاح تشفير (DVD Key) مطابق للوحة الأم، وبدونه سيعمل الجهاز كمشغل فيديو فقط ولن يقرأ الألعاب.",
+                sections: [
+                    {
+                        title: "1. أعطال عدم فتح الدرج (Tray Stuck / Open Tray)",
+                        icon: "💿",
+                        symptoms: "سماع صوت المحرك دون خروج الدرج، أو ظهور رسالة (Open Tray) بعد وضع القرص.",
+                        diagnosis: "عدم فتح الدرج سببه تمدد سير المطاط (Drive Belt) أو تراكم الغبار. رسالة Open Tray سببها ضعف الليزر أو تلف عدسة القراءة (Laser Pickup).",
+                        repair: "استبدال سير المطاط وتنظيف التروس وتشحيمها، أو استبدال العدسة (تأكد من إزالة لحام الحماية المضاد للكهرباء الساكنة Anti-Static Solder Blob من العدسة الجديدة!).",
+                        verification: "سلاسة فتح الدرج وسرعة قراءة الأقراص."
+                    },
+                    {
+                        title: "2. استبدال بوردة القارئ ونقل مفتاح DVD Key",
+                        icon: "🔐",
+                        symptoms: "تلف كامل في بوردة القارئ أو حرقها بتوصيل كابل الطاقة مقلوباً!",
+                        diagnosis: "عند تركيب كابل طاقة القارئ مقلوباً تحترق الدائرة فوراً. لتبديل القارئ، يجب نقل الـ PCB القديم إن كان سليماً، أو قراءة الـ DVD Key من الـ NAND (عبر RGH/J-Runner) وكتابته في قارئ بديل متوافق.",
+                        repair: "تثبيت الفيرموير الصحيح (LT+ 3.0 أو Stock) مطابقاً لمفتاح DVD Key.",
+                        verification: "تشغيل لعبة أصلية بنجاح من القارئ."
+                    }
+                ],
+                dtcTable: [
+                    { code: "Anti-Static Blob", meaning: "نقطة قصدير حماية على العدسة الجديدة", cause: "يجب إزالتها بالكاوية قبل التشغيل وإلا لن تضيء العدسة!" },
+                    { code: "DVD Key", meaning: "مفتاح التشفير الرابط بين اللوحة والقارئ", cause: "بدونه تظهر رسالة Play DVD عند وضع الألعاب" },
+                    { code: "Open Tray", meaning: "عدم تعرف العدسة على القرص", cause: "ضعف الليزر أو اتساخ العدسة أو خلل في محرك دوران القرص" }
+                ],
+                simType: "boardCompare",
+                flashcards: [
+                    { q: "ما هو الإجراء الإلزامي على العدسة الجديدة لـ Xbox 360 قبل تركيبها؟", a: "إزالة نقطة لحام الحماية من الكهرباء الساكنة (Anti-Static Solder Blob)." },
+                    { q: "ماذا يحدث إذا بدلت قارئ أقراص Xbox 360 بآخر دون نقل مفتاح DVD Key؟", a: "لن يقرأ الجهاز أي ألعاب وستظهر رسالة Play DVD فقط." },
+                    { q: "ما هو السبب الأكثر شيوعاً لعدم فتح درج القارئ رغم سماع صوت الموتور؟", a: "تمدد أو جفاف سير المطاط (Drive Belt)." }
+                ],
+                quiz: [
+                    { q: "لماذا لم تعمل العدسة الجديدة بعد تركيبها مباشرة في قارئ Lite-On؟", options: ["عدم إزالة نقطة لحام الحماية (Anti-Static Blob)", "الجهاز يحتاج إنترنت", "المعالج تالف", "المروحة معكوسة"], correct: 0, exp: "العدسات الجديدة تأتي مقفلة بقصدير لحمايتها أثناء الشحن ويجب إزالته." },
+                    { q: "ما هي نتيجة تركيب كابل طاقة قارئ الأقراص بشكل مقلوب؟", options: ["تسرع القراءة", "احتراق فوري في بوردة القارئ أو الجسر الجنوبي باللوحة الأم", "لا يحدث شيء", "يتحدث النظام"], correct: 1, exp: "عكس كابل الطاقة يوصل 12V مكان 5V ويدمر الشريحة فوراً." },
+                    { q: "ما هي أشهر شركة مصنعة لقارئات أقراص Xbox 360 Slim؟", options: ["Sony", "Lite-On (DG-16D4S / DG-16D5S) و Hitachi", "Apple", "HP"], correct: 1, exp: "أغلب أجهزة Slim تأتي بقارئات Lite-On DG-16D4S أو D5S." },
+                    { q: "ما هو العطل الذي تظهر معه رسالة (Open Tray) بعد إغلاق الدرج؟", options: ["ضعف أو تلف عدسة الليزر (Laser)", "انقطاع الكهرباء", "تلف سلك HDMI", "نقص مساحة"], correct: 0, exp: "العدسة غير قادرة على قراءة القرص فتفترض أن الدرج فارغ." },
+                    { q: "ما هو المفتاح الذي يربط قارئ الأقراص باللوحة الأم أمنياً؟", options: ["Wi-Fi Key", "DVD Key", "Windows Key", "Serial Key"], correct: 1, exp: "يجب تطابق الـ DVD Key بين القارئ والـ NAND لقراءة الألعاب." }
+                ]
+            },
+            {
+                id: 15,
+                part: 2,
+                title: "الصيانة الوقائية، تعديل سرعة المراوح، واختبارات الضغط",
+                subtitle: "بروتوكول التسليم الاحترافي: تنظيف مسارات الهواء، تعديل منحنى المراوح (Fan Speed Target)، واختبار الضغط الحراري (Stress Testing).",
+                safetyWarning: "تنبيه: تجنب رفع سرعة المروحة إلى 100% بشكل دائم لأن ذلك يسبب إزعاجاً وتآكلاً مبكراً لمحمل المروحة (Bearing). القيمة المثالية لضبط الحرارة المستهدفة في DashLaunch/SMC هي 65°C - 70°C.",
+                sections: [
+                    {
+                        title: "1. تعديل سرعة المراوح للحماية من الحرارة (RGH / SMC)",
+                        icon: "❄️",
+                        symptoms: "سخونة الجهاز عند تشغيل الألعاب الثقيلة في فصل الصيف.",
+                        diagnosis: "نظام مايكروسوفت الافتراضي يسمح بارتفاع الحرارة حتى 80°C+ للحفاظ على هدوء الصوت، مما يقلل عمر اللحامات.",
+                        repair: "في أجهزة RGH، يتم ضبط الحرارة المستهدفة (Target Temp) عبر DashLaunch أو إعدادات SMC عند 65°C - 68°C للحفاظ على برودة المعالج وعمر المروحة.",
+                        verification: "استقرار الحرارة بين 62°C و 68°C أثناء اللعب."
+                    },
+                    {
+                        title: "2. بروتوكول اختبارات الضغط قبل تسليم الجهاز (Stress Testing)",
+                        icon: "✅",
+                        symptoms: "عودة العميل بعد يومين بنفس العطل بسبب عدم اختبار الجهاز جيداً.",
+                        diagnosis: "قبل التسليم: 1) تشغيل لعبة ثقيلة (مثل GTA V) لمدة 45-60 دقيقة متواصلة. 2) التأكد من عمل جميع منافذ USB و HDMI و AV. 3) اختبار الاتصال بالشبكة ومزامنة يد التحكم اللاسلكية. 4) اختبار فتح الدرج وقراءة الألعاب.",
+                        repair: "توثيق درجات الحرارة القصوى للمعالج والذاكرة والتأكد من عدم وجود أي انقطاع أو تجميد (Freeze).",
+                        verification: "اجتياز جميع بنود الفحص الـ 4 بنجاح تام."
+                    }
+                ],
+                dtcTable: [
+                    { code: "65°C - 70°C", meaning: "درجة الحرارة المثالية المستهدفة للمعالج", cause: "تطيل عمر لحامات BGA وتمنع الـ RROD مستقبلاً" },
+                    { code: "80°C - 85°C", meaning: "الإعداد المصنعي الافتراضي الحار", cause: "يرفع خطر تشقق اللحامات مع مرور السنوات" },
+                    { code: "60 Minutes", meaning: "المدة الموصى بها لاختبار الضغط", cause: "تضمن استقرار الجهاز حرارياً وبرمجياً قبل التسليم" }
+                ],
+                simType: "rrodDecoder",
+                flashcards: [
+                    { q: "ما هي درجة الحرارة المستهدفة المثالية لضبط مراوح Xbox 360؟", a: "بين 65°C و 70°C لتحقيق توازن بين التبريد الممتاز وهدوء الصوت." },
+                    { q: "كم مدة اختبار الضغط الموصى بها قبل تسليم جهاز تم إصلاحه للعميل؟", a: "من 45 إلى 60 دقيقة متواصلة على لعبة ثقيلة." },
+                    { q: "لماذا لا يُنصح بترك المروحة تعمل بسرعة 100% بشكل دائم؟", a: "لأنها تسبب ضجيجاً عالياً وتسرّع تآكل محمل المروحة (Bearing) وتسحب غباراً أكثر." }
+                ],
+                quiz: [
+                    { q: "ما هي درجة الحرارة المثالية التي يُنصح بتثبيت معالج Xbox 360 عندها أثناء اللعب؟", options: ["95°C", "65°C إلى 70°C", "110°C", "10°C"], correct: 1, exp: "العمل حول 65-70°C يطيل عمر المعالج واللحامات بشكل كبير." },
+                    { q: "أي برنامج يُستخدم في أجهزة RGH لضبط سرعة المروحة تلقائياً حسب الحرارة؟", options: ["Photoshop", "DashLaunch", "Excel", "VLC"], correct: 1, exp: "أداة DashLaunch تتيح ضبط Target Temp للمعالج والرسوميات." },
+                    { q: "ما هي أفضل نصيحة وقائية تقدمها للعميل بعد صيانة جهاز Xbox 360؟", options: ["وضعه داخل خزانة مغلقة", "وضعه في مكان جيد التهوية وتنظيفه من الغبار وتغيير المعجون كل سنتين", "تغطيته بقطعة قماش", "تشغيله بدون مروحة"], correct: 1, exp: "التهوية الجيدة هي خط الدفاع الأول ضد الحرارة وأعطال RROD." },
+                    { q: "أي من الاختبارات التالية يجب تنفيذه قبل تسليم الجهاز للعميل؟", options: ["اختبار الضغط لمدة ساعة، فحص USB و HDMI و قارئ الأقراص والواي فاي", "تسليمه فوراً دون تجربة", "فحص السلك فقط", "لا داعي للاختبار"], correct: 0, exp: "الفحص الشامل يمنع رجوع الجهاز ويضمن رضا العميل." },
+                    { q: "ما هو السبب الرئيسي لارتفاع الحرارة المفاجئ بعد الصيانة رغم وضع معجون جديد؟", options: ["عدم تثبيت مشبك X-Clamp بشكل متوازن أو نسيان توصيل كابل المروحة", "لون الهيكل", "نوع اللعبة", "بطارية اليد"], correct: 0, exp: "عدم ملامسة المشتت للمعالج جيداً أو فصل كابل المروحة يرفع الحرارة خلال ثوانٍ." }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // إدارة الحالة (State Management & LocalStorage)
+        // ==========================================
+        const STORAGE_KEY = 'haitham_xbox360_academy_v1';
+        let appState = {
+            currentLessonId: 1,
+            activeTab: 'summary',
+            completedLessons: [],
+            quizScores: {},
+            studentName: '',
+            darkMode: false
+        };
+
+        let deferredInstallPrompt = null;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const btn = document.getElementById('install-app-btn');
+            if (btn) btn.classList.add('ring-2', 'ring-emerald-500/40');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            showToast('✅ تم تثبيت التطبيق بنجاح على جهازك!');
+        });
+
+        async function shareApp() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            const shareData = {
+                title: 'أكاديمية المعرفة لصيانة أجهزة Xbox 360',
+                text: `تعرف على "${lesson.title}" ضمن أكاديمية المعرفة لصيانة أجهزة Xbox 360.`,
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                    showToast('📤 تمت مشاركة التطبيق بنجاح');
+                    return;
+                } catch (err) {
+                    if (err.name === 'AbortError') return;
+                }
+            }
+
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                showToast('🔗 تم نسخ رابط التطبيق إلى الحافظة لمشاركته');
+            } catch (e) {
+                showToast('انسخ الرابط من شريط العنوان لمشاركة التطبيق');
+            }
+        }
+
+        async function installApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choiceResult = await deferredInstallPrompt.userChoice;
+                if (choiceResult.outcome === 'accepted') {
+                    showToast('⏳ جاري تثبيت التطبيق...');
+                } else {
+                    showToast('تم إلغاء عملية التثبيت');
+                }
+                deferredInstallPrompt = null;
+                return;
+            }
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+            if (isStandalone) {
+                showToast('✅ التطبيق مثبت ويعمل بالفعل في وضع التطبيق المستقل');
+            } else {
+                showToast('💡 لتثبيت التطبيق: افتح قائمة المتصفح واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"');
+            }
+        }
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    appState = { ...appState, ...JSON.parse(saved) };
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    appState.darkMode = true;
+                }
+            } catch (e) { console.error(e); }
+            applyTheme();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) { console.error(e); }
+            updateProgressUI();
+        }
+
+        function applyTheme() {
+            if (appState.darkMode) document.documentElement.classList.add('dark');
+            else document.documentElement.classList.remove('dark');
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        // ==========================================
+        // بناء القائمة الجانبية وتحديث التقدم
+        // ==========================================
+        function renderSidebar() {
+            const nav1 = document.getElementById('nav-part-1');
+            const nav2 = document.getElementById('nav-part-2');
+            nav1.innerHTML = '';
+            nav2.innerHTML = '';
+
+            lessonsData.forEach(lesson => {
+                const isActive = lesson.id === appState.currentLessonId;
+                const isCompleted = appState.completedLessons.includes(lesson.id);
+                const btn = document.createElement('button');
+                btn.onclick = () => {
+                    appState.currentLessonId = lesson.id;
+                    appState.activeTab = 'summary';
+                    saveState();
+                    renderSidebar();
+                    renderLesson();
+                    closeMobileSidebar();
+                };
+
+                btn.className = `w-full text-right p-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between gap-2 transition ${
+                    isActive
+                        ? 'bg-brand-600 text-white shadow-md shadow-brand-600/20'
+                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`;
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${
+                            isActive
+                                ? 'bg-white/20 text-white'
+                                : isCompleted
+                                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300'
+                                    : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                        }">${lesson.id}</span>
+                        <span class="truncate">${lesson.title}</span>
+                    </div>
+                    ${isCompleted ? `<span class="text-xs shrink-0 ${isActive ? 'text-white' : 'text-emerald-500'}">✓</span>` : ''}
+                `;
+
+                if (lesson.part === 1) nav1.appendChild(btn);
+                else nav2.appendChild(btn);
+            });
+        }
+
+        function updateProgressUI() {
+            const total = lessonsData.length;
+            const done = appState.completedLessons.length;
+            const pct = Math.round((done / total) * 100);
+            document.getElementById('progress-text').textContent = `${pct}% (${done}/${total})`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        // ==========================================
+        // عرض محتوى الدرس والتبويبات
+        // ==========================================
+        function renderLesson() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            const isCompleted = appState.completedLessons.includes(lesson.id);
+
+            document.getElementById('lesson-badge').textContent = `الدرس ${lesson.id} من ${lessonsData.length}`;
+            document.getElementById('lesson-part-badge').textContent = lesson.part === 1 ? 'القسم الأول: الأساسيات والفحص والأدوات' : 'القسم الثاني: الأعطال المتقدمة واللوحات';
+            document.getElementById('lesson-title').textContent = lesson.title;
+            document.getElementById('lesson-subtitle').textContent = lesson.subtitle;
+
+            const statusBadge = document.getElementById('lesson-status-badge');
+            const completeBtn = document.getElementById('complete-lesson-btn');
+            if (isCompleted) {
+                statusBadge.classList.remove('hidden');
+                completeBtn.className = "px-4 py-2.5 rounded-2xl font-bold text-sm transition flex items-center gap-2 shrink-0 bg-brand-600 text-white shadow-lg shadow-brand-600/20";
+                completeBtn.innerHTML = `<span>✓</span><span>تم إكمال الدرس</span>`;
+            } else {
+                statusBadge.classList.add('hidden');
+                completeBtn.className = "px-4 py-2.5 rounded-2xl font-bold text-sm transition flex items-center gap-2 shrink-0 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/30 hover:text-brand-700";
+                completeBtn.innerHTML = `<span>○</span><span>تحديد كمكتمل</span>`;
+            }
+
+            document.getElementById('prev-lesson-btn').disabled = lesson.id === 1;
+            document.getElementById('next-lesson-btn').disabled = lesson.id === lessonsData.length;
+
+            ['summary', 'sim', 'flashcards', 'quiz'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === appState.activeTab) {
+                    btn.className = "tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition bg-brand-600 text-white shadow-md shadow-brand-600/20";
+                } else {
+                    btn.className = "tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700";
+                }
+            });
+
+            const container = document.getElementById('tab-content');
+            if (appState.activeTab === 'summary') renderSummaryTab(lesson, container);
+            else if (appState.activeTab === 'sim') renderSimTab(lesson, container);
+            else if (appState.activeTab === 'flashcards') renderFlashcardsTab(lesson, container);
+            else if (appState.activeTab === 'quiz') renderQuizTab(lesson, container);
+        }
+
+        function switchTab(tab) {
+            appState.activeTab = tab;
+            saveState();
+            renderLesson();
+        }
+
+        function toggleLessonComplete() {
+            const id = appState.currentLessonId;
+            if (appState.completedLessons.includes(id)) {
+                appState.completedLessons = appState.completedLessons.filter(x => x !== id);
+                showToast('تم إلغاء تحديد الدرس كمكتمل');
+            } else {
+                appState.completedLessons.push(id);
+                showToast('🎉 أحسنت! تم تسجيل إكمال الدرس بنجاح');
+            }
+            saveState();
+            renderSidebar();
+            renderLesson();
+        }
+
+        function navigateLesson(dir) {
+            const nextId = appState.currentLessonId + dir;
+            if (nextId >= 1 && nextId <= lessonsData.length) {
+                appState.currentLessonId = nextId;
+                appState.activeTab = 'summary';
+                saveState();
+                renderSidebar();
+                renderLesson();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // ==========================================
+        // التبويب 1: الملخص التفاعلي
+        // ==========================================
+        function renderSummaryTab(lesson, container) {
+            let html = `
+                <div class="p-4 sm:p-5 rounded-3xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-400/60 dark:border-amber-600/40 flex items-start gap-3.5 shadow-sm">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl shrink-0">⚠️</div>
+                    <div>
+                        <h3 class="font-extrabold text-amber-900 dark:text-amber-300 text-sm sm:text-base mb-1">احتياطات السلامة الهندسية</h3>
+                        <p class="text-xs sm:text-sm text-amber-800 dark:text-amber-200/90 leading-relaxed">${lesson.safetyWarning}</p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+            `;
+
+            lesson.sections.forEach((sec, idx) => {
+                html += `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                        <button onclick="toggleAccordion('acc-${lesson.id}-${idx}')" class="w-full p-5 text-right flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-2xl bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-500 flex items-center justify-center text-xl shrink-0">${sec.icon}</span>
+                                <h4 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white">${sec.title}</h4>
+                            </div>
+                            <span id="icon-acc-${lesson.id}-${idx}" class="text-slate-400 font-bold text-lg transition-transform">▼</span>
+                        </button>
+                        <div id="acc-${lesson.id}-${idx}" class="px-5 pb-6 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                                <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900/40">
+                                    <p class="text-xs font-extrabold text-rose-700 dark:text-rose-400 mb-1.5">🚨 الأعراض والمسببات</p>
+                                    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${sec.symptoms}</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-900/40">
+                                    <p class="text-xs font-extrabold text-sky-700 dark:text-sky-400 mb-1.5">🔬 طريقة التشخيص والفحص</p>
+                                    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${sec.diagnosis}</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/40">
+                                    <p class="text-xs font-extrabold text-indigo-700 dark:text-indigo-400 mb-1.5">🛠️ خطوات الإصلاح</p>
+                                    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${sec.repair}</p>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 flex items-center gap-3">
+                                <span class="text-emerald-600 dark:text-emerald-400 text-lg">✅</span>
+                                <p class="text-xs sm:text-sm text-emerald-900 dark:text-emerald-200"><strong>طريقة التحقق من النجاح:</strong> ${sec.verification}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+
+            if (lesson.dtcTable && lesson.dtcTable.length) {
+                html += `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                            <span>📋</span><span>جدول القيم المرجعية وأكواد الأعطال الثانوية</span>
+                        </h3>
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+                            <table class="w-full text-right text-xs sm:text-sm">
+                                <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-extrabold">
+                                    <tr>
+                                        <th class="p-3.5">الكود / القيمة</th>
+                                        <th class="p-3.5">المعنى التقني</th>
+                                        <th class="p-3.5">المسبب الشائع والإجراء</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                    ${lesson.dtcTable.map(row => `
+                                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                                            <td class="p-3.5 font-mono font-black text-brand-600 dark:text-brand-500 whitespace-nowrap">${row.code}</td>
+                                            <td class="p-3.5 font-bold text-slate-800 dark:text-slate-200">${row.meaning}</td>
+                                            <td class="p-3.5 text-slate-600 dark:text-slate-400">${row.cause}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function toggleAccordion(id) {
+            const el = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            el.classList.toggle('hidden');
+            icon.style.transform = el.classList.contains('hidden') ? 'rotate(90deg)' : 'rotate(0deg)';
+        }
+
+        // ==========================================
+        // التبويب 2: الرسوم والمحاكيات التفاعلية
+        // ==========================================
+        function renderSimTab(lesson, container) {
+            const type = lesson.simType;
+
+            if (type === 'rrodDecoder') {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">🔴 محاكي فك شفرة أكواد اللمبة الحمراء الثانوية (RROD Decoder)</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">اختر عدد اللمبات الحمراء الوامضة في كل ضغطة (من 1 إلى 4) لحساب الكود الثانوي وتحديد العطل فوراً.</p>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            ${[1, 2, 3, 4].map(n => `
+                                <div class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-center space-y-2">
+                                    <label class="text-xs font-extrabold text-slate-600 dark:text-slate-300">الضغطة #${n}</label>
+                                    <select id="rrod-d${n}" onchange="decodeRrod()" class="w-full p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-bold text-sm text-center">
+                                        <option value="0">4 لمبات (= 0)</option>
+                                        <option value="1" ${n===2 ? 'selected' : ''}>1 لمبة (= 1)</option>
+                                        <option value="2" ${n===4 ? 'selected' : ''}>2 لمبة (= 2)</option>
+                                        <option value="3">3 لمبات (= 3)</option>
+                                    </select>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div id="rrod-result" class="p-5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border-2 border-rose-400 text-center space-y-2"></div>
+                    </div>
+                `;
+                decodeRrod();
+            }
+            else if (type === 'coronaResistor') {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">🌡️ محاكي فحص المقاومات الصفرية (0Ω) في لوحة Corona</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">اضغط على أي مقاومة لمحاكاة تلفها وملاحظة تأثير ذلك على سرعة المروحة وخطأ الحرارة الوهمي.</p>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-6 gap-3">
+                            ${['R4D3','R4D4','R4D5','R4D6','R4D7','R4D8'].map(r => `
+                                <button onclick="toggleCoronaRes(this, '${r}')" data-ok="true" class="corona-res p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-500 text-center transition">
+                                    <p class="font-mono font-black text-sm">${r}</p>
+                                    <p class="res-val text-xs font-bold text-emerald-600 mt-1">0.2 Ω</p>
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div id="corona-sim-status" class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 text-sm font-bold text-emerald-800 dark:text-emerald-300">
+                            ✅ جميع المقاومات الصفرية سليمة (0.2Ω). المروحة تدور بسرعة طبيعية هادئة.
+                        </div>
+                    </div>
+                `;
+            }
+            else if (type === 'powerRails') {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">⚡ محاكي جهود وضع الاستعداد (Standby Rails Simulator)</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">اختر حالة العطل لمراقبة تأثيرها على خطوط التغذية (5V, 3.3V, 1.2V) ولون لمبة مزود الطاقة.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="updatePowerSim('normal')" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">✅ حالة سليمة (Standby)</button>
+                            <button onclick="updatePowerSim('short12v')" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">🔥 قصر في خط 12V</button>
+                            <button onclick="updatePowerSim('no12stby')" class="px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold">💀 غياب 1.2V STBY</button>
+                        </div>
+                        <div id="power-sim-display" class="grid grid-cols-1 sm:grid-cols-4 gap-4"></div>
+                        <div id="power-sim-note" class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold"></div>
+                    </div>
+                `;
+                updatePowerSim('normal');
+            }
+            else if (type === 'smdCalc') {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">🔢 حاسبة أكواد مقاومات SMD الفورية</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">أدخل الكود المطبوع على المقاومة السطحية (مثل 103، 472، 4R7، 000) لحساب قيمتها فوراً.</p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center gap-4">
+                            <div class="w-48 h-24 rounded-2xl bg-slate-900 border-4 border-slate-400 flex items-center justify-center shadow-inner">
+                                <span id="smd-preview" class="font-mono text-3xl font-black text-white tracking-widest">000</span>
+                            </div>
+                            <div class="flex-1 w-full space-y-3">
+                                <input type="text" id="smd-input" value="000" maxlength="4" oninput="calcSmdCode()" placeholder="مثال: 000 أو 103 أو 4R7" class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-lg font-bold uppercase">
+                                <div id="smd-result" class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-900/30 text-brand-800 dark:text-brand-200 font-extrabold text-base"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                calcSmdCode();
+            }
+            else if (type === 'mosfetTester') {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">🔌 محاكي فحص موسفت دائرة الباور بالملتيميتر (Diode Mode)</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="updateMosfetSim('good')" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">✅ موسفت سليم</button>
+                            <button onclick="updateMosfetSim('short')" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">🔥 قصر داخلي (Short)</button>
+                            <button onclick="updateMosfetSim('open')" class="px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold">✂️ مقطوع (Open)</button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                            <div class="p-6 rounded-3xl bg-amber-400 text-slate-900 border-4 border-slate-800 shadow-xl text-center space-y-3">
+                                <p class="text-xs font-black uppercase tracking-wider">Digital Multimeter • Diode Mode</p>
+                                <div id="dmm-screen" class="bg-emerald-950 text-emerald-400 font-mono text-4xl font-black py-4 rounded-2xl border-2 border-slate-700">0.542 V</div>
+                                <p id="dmm-buzzer" class="text-xs font-extrabold">🔇 الصافرة: صامتة (طبيعي)</p>
+                            </div>
+                            <div id="mosfet-diagnosis" class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm leading-relaxed"></div>
+                        </div>
+                    </div>
+                `;
+                updateMosfetSim('good');
+            }
+            else if (type === 'flashEeprom') {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <h3 class="text-lg font-black text-slate-900 dark:text-white">💾 مقارنة ذواكر NAND في أجهزة Xbox 360</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="p-5 rounded-2xl bg-brand-50 dark:bg-brand-900/30 border border-brand-200 dark:border-brand-800 space-y-2">
+                                <h4 class="font-black text-brand-800 dark:text-brand-300">SPI Flash (16MB / 256MB / 512MB)</h4>
+                                <p class="text-xs sm:text-sm">توجد في أغلب لوحات Fat و Trinity و Corona V1/V3/V5. تُقرأ عبر نقاط SPI باستخدام PicoFlasher أو JR-Programmer.</p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800 space-y-2">
+                                <h4 class="font-black text-sky-800 dark:text-sky-300">eMMC (4GB)</h4>
+                                <p class="text-xs sm:text-sm">توجد في لوحات Corona V2/V4/V6. تُقرأ عبر بروتوكول SD Card مع ضرورة تأريض الكريستالة.</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            else {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">🎮 جدول المقارنة الشامل لمراجعات اللوحات الأم في Xbox 360</h3>
+                        </div>
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+                            <table class="w-full text-right text-xs sm:text-sm">
+                                <thead class="bg-slate-100 dark:bg-slate-800 font-extrabold">
+                                    <tr>
+                                        <th class="p-3">المراجعة</th>
+                                        <th class="p-3">الإصدار</th>
+                                        <th class="p-3">القدرة (PSU)</th>
+                                        <th class="p-3">المعمارية</th>
+                                        <th class="p-3">HDMI</th>
+                                        <th class="p-3">الملاحظة الهندسية</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                    <tr><td class="p-3 font-black text-brand-600">Xenon</td><td class="p-3">Fat</td><td class="p-3">203W</td><td class="p-3">90nm / 90nm</td><td class="p-3">لا</td><td class="p-3">الأكثر عرضة لـ RROD</td></tr>
+                                    <tr><td class="p-3 font-black text-brand-600">Zephyr</td><td class="p-3">Fat</td><td class="p-3">203W</td><td class="p-3">90nm / 90nm</td><td class="p-3">نعم</td><td class="p-3">إضافة HANA و HDMI</td></tr>
+                                    <tr><td class="p-3 font-black text-brand-600">Falcon</td><td class="p-3">Fat</td><td class="p-3">175W</td><td class="p-3">65nm / 80nm</td><td class="p-3">نعم</td><td class="p-3">أفضل من Xenon حرارياً</td></tr>
+                                    <tr><td class="p-3 font-black text-brand-600">Jasper</td><td class="p-3">Fat</td><td class="p-3">150W</td><td class="p-3">65nm / 65nm</td><td class="p-3">نعم</td><td class="p-3">أفضل لوحة في جيل Fat</td></tr>
+                                    <tr><td class="p-3 font-black text-emerald-600">Trinity</td><td class="p-3">Slim</td><td class="p-3">135W (10.83A)</td><td class="p-3">XCGPU 45nm</td><td class="p-3">نعم</td><td class="p-3">تحتوي شريحة HANA منفصلة</td></tr>
+                                    <tr><td class="p-3 font-black text-emerald-600">Corona</td><td class="p-3">Slim / E</td><td class="p-3">120W (9.6A)</td><td class="p-3">XCGPU 45nm</td><td class="p-3">نعم</td><td class="p-3">دمج HANA في KSB</td></tr>
+                                    <tr><td class="p-3 font-black text-sky-600">Winchester</td><td class="p-3">E</td><td class="p-3">120W (9.6A)</td><td class="p-3">No IHS</td><td class="p-3">نعم</td><td class="p-3">نواة مكشوفة، لا تقبل RGH</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function decodeRrod() {
+            const d1 = document.getElementById('rrod-d1').value;
+            const d2 = document.getElementById('rrod-d2').value;
+            const d3 = document.getElementById('rrod-d3').value;
+            const d4 = document.getElementById('rrod-d4').value;
+            const code = `${d1}${d2}${d3}${d4}`;
+            const db = {
+                '0001': 'مشكلة في مزود الطاقة (PSU) أو وجود قصر صريح على خط 12V الرئيسي.',
+                '0002': 'خلل في دائرة تغذية المعالج أو الرسوميات (موسفتات/ملفات).',
+                '0003': 'انقطاع أو ضعف في جهد تغذية نواة المعالج (V_CPU/V_GPU).',
+                '0020': 'تشقق لحامات BGA أسفل المعالج أو فشل الإقلاع الأولي (Cold Solder).',
+                '0102': 'أشهر كود RROD: فقدان اتصال لحامات BGA أسفل شريحة GPU أو XCGPU أو الرام.',
+                '0110': 'عطل أو تلف لحام في شرائح الذاكرة العشوائية (RAM).',
+                '1022': 'رسالة E74: عطل في شريحة الفيديو HANA أو خط eDRAM داخل الـ GPU.'
+            };
+            const desc = db[code] || 'كود ثانوي غير شائع — راجع المخطط الكهربائي وافحص جهود اللوحة وممانعات الرام.';
+            document.getElementById('rrod-result').innerHTML = `
+                <p class="font-mono text-4xl font-black text-rose-600 dark:text-rose-400 tracking-widest">${code}</p>
+                <p class="text-sm font-bold text-slate-800 dark:text-slate-200">${desc}</p>
+            `;
+        }
+
+        function toggleCoronaRes(btn, name) {
+            const isOk = btn.dataset.ok === 'true';
+            btn.dataset.ok = isOk ? 'false' : 'true';
+            const valEl = btn.querySelector('.res-val');
+            if (isOk) {
+                btn.className = 'corona-res p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border-2 border-rose-500 text-center transition';
+                valEl.textContent = '12.4 kΩ (تالف!)';
+                valEl.className = 'res-val text-xs font-bold text-rose-600 mt-1';
+            } else {
+                btn.className = 'corona-res p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-500 text-center transition';
+                valEl.textContent = '0.2 Ω';
+                valEl.className = 'res-val text-xs font-bold text-emerald-600 mt-1';
+            }
+            const broken = document.querySelectorAll('.corona-res[data-ok="false"]').length;
+            const status = document.getElementById('corona-sim-status');
+            if (broken > 0) {
+                status.className = 'p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-400 text-sm font-bold text-rose-800 dark:text-rose-300';
+                status.textContent = `🚨 تحذير: تم رصد ${broken} مقاومة تالفة! ستدور المروحة بأقصى سرعة 100% ثم ينطفئ الجهاز بلمبة حمراء (خطأ حرارة وهمي).`;
+            } else {
+                status.className = 'p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 text-sm font-bold text-emerald-800 dark:text-emerald-300';
+                status.textContent = '✅ جميع المقاومات الصفرية سليمة (0.2Ω). المروحة تدور بسرعة طبيعية هادئة.';
+            }
+        }
+
+        function updatePowerSim(state) {
+            const display = document.getElementById('power-sim-display');
+            const note = document.getElementById('power-sim-note');
+            if (!display) return;
+            const configs = {
+                normal: {
+                    cards: [
+                        { label: '5V Standby', val: '5.02 V', ok: true },
+                        { label: '3.3V Standby', val: '3.31 V', ok: true },
+                        { label: '1.2V Standby', val: '1.20 V', ok: true },
+                        { label: 'لمبة PSU', val: 'برتقالي ثابت', ok: true }
+                    ],
+                    msg: '✅ جميع جهود وضع الاستعداد متوفرة واللوحة جاهزة لاستقبال أمر التشغيل.'
+                },
+                short12v: {
+                    cards: [
+                        { label: '12V Main', val: '0.00 V (SHORT)', ok: false },
+                        { label: '5V Standby', val: '4.98 V', ok: true },
+                        { label: 'المقاومة 12V-GND', val: '0.2 Ω', ok: false },
+                        { label: 'لمبة PSU', val: 'أحمر (حماية)', ok: false }
+                    ],
+                    msg: '🔥 قصر صريح على خط 12V أدى لتفعيل حماية مزود الطاقة وتحول لمبته للأحمر!'
+                },
+                no12stby: {
+                    cards: [
+                        { label: '5V Standby', val: '5.00 V', ok: true },
+                        { label: '3.3V Standby', val: '3.30 V', ok: true },
+                        { label: '1.2V Standby', val: '0.00 V (مفقود)', ok: false },
+                        { label: 'استجابة الجهاز', val: 'Beep بدون إقلاع', ok: false }
+                    ],
+                    msg: '💀 غياب جهد 1.2V STBY يمنع شريحة KSB/HANA من الإقلاع رغم سماع صوت البيب.'
+                }
+            };
+            const cfg = configs[state];
+            display.innerHTML = cfg.cards.map(c => `
+                <div class="p-4 rounded-2xl border-2 ${c.ok ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800' : 'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800'} text-center">
+                    <p class="text-xs font-bold text-slate-500 dark:text-slate-400">${c.label}</p>
+                    <p class="font-mono text-lg font-black mt-1 ${c.ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${c.val}</p>
+                </div>
+            `).join('');
+            note.textContent = cfg.msg;
+        }
+
+        function calcSmdCode() {
+            const input = document.getElementById('smd-input').value.trim().toUpperCase();
+            document.getElementById('smd-preview').textContent = input || '---';
+            const res = document.getElementById('smd-result');
+            if (!input) { res.textContent = 'أدخل كود المقاومة أعلاه...'; return; }
+            if (input === '0' || input === '00' || input === '000' || input === '0000') {
+                res.textContent = 'القيمة المحسوبة: 0 Ω (مقاومة صفرية / Jumper)';
+                return;
+            }
+            let ohms = null;
+            if (input.includes('R')) ohms = parseFloat(input.replace('R', '.'));
+            else if (/^\d{3,4}$/.test(input)) ohms = parseInt(input.slice(0, -1), 10) * Math.pow(10, parseInt(input.slice(-1), 10));
+
+            if (ohms !== null && !isNaN(ohms)) {
+                let formatted = ohms + ' Ω';
+                if (ohms >= 1000000) formatted = (ohms / 1000000) + ' MΩ';
+                else if (ohms >= 1000) formatted = (ohms / 1000) + ' kΩ';
+                res.textContent = `القيمة المحسوبة: ${formatted}`;
+            } else {
+                res.textContent = 'صيغة غير قياسية (جرب 000، 103، 472، 4R7)';
+            }
+        }
+
+        function updateMosfetSim(state) {
+            const screen = document.getElementById('dmm-screen');
+            const buzzer = document.getElementById('dmm-buzzer');
+            const diag = document.getElementById('mosfet-diagnosis');
+            if (state === 'good') {
+                screen.textContent = '0.542 V';
+                buzzer.textContent = '🔇 الصافرة: صامتة (طبيعي)';
+                diag.innerHTML = '<strong class="text-brand-600">✅ الموسفت سليم:</strong> هبوط جهد الدايود الداخلي بين 0.40V و 0.65V في اتجاه واحد.';
+            } else if (state === 'short') {
+                screen.textContent = '0.001 V';
+                buzzer.textContent = '🔊 الصافرة: رنين متصل (BEEP!)';
+                diag.innerHTML = '<strong class="text-rose-600">🔥 موسفت محترق (Short Circuit):</strong> يحول لمبة PSU إلى الأحمر فوراً ويجب استبداله.';
+            } else {
+                screen.textContent = 'O.L.';
+                buzzer.textContent = '🔇 الصافرة: صامتة في كلا الاتجاهين';
+                diag.innerHTML = '<strong class="text-amber-600">✂️ موسفت مفتوح (Open Circuit):</strong> لا يمرر الجهد للمعالج مما يسبب كود 0002 أو 0003.';
+            }
+        }
+
+        // ==========================================
+        // التبويب 3: البطاقات التعليمية (Flashcards)
+        // ==========================================
+        function renderFlashcardsTab(lesson, container) {
+            let html = `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                    <div>
+                        <h3 class="text-lg font-black text-slate-900 dark:text-white">🗂️ بطاقات المراجعة السريعة (اضغط على البطاقة لقلبها)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختبر استيعابك للمفاهيم والأرقام الفنية الأساسية في هذا الدرس.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            `;
+
+            lesson.flashcards.forEach((fc, idx) => {
+                html += `
+                    <div onclick="this.querySelector('.fc-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-52 cursor-pointer select-none">
+                        <div class="fc-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+                            <div class="absolute inset-0 backface-hidden rounded-3xl p-6 bg-gradient-to-br from-slate-100 to-slate-200/70 dark:from-slate-800 dark:to-slate-800/80 border border-slate-300 dark:border-slate-700 flex flex-col justify-between">
+                                <span class="text-xs font-extrabold text-brand-600 dark:text-brand-500">سؤال #${idx + 1} • اضغط للإجابة</span>
+                                <p class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-relaxed text-center">${fc.q}</p>
+                                <span class="text-[11px] text-slate-500 text-left">↻ اقلب البطاقة</span>
+                            </div>
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl p-6 bg-gradient-to-br from-brand-600 to-emerald-800 text-white flex flex-col justify-between shadow-lg">
+                                <span class="text-xs font-bold text-brand-100">الإجابة الهندسية</span>
+                                <p class="text-sm sm:text-base font-bold leading-relaxed text-center">${fc.a}</p>
+                                <span class="text-[11px] text-brand-100 text-left">✓ تمت المراجعة</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div></div>`;
+            container.innerHTML = html;
+        }
+
+        // ==========================================
+        // التبويب 4: الاختبار القصير (Quiz)
+        // ==========================================
+        let currentQuizAnswers = {};
+
+        function renderQuizTab(lesson, container) {
+            currentQuizAnswers = {};
+            const prevScore = appState.quizScores[lesson.id];
+
+            let html = `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900 dark:text-white">🎯 اختبار تقييم المستوى (5 أسئلة)</h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">أجب عن جميع الأسئلة ثم اضغط على "تصحيح الاختبار" للحصول على النتيجة والتفسير العلمي.</p>
+                        </div>
+                        ${prevScore !== undefined ? `<span class="px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold">أعلى نتيجة سابقة: ${prevScore}/5</span>` : ''}
+                    </div>
+                    <div class="space-y-6">
+            `;
+
+            lesson.quiz.forEach((item, qIdx) => {
+                html += `
+                    <div id="q-box-${qIdx}" class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+                        <p class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">${qIdx + 1}. ${item.q}</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${item.options.map((opt, oIdx) => `
+                                <button onclick="selectQuizOption(${qIdx}, ${oIdx})" id="opt-${qIdx}-${oIdx}" class="q-opt-${qIdx} p-3 rounded-xl text-right text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div id="exp-${qIdx}" class="hidden p-3 rounded-xl text-xs sm:text-sm font-semibold mt-2"></div>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-4 pt-4">
+                        <button onclick="submitQuiz(${lesson.id})" class="px-6 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-lg shadow-brand-600/20 transition">✓ تصحيح الاختبار وحفظ النتيجة</button>
+                        <div id="quiz-final-result" class="font-black text-base"></div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        function selectQuizOption(qIdx, oIdx) {
+            currentQuizAnswers[qIdx] = oIdx;
+            document.querySelectorAll(`.q-opt-${qIdx}`).forEach((btn, idx) => {
+                if (idx === oIdx) {
+                    btn.className = `q-opt-${qIdx} p-3 rounded-xl text-right text-xs sm:text-sm font-bold bg-brand-600 text-white border border-brand-600 transition`;
+                } else {
+                    btn.className = `q-opt-${qIdx} p-3 rounded-xl text-right text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 transition`;
+                }
+            });
+        }
+
+        function submitQuiz(lessonId) {
+            const lesson = lessonsData.find(l => l.id === lessonId);
+            if (Object.keys(currentQuizAnswers).length < lesson.quiz.length) {
+                showToast('⚠️ يرجى الإجابة على جميع الأسئلة الخمسة أولاً!');
+                return;
+            }
+
+            let score = 0;
+            lesson.quiz.forEach((item, qIdx) => {
+                const chosen = currentQuizAnswers[qIdx];
+                const expEl = document.getElementById(`exp-${qIdx}`);
+                expEl.classList.remove('hidden');
+
+                document.querySelectorAll(`.q-opt-${qIdx}`).forEach((btn, oIdx) => {
+                    btn.disabled = true;
+                    if (oIdx === item.correct) {
+                        btn.className = `q-opt-${qIdx} p-3 rounded-xl text-right text-xs sm:text-sm font-bold bg-emerald-600 text-white border border-emerald-600`;
+                    } else if (oIdx === chosen && chosen !== item.correct) {
+                        btn.className = `q-opt-${qIdx} p-3 rounded-xl text-right text-xs sm:text-sm font-bold bg-rose-600 text-white border border-rose-600`;
+                    }
+                });
+
+                if (chosen === item.correct) {
+                    score++;
+                    expEl.className = "p-3 rounded-xl text-xs sm:text-sm font-semibold mt-2 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800";
+                    expEl.textContent = `✅ إجابة صحيحة! ${item.exp}`;
+                } else {
+                    expEl.className = "p-3 rounded-xl text-xs sm:text-sm font-semibold mt-2 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800";
+                    expEl.textContent = `❌ إجابة خاطئة. ${item.exp}`;
+                }
+            });
+
+            appState.quizScores[lessonId] = Math.max(score, appState.quizScores[lessonId] || 0);
+            if (score >= 3 && !appState.completedLessons.includes(lessonId)) {
+                appState.completedLessons.push(lessonId);
+                showToast(`🎉 رائع! حصلت على ${score}/5 وتم إكمال الدرس تلقائياً.`);
+            } else {
+                showToast(`نتيجتك في الاختبار: ${score} من 5`);
+            }
+            saveState();
+            renderSidebar();
+
+            const resEl = document.getElementById('quiz-final-result');
+            resEl.textContent = `النتيجة النهائية: ${score} / 5 (${score >= 3 ? 'ناجح 🎉' : 'حاول مرة أخرى 💪'})`;
+            resEl.className = `font-black text-base ${score >= 3 ? 'text-brand-600' : 'text-rose-600'}`;
+        }
+
+        // ==========================================
+        // البحث الفوري والشهادة وإدارة الواجهة
+        // ==========================================
+        document.getElementById('global-search').addEventListener('input', function(e) {
+            const q = e.target.value.trim().toLowerCase();
+            const box = document.getElementById('search-results');
+            if (!q) { box.classList.add('hidden'); return; }
+
+            const matches = [];
+            lessonsData.forEach(l => {
+                const textPool = [
+                    l.title,
+                    l.subtitle,
+                    ...l.sections.map(s => s.title + ' ' + s.diagnosis + ' ' + s.repair),
+                    ...(l.dtcTable || []).map(d => d.code + ' ' + d.meaning + ' ' + d.cause)
+                ].join(' ').toLowerCase();
+
+                if (textPool.includes(q)) {
+                    const matchedDtc = (l.dtcTable || []).find(d => (d.code + ' ' + d.meaning).toLowerCase().includes(q));
+                    matches.push({
+                        id: l.id,
+                        title: l.title,
+                        hint: matchedDtc ? `مرجع مطابق: ${matchedDtc.code} - ${matchedDtc.meaning}` : l.subtitle.slice(0, 75) + '...'
+                    });
+                }
+            });
+
+            if (matches.length === 0) {
+                box.innerHTML = `<p class="p-3 text-xs text-slate-500 text-center">لا توجد نتائج مطابقة لـ "${q}"</p>`;
+            } else {
+                box.innerHTML = matches.map(m => `
+                    <button onclick="selectSearchResult(${m.id})" class="w-full text-right p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition block">
+                        <p class="text-xs font-extrabold text-brand-600 dark:text-brand-500">الدرس ${m.id}: ${m.title}</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${m.hint}</p>
+                    </button>
+                `).join('');
+            }
+            box.classList.remove('hidden');
+        });
+
+        function selectSearchResult(id) {
+            document.getElementById('search-results').classList.add('hidden');
+            document.getElementById('global-search').value = '';
+            appState.currentLessonId = id;
+            appState.activeTab = 'summary';
+            saveState();
+            renderSidebar();
+            renderLesson();
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#global-search') && !e.target.closest('#search-results')) {
+                document.getElementById('search-results').classList.add('hidden');
+            }
+        });
+
+        function openCertificateModal() {
+            const pct = Math.round((appState.completedLessons.length / lessonsData.length) * 100);
+            document.getElementById('cert-progress').textContent = `${pct}% (${appState.completedLessons.length}/${lessonsData.length})`;
+            document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ar-EG');
+            const nameInput = document.getElementById('student-name-input');
+            nameInput.value = appState.studentName || '';
+            nameInput.oninput = (e) => { appState.studentName = e.target.value; saveState(); };
+            document.getElementById('certificate-modal').classList.remove('hidden');
+            document.getElementById('certificate-modal').classList.add('flex');
+        }
+
+        function closeCertificateModal() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+            document.getElementById('certificate-modal').classList.remove('flex');
+        }
+
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            appState.darkMode = !appState.darkMode;
+            applyTheme();
+            saveState();
+        });
+
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            sidebar.classList.toggle('translate-x-full');
+            overlay.classList.toggle('hidden');
+        });
+        function closeMobileSidebar() {
+            sidebar.classList.add('translate-x-full');
+            overlay.classList.add('hidden');
+        }
+        overlay.addEventListener('click', closeMobileSidebar);
+
+        function resetProgress() {
+            localStorage.removeItem(STORAGE_KEY);
+            appState.completedLessons = [];
+            appState.quizScores = {};
+            appState.currentLessonId = 1;
+            appState.activeTab = 'summary';
+            saveState();
+            renderSidebar();
+            renderLesson();
+            showToast('تمت إعادة تعيين التقدم بنجاح.');
+        }
+
+        window.onload = function() {
+            loadState();
+            updateProgressUI();
+            renderSidebar();
+            renderLesson();
+        };
+    </script>
+</body>
+</html>

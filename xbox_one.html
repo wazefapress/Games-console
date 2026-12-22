@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية المعرفة لصيانة أجهزة Xbox One (Fat / S / X)</title>
+
+    <!-- كود تحسين محركات البحث (SEO) -->
+    <meta name="description" content="منصة تعليمية وتفاعلية متكاملة لصيانة وتشخيص وإصلاح أجهزة Xbox One بكافة إصداراتها (Original Fat, One S, One S All-Digital, One X) تشمل 15 وحدة، محاكيات، بطاقات تعليمية، اختبارات، وشهادة إتمام.">
+    <meta name="keywords" content="صيانة Xbox One, إصلاح Xbox One S, صيانة Xbox One X, أكواد E100 E101 E102 E105 E106, TDP158, 75DP159, NB7N621M, OSU1, Reballing, SSD">
+    <meta name="author" content="هيثم زيدان">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#107C10">
+
+    <!-- Tailwind CSS + الخطوط + الأيقونات -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Cairo', 'Tajawal', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4', 100: '#dcfce7', 500: '#22c55e',
+                            600: '#107C10', 700: '#0e6b0e', 800: '#0b530b', 900: '#073b07'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', 'Tajawal', sans-serif; scroll-behavior: smooth; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-modal, #certificate-modal * { visibility: visible; }
+            #certificate-modal { position: fixed; inset: 0; background: white !important; padding: 0 !important; }
+            .no-print { display: none !important; }
+        }
+        .support-section { background: linear-gradient(to left, #f0fdf4, #ecfdf5, #f8fafc); border-top: 1px solid #e2e8f0; }
+        .dark .support-section { background: linear-gradient(to left, #052e16, #0f172a, #020617); border-top-color: #1e293b; }
+        .support-card { background-color: rgba(255,255,255,0.95); border: 1px solid rgba(187,247,208,0.8); border-radius: 1.5rem; }
+        .dark .support-card { background-color: rgba(15,23,42,0.9); border-color: rgba(51,65,85,0.8); }
+        .support-heart-icon { width: 48px; height: 48px; border-radius: 1rem; background: linear-gradient(135deg, #22c55e, #107C10); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+        .btn-patreon { background: linear-gradient(to left, #ff424d, #e63946); color: #fff !important; border-radius: 1rem; padding: 0.85rem 1.5rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800" aria-label="القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-600 to-emerald-800 text-white flex items-center justify-center shrink-0">
+                    <i class="fa-brands fa-xbox text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">أكاديمية المعرفة</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">صيانة أجهزة Xbox One (Fat / S / X)</p>
+                </div>
+            </div>
+
+            <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+                <input type="text" id="global-search" placeholder="ابحث في الدروس، أكواد (E100, E102, E105)، أو الشرائح (TDP158)..." class="w-full pr-10 pl-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <div id="search-results" class="hidden absolute top-full mt-2 w-full bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 max-h-80 overflow-y-auto z-50 p-2"></div>
+            </div>
+
+            <div class="flex items-center gap-2 order-2 md:order-3">
+                <div class="hidden xl:flex flex-col items-end min-w-[135px]">
+                    <div class="flex items-center justify-between w-full text-xs font-bold mb-1">
+                        <span>التقدم العام</span>
+                        <span id="progress-text" class="text-brand-600 dark:text-brand-500">0% (0/15)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-emerald-400 to-brand-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <button onclick="shareApp()" class="px-3 py-2 rounded-xl bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-share-nodes"></i><span class="hidden sm:inline">مشاركة</span></button>
+                <button onclick="installApp()" class="px-3 py-2 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-download"></i><span class="hidden sm:inline">تثبيت</span></button>
+                <button onclick="openCertificateModal()" class="px-3 py-2 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-award"></i><span class="hidden md:inline">الشهادة</span></button>
+                <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800" title="الوضع الليلي/النهاري">
+                    <i class="fa-solid fa-moon dark:hidden"></i><i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-[1600px] mx-auto w-full px-3 sm:px-6 pt-3">
+        <a href="https://electronics.haythamzeidan.workers.dev/" class="inline-flex items-center gap-2 text-xs font-bold text-brand-700 dark:text-brand-500 hover:underline">
+            <i class="bi bi-arrow-right-circle-fill text-sm"></i><span>العودة إلى الصفحة الرئيسية</span>
+        </a>
+    </div>
+
+    <div class="flex-1 max-w-[1600px] w-full mx-auto flex relative">
+        <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+        <aside id="sidebar" class="fixed lg:sticky top-[65px] right-0 z-30 w-80 h-[calc(100vh-65px)] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 overflow-y-auto transition-transform duration-300 translate-x-full lg:translate-x-0 shrink-0 flex flex-col justify-between">
+            <div class="p-4 space-y-6">
+                <div>
+                    <h2 class="text-xs font-extrabold text-brand-700 dark:text-brand-500 mb-2.5 px-2">القسم الأول: الأساسيات والفحص والطاقة</h2>
+                    <nav id="nav-part-1" class="space-y-1.5"></nav>
+                </div>
+                <div>
+                    <h2 class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 mb-2.5 pt-2 border-t border-slate-200 dark:border-slate-800 px-2">القسم الثاني: الأعطال المتقدمة والشرائح</h2>
+                    <nav id="nav-part-2" class="space-y-1.5"></nav>
+                </div>
+            </div>
+            <div class="p-4 m-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-xs space-y-1">
+                <p class="font-bold">إعداد: فني مهندس/ هيثم زيدان</p>
+                <p class="text-slate-500 dark:text-slate-400">طولكرم - فلسطين • جوال: 0599827982</p>
+                <button onclick="resetProgress()" class="mt-2 text-[11px] text-rose-600 dark:text-rose-400 hover:underline font-semibold">إعادة تعيين التقدم المحفوظ</button>
+            </div>
+        </aside>
+
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div class="space-y-2 max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="lesson-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-500">الدرس 1 من 15</span>
+                            <span id="lesson-part-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800">القسم الأول</span>
+                            <span id="lesson-status-badge" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">✓ مكتمل</span>
+                        </div>
+                        <h2 id="lesson-title" class="text-xl sm:text-2xl lg:text-3xl font-black"></h2>
+                        <p id="lesson-subtitle" class="text-sm sm:text-base text-slate-600 dark:text-slate-400"></p>
+                    </div>
+                    <button id="complete-lesson-btn" onclick="toggleLessonComplete()" class="px-4 py-2.5 rounded-2xl font-bold text-sm transition flex items-center gap-2 shrink-0"></button>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+                    <button onclick="switchTab('summary')" id="tab-summary" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">📖 الملخص التفاعلي</button>
+                    <button onclick="switchTab('sim')" id="tab-sim" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🔬 الرسوم والمحاكيات</button>
+                    <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🗂️ البطاقات التعليمية</button>
+                    <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🎯 الاختبار القصير</button>
+                </div>
+            </div>
+
+            <div id="tab-content" class="space-y-6"></div>
+
+            <div class="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <button id="prev-lesson-btn" onclick="navigateLesson(-1)" class="px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold text-sm disabled:opacity-40">→ الدرس السابق</button>
+                <button id="next-lesson-btn" onclick="navigateLesson(1)" class="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm disabled:opacity-40">الدرس التالي ←</button>
+            </div>
+        </main>
+    </div>
+
+    <div id="certificate-modal" class="fixed inset-0 z-50 bg-slate-900/75 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white text-slate-900 max-w-3xl w-full rounded-3xl p-6 sm:p-10 shadow-2xl border-8 border-double border-brand-600 relative my-auto text-center space-y-4">
+            <button onclick="closeCertificateModal()" class="no-print absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 font-bold">✕</button>
+            <i class="fa-brands fa-xbox text-5xl text-brand-600"></i>
+            <p class="text-sm font-bold text-brand-700">أكاديمية المعرفة لصيانة أجهزة Xbox One</p>
+            <h2 class="text-3xl font-black">شهادة إتمام دورة تدريبية متخصصة</h2>
+            <input type="text" id="student-name-input" placeholder="اكتب اسمك الكامل هنا للطباعة..." class="max-w-md w-full text-center text-xl font-black text-brand-700 border-b-2 border-dashed border-brand-500 focus:outline-none py-1 bg-transparent">
+            <p class="text-sm text-slate-700 max-w-2xl mx-auto">قد أتم بنجاح البرنامج التدريبي في صيانة أجهزة Xbox One بكافة إصداراتها (Fat / S / All-Digital / X).</p>
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t text-xs sm:text-sm">
+                <div><p class="text-slate-500">نسبة الإنجاز</p><p id="cert-progress" class="font-black text-brand-600 text-base">0%</p></div>
+                <div><p class="text-slate-500">إشراف واعتماد</p><p class="font-black">م. هيثم زيدان</p></div>
+                <div><p class="text-slate-500">تاريخ الإصدار</p><p id="cert-date" class="font-bold"></p></div>
+            </div>
+            <div class="no-print pt-4 flex justify-center gap-3">
+                <button onclick="window.print()" class="px-6 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm">🖨️ طباعة / حفظ PDF</button>
+                <button onclick="closeCertificateModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 font-bold text-sm">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl text-sm font-semibold"></div>
+
+    <section class="support-section py-4 px-3 sm:px-6">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="support-card p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="support-heart-icon"><i class="fa-solid fa-heart"></i></div>
+                    <p class="font-bold text-sm">إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد:</p>
+                </div>
+                <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                    <i class="fa-brands fa-patreon text-lg"></i><span>ادعم المحتوى على Patreon</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="no-print bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="text-center sm:text-right space-y-1">
+                <p class="font-extrabold">أكاديمية المعرفة لصيانة أجهزة Xbox One (Fat / S / X)</p>
+                <p class="text-slate-500 dark:text-slate-400">جميع الحقوق محفوظة © <span id="footer-year">2026</span> — تطوير وتصميم: <strong>هيثم زيدان</strong></p>
+            </div>
+            <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white font-bold">
+                <i class="fa-brands fa-github text-lg"></i><span>GitHub • wazefapress</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        const lessonsData = [
+            {
+                id: 1, part: 1,
+                title: "الفروق المعمارية بين إصدارات Xbox One",
+                subtitle: "Original Fat (1540)، Xbox One S / All-Digital (1681)، و Xbox One X (1787 - Scorpio).",
+                safetyWarning: "تنبيه سلامة: في One S و One X يكون مزود الطاقة (PSU) داخلياً وموصولاً بـ 100-240V AC. افصل الكابل وانتظر تفريغ المكثف قبل الفتح.",
+                sections: [
+                    { title: "1. Xbox One Original (Fat - 2013)", icon: "📦", symptoms: "حجم كبير، PSU خارجي 220W، وأزرار لمس.", diagnosis: "APU 28nm مع 8GB DDR3 + 32MB eSRAM. أكثر الأعطال: المحول الخارجي وشريط التاتش.", repair: "فصل الواجهة الأمامية بحذر لعدم قطع كيبل اللمس.", verification: "مطابقة الموديل 1540." },
+                    { title: "2. Xbox One S / All-Digital (2016-2019)", icon: "✨", symptoms: "حجم أصغر، PSU داخلي 120W، دعم HDR/4K.", diagnosis: "APU 16nm مع 8GB DDR3. نسخة All-Digital بدون قارئ أقراص.", repair: "الانتباه لشريحة Retimer (TDP158 / 75DP159).", verification: "مطابقة الموديل 1681." },
+                    { title: "3. Xbox One X (Scorpio - 2017)", icon: "🎮", symptoms: "تبريد بغرفة بخار (Vapor Chamber) و PSU داخلي 245W.", diagnosis: "Scorpio 16nm مع 12GB GDDR5.", repair: "استخدام معجون عالي الكفاءة والحفاظ على وسادات الرام الحرارية.", verification: "مطابقة الموديل 1787." }
+                ],
+                dtcTable: [
+                    { code: "1540", meaning: "Xbox One Fat", cause: "PSU خارجي 220W • DDR3 8GB" },
+                    { code: "1681", meaning: "Xbox One S / SAD", cause: "PSU داخلي 120W • TDP158" },
+                    { code: "1787", meaning: "Xbox One X", cause: "PSU داخلي 245W • GDDR5 12GB" }
+                ],
+                simType: "boardCompare",
+                flashcards: [
+                    { q: "ما رقم موديل Xbox One X؟", a: "1787 (Project Scorpio)." },
+                    { q: "أي إصدار يستخدم مزود طاقة خارجياً؟", a: "الإصدار الأول Fat (1540) فقط." },
+                    { q: "ما نوع الذاكرة العشوائية في One X؟", a: "12GB GDDR5." },
+                    { q: "ما الفرق العملي في صيانة All-Digital (1681)؟", a: "غياب قارئ الأقراص الميكانيكي مع بقاء معمارية One S وشريحة Retimer." }
+                ],
+                quiz: [
+                    { q: "أي إصدار يضم تبريد Vapor Chamber و PSU 245W؟", options: ["Fat", "S", "One X", "360 E"], correct: 2, exp: "Xbox One X يتميز بغرفة البخار ومزود 245W." },
+                    { q: "ما الفرق الرئيسي في All-Digital؟", options: ["الرام", "غياب قارئ الأقراص", "المعالج", "منفذ HDMI"], correct: 1, exp: "النسخة الرقمية تأتي بدون محرك Blu-ray." },
+                    { q: "سعة مزود الطاقة الداخلي لـ One S؟", options: ["120W", "245W", "400W", "65W"], correct: 0, exp: "مزود One S الداخلي بقدرة 120W." },
+                    { q: "شريحة الصورة الأشهر في One S؟", options: ["HANA", "TDP158", "KSB", "L293D"], correct: 1, exp: "TDP158 / 75DP159 هي الشريحة الشائعة." },
+                    { q: "ذاكرة One Fat و One S؟", options: ["12GB GDDR5", "8GB DDR3", "16GB GDDR6", "4GB DDR2"], correct: 1, exp: "8GB DDR3 مع eSRAM." }
+                ]
+            },
+            {
+                id: 2, part: 1,
+                title: "الأدوات الأساسية ومعدات ورشة Xbox One",
+                subtitle: "Torx T8/T10، محطة الهواء الساخن، المجهر، USB-to-SATA، وفلاشة OSU1.",
+                safetyWarning: "استخدم سوار ESD وتأريضاً مناسباً قبل لمس اللوحة الأم.",
+                sections: [
+                    { title: "1. الفك الميكانيكي", icon: "🧰", symptoms: "خدش الغلاف أو قطع المسارات.", diagnosis: "مفكات T8/T10 و Spudger وأداة X-Clamp.", repair: "فك بزاوية قائمة لطيفة.", verification: "سلامة المسارات." },
+                    { title: "2. اللحام والمجهر", icon: "🔥", symptoms: "صعوبة لحام HDMI و QFN.", diagnosis: "هوت إير + فلكس + قصدير 63/37 + مجهر.", repair: "تنظيف الوسادات بفتيل النحاس.", verification: "لحامات نظيفة دون قصر." }
+                ],
+                dtcTable: [
+                    { code: "NTFS USB", meaning: "تهيئة فلاشة OSU1", cause: "مطلوبة لتمرير التحديث غير المتصل" },
+                    { code: "USB-SATA", meaning: "فحص الهارد خارجياً", cause: "مع CrystalDiskInfo" }
+                ],
+                simType: "smdCalc",
+                flashcards: [
+                    { q: "ما صيغة فلاشة تحديث OSU1؟", a: "NTFS." },
+                    { q: "مقاس مفك براغي المشتت؟", a: "Torx T8." },
+                    { q: "ما فائدة محول USB-to-SATA في الورشة؟", a: "فحص حالة SMART وسلامة القرص خارجياً قبل فتح الجهاز أو ترقيته." },
+                    { q: "لماذا نستخدم المجهر في صيانة HDMI و TDP158؟", a: "لفحص أرجل QFN و19-Pin الدقيقة وكشف الجسور القصديرية غير المرئية." }
+                ],
+                quiz: [
+                    { q: "صيغة فلاشة OSU1؟", options: ["FAT32", "NTFS", "ext4", "HFS+"], correct: 1, exp: "NTFS إلزامية." },
+                    { q: "مفك الهيكل المعدني؟", options: ["T4", "T10", "صليبي", "T25"], correct: 1, exp: "Torx T10." },
+                    { q: "فحص قطاعات الهارد؟", options: ["Paint", "CrystalDiskInfo", "Excel", "VLC"], correct: 1, exp: "يعرض حالة SMART." },
+                    { q: "أداة فك الأقفال الآمنة؟", options: ["مفك حاد", "Spudger", "سكين", "مقص"], correct: 1, exp: "تحمي البلاستيك." },
+                    { q: "فائدة المجهر؟", options: ["تنظيف الغبار", "فحص HDMI و TDP158", "قياس الفولت", "تحديث النظام"], correct: 1, exp: "أرجل QFN دقيقة جداً." }
+                ]
+            },
+            {
+                id: 3, part: 1,
+                title: "تفكيك وتنظيف Xbox One وتجديد المعجون",
+                subtitle: "إزالة الغبار، معجون APU، والوسادات الحرارية (Thermal Pads).",
+                safetyWarning: "لا تفقد أو تمزق الوسادات الحرارية فوق شرائح GDDR5 في One X.",
+                sections: [
+                    { title: "1. Fat و One S", icon: "📦", symptoms: "ارتفاع صوت المروحة.", diagnosis: "تراكم الغبار وجفاف المعجون.", repair: "تنظيف بـ IPA 99% ووضع معجون جديد.", verification: "هدوء المروحة." },
+                    { title: "2. Xbox One X", icon: "❄️", symptoms: "ضجيج عالٍ في ألعاب 4K.", diagnosis: "جفاف المعجون على غرفة البخار.", repair: "معجون عالي الكفاءة + وسادات سليمة.", verification: "حرارة مستقرة." }
+                ],
+                dtcTable: [{ code: "IPA 99%", meaning: "كحول نقي", cause: "إزالة المعجون دون رطوبة" }],
+                simType: "powerRails",
+                flashcards: [
+                    { q: "أفضل مادة لتنظيف المعجون؟", a: "IPA 99%." },
+                    { q: "ماذا يغطي شرائح GDDR5 في One X؟", a: "الوسادات الحرارية (Thermal Pads)." },
+                    { q: "ما خطأ الفك الشائع في Xbox One Fat؟", a: "سحب الغطاء الأمامي بعنف مما يقطع كيبل شريط اللمس." },
+                    { q: "ما أثر إهمال Thermal Pads بعد الصيانة؟", a: "ارتفاع حرارة شرائح الرام ودوائر التنظيم وربما عدم الاستقرار." }
+                ],
+                quiz: [
+                    { q: "ماذا يغطي شرائح GDDR5 في One X؟", options: ["شحم", "Thermal Pads", "ورق", "غراء"], correct: 1, exp: "الوسادات الحرارية." },
+                    { q: "ممنوع استخدامه على المعالج؟", options: ["IPA", "الماء", "قطن طبي", "مناديل"], correct: 1, exp: "يسبب أكسدة وقصراً." },
+                    { q: "خطأ شائع في فك Fat؟", options: ["فك البراغي", "قطع كيبل اللمس", "فصل الكهرباء", "استخدام Spudger"], correct: 1, exp: "اسحب الغطاء بحذر." },
+                    { q: "مكان PSU في One X؟", options: ["خارجي", "داخلي", "في اليد", "في الهارد"], correct: 1, exp: "داخلي 245W." },
+                    { q: "نتيجة إهمال Thermal Pads؟", options: ["سرعة أعلى", "سخونة الرام والمنظمات", "لا شيء", "تبريد أفضل"], correct: 1, exp: "تحتاج لتبديد الحرارة." }
+                ]
+            },
+            {
+                id: 4, part: 1,
+                title: "الفحص البارد بالملتيميتر واكتشاف القصر",
+                subtitle: "قياس ممانعة 12V و 5V و 3.3V وتمييز ممانعة APU المنخفضة.",
+                safetyWarning: "الفحص البارد يتم واللوحة مفصولة تماماً عن الكهرباء.",
+                sections: [
+                    { title: "1. فحص 12V بالأرضي", icon: "🔍", symptoms: "Beep ثم انطفاء فوري.", diagnosis: "قصر 0Ω على خط 12V.", repair: "عزل الموسفت أو المكثف المقصور.", verification: "زوال القصر." }
+                ],
+                dtcTable: [{ code: "12V Short", meaning: "0.00Ω مع GND", cause: "يسبب On/Off فوري" }],
+                simType: "mosfetTester",
+                flashcards: [
+                    { q: "أين يوضع الطرف الأسود؟", a: "على GND (غلاف USB/HDMI)." },
+                    { q: "ماذا تعني 0.00Ω بين 12V و GND؟", a: "قصر صريح يفعّل حماية المزود ويسبب انطفاءً فورياً." },
+                    { q: "كيف نميّز شورت 12V عن ممانعة APU؟", a: "خط APU له ممانعة منخفضة طبيعية مقارنة بـ 12V التي يجب ألا تعطي صفارة قصر." },
+                    { q: "ما أفضل طريقة لعزل مكثف MLCC مقصور؟", a: "حقن جهد منخفض محدود التيار مع كاميرا حرارية أو IPA/رزاز." }
+                ],
+                quiz: [
+                    { q: "0.00Ω بين 12V و GND تعني؟", options: ["سليم", "قصر صريح", "بطارية ضعيفة", "تحديث"], correct: 1, exp: "قصر يفعّل الحماية." },
+                    { q: "قصر 3.3V STBY يسبب؟", options: ["بطء صورة", "عدم تشغيل نهائي", "صوت مروحة", "E102"], correct: 1, exp: "لا يوجد استجابة." },
+                    { q: "أدق وضع لقياس APU؟", options: ["AC", "Ω المقاومة", "تردد", "فولت متردد"], correct: 1, exp: "يظهر القيمة بدقة." },
+                    { q: "كشف مكثف مقصور؟", options: ["طرق اللوحة", "حقن جهد منخفض + كاميرا/IPA", "تغيير APU", "تسخين الرام"], correct: 1, exp: "آمن ودقيق." },
+                    { q: "قبل الفحص البارد؟", options: ["توصيل PSU", "فصل الطاقة وتفريغها", "تشغيل لعبة", "تحديث"], correct: 1, exp: "سلامة القياس." }
+                ]
+            },
+            {
+                id: 5, part: 1,
+                title: "دوائر الطاقة ومزودات الـ PSU",
+                subtitle: "فحص PSU الخارجي لـ Fat والداخلي لـ One S و One X.",
+                safetyWarning: "مكثف PSU الداخلي يحتفظ بشحنة ~300V DC خطيرة.",
+                sections: [
+                    { title: "1. PSU الداخلي (S / X)", icon: "⚡", symptoms: "لا يوجد صوت تشغيل.", diagnosis: "قياس خرج 12V DC.", repair: "إصلاح أو استبدال المزود.", verification: "ثبات 12V." }
+                ],
+                dtcTable: [{ code: "12V DC", meaning: "خرج PSU الداخلي", cause: "غيابه يعني عطلاً في المزود" }],
+                simType: "powerRails",
+                flashcards: [
+                    { q: "ماذا يعني الأبيض في PSU لـ Fat؟", a: "تشغيل طبيعي (12V)." },
+                    { q: "ماذا يعني اللون البرتقالي في PSU لـ Fat؟", a: "وضع الاستعداد (Standby) مع توفر 5V الاحتياطية." },
+                    { q: "ما الجهد الرئيسي لخرج PSU الداخلي في One S و One X؟", a: "12V DC مستمرة." },
+                    { q: "ما الخطر الرئيسي عند فتح PSU الداخلي؟", a: "شحنة عالية ~300V DC في المكثف الرئيسي تتطلب تفريغاً وحذراً." }
+                ],
+                quiz: [
+                    { q: "خرج PSU الداخلي لـ One X؟", options: ["5V", "12V DC", "24V", "3.3V"], correct: 1, exp: "12V DC مستمرة." },
+                    { q: "أول فحص لـ Fat المطفأ؟", options: ["فك APU", "تجربة محول آخر", "OSU1", "تغيير HDD"], correct: 1, exp: "اختبار المزود الخارجي." },
+                    { q: "خطر فتح PSU الداخلي؟", options: ["غبار", "300V DC بالمكثف", "بلوتوث", "لا خطر"], correct: 1, exp: "خطر صعقة كهربائية." },
+                    { q: "البرتقالي في PSU لـ Fat؟", options: ["عطل", "Standby", "شحن", "تحديث"], correct: 1, exp: "وضع استعداد." },
+                    { q: "12V سليمة ولا يعمل؟", options: ["كابل الجدار", "اللوحة الأم", "اليد", "المقبس"], correct: 1, exp: "انتقل لفحص البوردة." }
+                ]
+            },
+            {
+                id: 6, part: 1,
+                title: "أكواد أخطاء النظام (E100 - E106)",
+                subtitle: "قائمة الاستكشاف، E100، E101، E102، E105، E106، وتحديث OSU1.",
+                safetyWarning: "لا تغيّر الهارد فوراً في خطأ E100؛ افحص بوردة القارئ الأصلية.",
+                sections: [
+                    { title: "1. الدخول لـ Troubleshooter", icon: "🔧", symptoms: "شاشة خطأ عند الإقلاع.", diagnosis: "Pair + Eject + Power حتى نغمتين.", repair: "Reset ثم OSU1.", verification: "إقلاع النظام." }
+                ],
+                dtcTable: [
+                    { code: "E100", meaning: "فشل التحديث / القارئ", cause: "افحص بوردة DVD الأصلية" },
+                    { code: "E105/E106", meaning: "فشل النظام / HDD", cause: "افحص أو استبدل القرص الصلب" }
+                ],
+                simType: "errorDecoder",
+                flashcards: [
+                    { q: "أزرار الاستكشاف في All-Digital؟", a: "Pair + Power حتى نغمتين." },
+                    { q: "ما السبب الأشهر لخطأ E100؟", a: "فشل مرحلة التحديث المرتبطة بقارئ الأقراص أو عدم تطابق بوردته." },
+                    { q: "بماذا يرتبط خطأ E105 و E106 غالباً؟", a: "تلف القرص الصلب أو فساد أقسام النظام ويتطلب فحصاً ثم OSU1." },
+                    { q: "لماذا تفشل فلاشة OSU1 أحياناً؟", a: "بسبب تهيئة خاطئة (غير NTFS) أو سرعة كتابة ضعيفة أو مسار غير صحيح." }
+                ],
+                quiz: [
+                    { q: "كود يرتبط بقارئ الأقراص؟", options: ["E100", "E105", "E200", "404"], correct: 0, exp: "E100." },
+                    { q: "أزرار الاستكشاف في One S؟", options: ["Power", "Pair+Eject+Power", "Vol+", "HDMI"], correct: 1, exp: "مع الاستمرار." },
+                    { q: "أول إجراء لـ E105؟", options: ["HDMI", "فحص/تبديل HDD + OSU1", "مروحة", "تلفاز"], correct: 1, exp: "غالباً تلف القرص." },
+                    { q: "معنى OSU1؟", options: ["Open Utility", "Offline System Update", "Optical Unit", "Safety"], correct: 1, exp: "تحديث غير متصل." },
+                    { q: "سبب فشل OSU1؟", options: ["لون الفلاشة", "بطء/صيغة الفلاشة", "حجم الشاشة", "ألعاب"], correct: 1, exp: "استخدم NTFS سريع." }
+                ]
+            },
+            {
+                id: 7, part: 1,
+                title: "صيانة دوائر VRM والموسفتات",
+                subtitle: "فحص High-Side / Low-Side والمكثفات السيراميكية.",
+                safetyWarning: "تلف High-Side قد يمرر 12V نحو APU.",
+                sections: [{ title: "1. فحص MOSFET", icon: "⚡", symptoms: "قصر 12V.", diagnosis: "وضع الدايود 0.4-0.65V.", repair: "استبدال القطعة وقياس VCORE.", verification: "زوال القصر." }],
+                dtcTable: [{ code: "0.4-0.65V", meaning: "موسفت سليم", cause: "في وضع الدايود" }],
+                simType: "mosfetTester",
+                flashcards: [
+                    { q: "0.001V على MOSFET؟", a: "قصر داخلي." },
+                    { q: "ما القراءة التقريبية السليمة في وضع الدايود؟", a: "غالباً بين 0.4V و 0.65V حسب اتجاه الأقطاب والدارة." },
+                    { q: "لماذا يُعد تلف High-Side MOSFET خطيراً؟", a: "لأنه قد يمرر 12V مباشرة نحو خط المعالج APU." },
+                    { q: "ماذا نفعل بعد استبدال موسفت VRM؟", a: "نقيس ممانعة VCORE والخطوط قبل تشغيل الجهاز فعلياً." }
+                ],
+                quiz: [
+                    { q: "0.001V مع صفارة؟", options: ["سليم", "مقصور", "بطارية", "مقاومة"], correct: 1, exp: "يجب استبداله." },
+                    { q: "قبل التجربة بعد التبديل؟", options: ["إغلاق", "قياس الممانعة", "تحديث", "معجون"], correct: 1, exp: "حماية القطعة." },
+                    { q: "أكثر عرضة للقصر الصامت؟", options: ["مروحة", "MLCC", "هيكل", "HDMI"], correct: 1, exp: "مكثفات سيراميكية." },
+                    { q: "أداة رفع MOSFET؟", options: ["20W", "هوت إير + تسخين سفلي", "مفك", "ملقط"], correct: 1, exp: "حرارة متوازنة." },
+                    { q: "بعد شورت High-Side نقيس؟", options: ["لا شيء", "ممانعة VCORE", "HDD", "عدسة"], correct: 1, exp: "سلامة APU." }
+                ]
+            },
+            {
+                id: 8, part: 1,
+                title: "صيانة منافذ HDMI و USB والإيثرنت",
+                subtitle: "استبدال منفذ 19-Pin ودايودات ESD.",
+                safetyWarning: "اعزل المكونات بشريط Kapton ولا تضغط قبل ذوبان القصدير.",
+                sections: [{ title: "1. منفذ HDMI", icon: "📺", symptoms: "No Signal أو كسر.", diagnosis: "فحص 19 رجلاً تحت المجهر.", repair: "رفع وتنظيف ولحام جديد.", verification: "1080p/4K." }],
+                dtcTable: [{ code: "19 Pins", meaning: "منفذ HDMI", cause: "فحص الثبات بعد اللحام" }],
+                simType: "boardCompare",
+                flashcards: [
+                    { q: "عازل الحرارة الأصفر؟", a: "Kapton Tape." },
+                    { q: "كم عدد أرجل منفذ HDMI القياسي؟", a: "19 رجلاً تتطلب فحصاً دقيقاً تحت المجهر بعد اللحام." },
+                    { q: "ما السبب الرئيسي لاقتلاع Pads عند فك HDMI؟", a: "محاولة سحب المنفذ قبل ذوبان القصدير بالكامل." },
+                    { q: "ما خطر كسر لسان USB الداخلي؟", a: "تلامس الأرجل قد يسبب قصراً مباشراً على خط 5V." }
+                ],
+                quiz: [
+                    { q: "عدد أرجل HDMI؟", options: ["4", "19", "40", "8"], correct: 1, exp: "19 رجلاً." },
+                    { q: "سبب اقتلاع Pads؟", options: ["فلكس", "السحب قبل الذوبان", "IPA", "مجهر"], correct: 1, exp: "انتظر الذوبان التام." },
+                    { q: "شريط العزل الحراري؟", options: ["ورقي", "Kapton Tape", "كهرباء", "طبي"], correct: 1, exp: "مقاوم للحرارة." },
+                    { q: "كسر بلاستيك USB؟", options: ["APU", "منع قصر 5V", "OSU1", "مروحة"], correct: 1, exp: "تلامس الأرجل يسبب قصراً." },
+                    { q: "HDMI سليم ولا صورة؟", options: ["مروحة", "Retimer TDP158", "DVD", "بطارية"], correct: 1, exp: "افحص الـ Retimer." }
+                ]
+            },
+            {
+                id: 9, part: 2,
+                title: "شرائح HDMI Retimer (TDP158 / 75DP159 / NB7N621M)",
+                subtitle: "حل مشاكل No Signal وانحصار الدقة على 640x480.",
+                safetyWarning: "تأكد من اتجاه Pin 1 قبل اللحام.",
+                sections: [{ title: "1. TDP158 / 75DP159", icon: "🖥️", symptoms: "640x480 أو No Signal.", diagnosis: "قصر مكثفات محيطة.", repair: "رفع وتنظيف ولحام جديد.", verification: "4K HDR." }],
+                dtcTable: [{ code: "TDP158", meaning: "HDMI Retimer", cause: "بديله 75DP159" }],
+                simType: "retimerSim",
+                flashcards: [
+                    { q: "عرض شائع لـ TDP158؟", a: "دقة 640x480." },
+                    { q: "ما وظيفة شريحة HDMI Retimer؟", a: "إعادة تشكيل وتقوية إشارة HDMI لضمان ثبات الدقة وHDR." },
+                    { q: "ما الجهد التغذوي الشائع للـ Retimer؟", a: "3.3V ويجب التأكد من خلو المكثفات المحيطة من القصر." },
+                    { q: "ما أهم خطوة قبل تثبيت TDP158 / 75DP159؟", a: "مطابقة اتجاه Pin 1 وتوزيع قصدير نظيف متوازن أسفل البطن الحراري." }
+                ],
+                quiz: [
+                    { q: "دقة 640x480 في One S؟", options: ["HDD", "TDP158", "مروحة", "DVD"], correct: 1, exp: "عطل Retimer." },
+                    { q: "تغذية شائعة للـ Retimer؟", options: ["12V", "3.3V", "24V", "110V"], correct: 1, exp: "3.3V." },
+                    { q: "قاعدة الوسط قبل اللحام؟", options: ["فارغة", "قصدير طازج متوازن", "شريط", "معجون"], correct: 1, exp: "تلامس مثالي." },
+                    { q: "غلاف TDP158؟", options: ["BGA", "QFN", "DIP", "TO-220"], correct: 1, exp: "QFN." },
+                    { q: "وظيفة Retimer؟", options: ["مروحة", "تقوية إشارة HDMI", "HDD", "شحن"], correct: 1, exp: "إعادة تشكيل الإشارة." }
+                ]
+            },
+            {
+                id: 10, part: 2,
+                title: "استبدال وترقية القرص الصلب (HDD إلى SSD)",
+                subtitle: "فحص SMART، الترقية لـ SSD، وتقسيم/تحديث OSU1.",
+                safetyWarning: "القرص الجديد قد يتطلب OSU1 عبر فلاشة NTFS.",
+                sections: [{ title: "1. فحص وترقية القرص", icon: "💾", symptoms: "بطء أو E105/E106.", diagnosis: "فحص بـ CrystalDiskInfo.", repair: "تبديل بـ 2.5\" SATA SSD + OSU1.", verification: "Good 100%." }],
+                dtcTable: [{ code: "2.5\" SATA", meaning: "منفذ القرص", cause: "يدعم SSD" }],
+                simType: "flashEeprom",
+                flashcards: [
+                    { q: "مقاس قرص Xbox One؟", a: "2.5 بوصة SATA." },
+                    { q: "ماذا تعني حالة Caution في SMART؟", a: "وجود قطاعات تالفة أو تدهور في القرص يستدعي الاستبدال." },
+                    { q: "أين يُوضع مجلد $SystemUpdate في فلاشة OSU1؟", a: "في الجذر الرئيسي (Root) لفلاشة مهيأة NTFS." },
+                    { q: "ما الفائدة العملية للترقية إلى SSD؟", a: "تقليل أزمنة التحميل وتحسين استجابة القوائم مقارنة بـ HDD." }
+                ],
+                quiz: [
+                    { q: "ميزة ترقية SSD؟", options: ["ألعاب PS5", "سرعة أعلى", "رام أكبر", "باور أعلى"], correct: 1, exp: "تحميل أسرع." },
+                    { q: "تهيئة الفلاشة؟", options: ["NTFS", "ألعاب", "تسمية", "FAT32"], correct: 0, exp: "NTFS." },
+                    { q: "مكان $SystemUpdate؟", options: ["فرعي", "جذر الفلاشة", "سلة", "صور"], correct: 1, exp: "Root." },
+                    { q: "حد أدنى للفلاشة؟", options: ["128MB", "6-8GB+", "500MB", "1GB"], correct: 1, exp: "6GB فأكثر." },
+                    { q: "Caution في SMART؟", options: ["ممتاز", "استبدل القرص", "شاشة", "كابل"], correct: 1, exp: "قطاعات تالفة." }
+                ]
+            },
+            {
+                id: 11, part: 2,
+                title: "صيانة قارئ الأقراص واللوحة المربوطة",
+                subtitle: "نقل البوردة الأصلية لمنع E100 وتنظيف العدسة.",
+                safetyWarning: "انقل بوردة القارئ الأصلية دائماً عند الاستبدال.",
+                sections: [{ title: "1. PCB Swap", icon: "💿", symptoms: "E100 أو عدم سحب القرص.", diagnosis: "تلف العدسة أو البكرات.", repair: "نقل البوردة وتنظيف Rollers.", verification: "قراءة الأقراص." }],
+                dtcTable: [{ code: "E100", meaning: "عدم تطابق القارئ", cause: "انقل البوردة الأصلية" }],
+                simType: "boardCompare",
+                flashcards: [
+                    { q: "لماذا ننقل بوردة القارئ؟", a: "لأنها مقترنة أمنياً باللوحة الأم." },
+                    { q: "ما نتيجة استبدال القارئ كاملاً دون نقل PCB؟", a: "فشل التحديث وظهور خطأ E100." },
+                    { q: "بماذا تُنظف بكرات السحب (Rollers)؟", a: "بقطن وIPA دون زيوت ثقيلة تلتصق بالغبار." },
+                    { q: "ماذا نفعل بنقطة اللحام الواقية على العدسة الجديدة؟", a: "تُزال بحذر قبل التشغيل بعد التأكد من إجراءات ESD." }
+                ],
+                quiz: [
+                    { q: "خطأ غياب بوردة القارئ؟", options: ["E100", "E105", "E200", "404"], correct: 0, exp: "E100." },
+                    { q: "سبب عدم سحب القرص؟", options: ["تحديث", "Rollers/تروس", "HDMI", "رام"], correct: 1, exp: "تنظيف وتروس." },
+                    { q: "نقطة اللحام بالعدسة الجديدة؟", options: ["توصيل", "إزالتها قبل التشغيل", "إبقاء", "طلاء"], correct: 1, exp: "حماية ESD." },
+                    { q: "تنظيف البكرات؟", options: ["زيت ثقيل", "IPA", "ماء", "ملح"], correct: 1, exp: "بدون رواسب." },
+                    { q: "نقل القارئ كاملاً؟", options: ["مسموح", "يسبب E100", "يسرّع", "يحسن 4K"], correct: 1, exp: "يجب نقل البوردة." }
+                ]
+            },
+            {
+                id: 12, part: 2,
+                title: "إعادة اللحام وإعادة الكرات (Reflow vs Reballing)",
+                subtitle: "الفرق الهندسي، التجفيف المسبق، وملفات الحرارة.",
+                safetyWarning: "لا تستخدم هوت إير يدوياً فقط لأعمال BGA.",
+                sections: [{ title: "1. BGA Rework", icon: "🛠️", symptoms: "فشل اتصال شريحة.", diagnosis: "Pre-baking + Profile.", repair: "Reballing بقصدير 63/37.", verification: "اختبار ضغط." }],
+                dtcTable: [{ code: "183°C", meaning: "قصدير 63/37", cause: "مرونة أعلى" }],
+                simType: "errorDecoder",
+                flashcards: [
+                    { q: "الأفضل هندسياً؟", a: "Reballing." },
+                    { q: "لماذا نُجري التجفيف المسبق (Pre-baking)؟", a: "لتقليل الرطوبة ومنع انتفاخ اللوحة أو Popcorning أثناء التسخين." },
+                    { q: "ما ميزة قصدير 63/37 في إعادة الكرات؟", a: "نقطة انصهار واضحة (~183°C) ومرونة ميكانيكية أفضل." },
+                    { q: "ما أخطر لحظة أثناء فك شريحة BGA؟", a: "محاولة رفعها ميكانيكياً قبل وصول جميع الكرات للانصهار الكامل." }
+                ],
+                quiz: [
+                    { q: "الحل الدائم لـ BGA؟", options: ["منشفة", "Reflow", "Reballing 63/37", "سشوار"], correct: 2, exp: "كرات جديدة." },
+                    { q: "سبب Popcorning؟", options: ["فلكس", "رطوبة البوردة", "مروحة", "لون"], correct: 1, exp: "جفّف اللوحة." },
+                    { q: "أداة رص الكرات؟", options: ["Stencil", "Spudger", "Kapton", "Jumper"], correct: 0, exp: "شابلونة BGA." },
+                    { q: "تنظيف الوسادات؟", options: ["ماء", "فلكس + Wick", "سكين", "تجميد"], correct: 1, exp: "يمنع اقتلاع النحاس." },
+                    { q: "أخطر لحظة؟", options: ["تنظيف", "رفع الشريحة مبكراً", "تصوير", "تسمية"], correct: 1, exp: "انتظر الذوبان." }
+                ]
+            },
+            {
+                id: 13, part: 2,
+                title: "صيانة الواي فاي والبلوتوث ووحدة RF",
+                subtitle: "أعطال انقطاع يد التحكم، ضعف الشبكة، وأشرطة الهوائي.",
+                safetyWarning: "لا تضغط بقوة على موصلات U.FL/IPEX الدقيقة.",
+                sections: [{ title: "1. Wi-Fi / BT Module", icon: "📡", symptoms: "فصل اليد أو ضعف Wi-Fi.", diagnosis: "فحص التغذية والهوائيات.", repair: "استبدال الوحدة أو الكيبل.", verification: "اتصال مستقر." }],
+                dtcTable: [{ code: "IPEX/U.FL", meaning: "موصل هوائي", cause: "تثبيت دقيق" }],
+                simType: "boardCompare",
+                flashcards: [
+                    { q: "سبب انقطاع اليد المتكرر؟", a: "وحدة RF/BT أو هوائي مفصول." },
+                    { q: "ما اسم الموصل الدقيق لكوابل الهوائي؟", a: "IPEX / U.FL ويتطلب محاذاة رأسية دقيقة." },
+                    { q: "ماذا نفحص قبل تبديل وحدة Wi-Fi/BT؟", a: "سلامة الهوائي، الكيبل، وخطوط التغذية الرئيسية." },
+                    { q: "بماذا نتحقق بعد تركيب الوحدة الجديدة؟", a: "باختبار الاقتران اللاسلكي، زر المزامنة، واستقرار الشبكة." }
+                ],
+                quiz: [
+                    { q: "ضعف Wi-Fi والبلوتوث؟", options: ["HDD", "وحدة RF/BT", "PSU", "عدسة"], correct: 1, exp: "افحص الوحدة والهوائي." },
+                    { q: "موصل الهوائي؟", options: ["HDMI", "IPEX/U.FL", "SATA", "USB"], correct: 1, exp: "دقيق جداً." },
+                    { q: "قبل تبديل الوحدة؟", options: ["فرمتة", "فحص الهوائي والتغذية", "تغيير المروحة", "شاشة"], correct: 1, exp: "تأكد من السبب." },
+                    { q: "زر المزامنة لا يعمل؟", options: ["VRAM", "لوحة RF / المسار", "GPU", "PSU"], correct: 1, exp: "افحص المسار." },
+                    { q: "بعد التركيب؟", options: ["إغلاق فوري", "اختبار الاقتران والسرعة", "لا شيء", "حذف الحساب"], correct: 1, exp: "تحقق عملي." }
+                ]
+            },
+            {
+                id: 14, part: 2,
+                title: "تشخيص الأعطال الصامتة وبدون إقلاع (No Power)",
+                subtitle: "شجرة قرار سريعة لعزل PSU، الشورت، الجسر الجنوبي، و APU.",
+                safetyWarning: "ابدأ دائماً بالأبسط (الكابل، PSU، الفحص البارد).",
+                sections: [{ title: "1. شجرة القرار", icon: "🧭", symptoms: "No Power أو On/Off.", diagnosis: "12V -> Standby -> Shorts.", repair: "عزل المرحلة المتعطلة.", verification: "إقلاع كامل." }],
+                dtcTable: [{ code: "On/Off", meaning: "انطفاء فوري", cause: "شورت 12V أو VRM" }],
+                simType: "powerRails",
+                flashcards: [
+                    { q: "أول خطوة في No Power؟", a: "اختبار PSU وقياس 12V بالأرضي." },
+                    { q: "ماذا يشير إليه صوت Beep ثم انطفاء فوري؟", a: "تفعيل حماية القصر على خط 12V أو دوائر VRM." },
+                    { q: "ماذا نرجّح عند غياب الصوت والإضاءة كلياً؟", a: "عطل مزود الطاقة أو غياب جهود Standby الأساسية." },
+                    { q: "كيف نعزل العطل الصامت بأقل مخاطرة؟", a: "بتسلسل 12V ثم Standby ثم الفحص البارد وحقن الجهد المحدود." }
+                ],
+                quiz: [
+                    { q: "أول خطوة في No Power؟", options: ["Reballing", "فحص PSU و 12V", "OSU1", "SSD"], correct: 1, exp: "الأبسط أولاً." },
+                    { q: "Beep ثم انطفاء؟", options: ["عدسة", "شورت 12V/VRM", "تحديث", "لغة"], correct: 1, exp: "حماية فورية." },
+                    { q: "لا صوت ولا إضاءة؟", options: ["HDMI", "PSU أو Standby", "DVD", "يد"], correct: 1, exp: "غياب التغذية." },
+                    { q: "تحديد شورت دقيق؟", options: ["تخمين", "حقن جهد منخفض + حرارة", "كسر", "تجاهل"], correct: 1, exp: "يعزل المكون." },
+                    { q: "بعد الإصلاح؟", options: ["تسليم فوراً", "قياس ومراقبة حرارة", "إطفاء", "لا شيء"], correct: 1, exp: "تأكيد الاستقرار." }
+                ]
+            },
+            {
+                id: 15, part: 2,
+                title: "الصيانة الوقائية واختبارات الضغط قبل التسليم",
+                subtitle: "بروتوكول التسليم: تهوية، 4K Stress Test، USB، HDMI، والشبكة.",
+                safetyWarning: "لا تسلّم الجهاز قبل اختبار الضغط لمدة 45-60 دقيقة.",
+                sections: [{ title: "1. قائمة التسليم", icon: "✅", symptoms: "عودة العميل بنفس العطل.", diagnosis: "تشغيل لعبة ثقيلة + فحص المنافذ.", repair: "توثيق الحرارة والنتائج.", verification: "اجتياز جميع البنود." }],
+                dtcTable: [{ code: "45-60m", meaning: "اختبار الضغط", cause: "يضمن الاستقرار الحراري" }],
+                simType: "errorDecoder",
+                flashcards: [
+                    { q: "مدة اختبار الضغط الموصى بها؟", a: "45 إلى 60 دقيقة." },
+                    { q: "ما العناصر الواجب فحصها قبل التسليم؟", a: "منافذ HDMI وUSB، الشبكة، القرص، واستقرار الحرارة تحت الحمل." },
+                    { q: "أين يُنصح بوضع الجهاز لتفادي تكرار العطل؟", a: "في مكان مفتوح وجيد التهوية بعيداً عن مصادر الحرارة المباشرة." },
+                    { q: "ما أهمية توثيق الإصلاح والقياسات؟", a: "يحفظ الضمان ومصداقية الورشة ويُسهّل متابعة أي عطل لاحق." }
+                ],
+                quiz: [
+                    { q: "مدة اختبار الضغط؟", options: ["دقيقة", "45-60 دقيقة", "ثانية", "لا يوجد"], correct: 1, exp: "يكشف السخونة أو التجميد." },
+                    { q: "أفضل مكان للجهاز؟", options: ["خزانة مغلقة", "مفتوح وجيد التهوية", "تحت بطانية", "قرب مدفأة"], correct: 1, exp: "تهوية سليمة." },
+                    { q: "قبل التسليم نفحص؟", options: ["السلك فقط", "HDMI/USB/الشبكة/القرص", "العلبة", "لا شيء"], correct: 1, exp: "فحص شامل." },
+                    { q: "تنظيف وقائي؟", options: ["أسبوعياً", "دورياً حسب الغبار", "أبداً", "كل ساعة"], correct: 1, exp: "يحمي التبريد." },
+                    { q: "توثيق الإصلاح؟", options: ["غير مهم", "يحفظ الضمان والثقة", "يبطئ العمل", "ممنوع"], correct: 1, exp: "احترافية الورشة." }
+                ]
+            }
+        ];
+
+        const STORAGE_KEY = 'haitham_xboxone_academy_v1';
+        let appState = { currentLessonId: 1, activeTab: 'summary', completedLessons: [], quizScores: {}, studentName: '', darkMode: false };
+        let deferredInstallPrompt = null, currentQuizAnswers = {};
+
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+        window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; showToast('✅ تم تثبيت التطبيق بنجاح!'); });
+
+        async function shareApp() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            if (navigator.share) {
+                try { await navigator.share({ title: 'أكاديمية المعرفة - Xbox One', text: lesson.title, url: location.href }); return; } catch (e) {}
+            }
+            try { await navigator.clipboard.writeText(location.href); showToast('🔗 تم نسخ رابط التطبيق'); } catch (e) {}
+        }
+
+        async function installApp() {
+            if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; return; }
+            showToast('💡 استخدم قائمة المتصفح لاختيار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".');
+        }
+
+        function loadState() {
+            try { const s = localStorage.getItem(STORAGE_KEY); if (s) appState = { ...appState, ...JSON.parse(s) }; } catch (e) {}
+            document.documentElement.classList.toggle('dark', appState.darkMode);
+        }
+        function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {} updateProgressUI(); }
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg; box.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        function renderSidebar() {
+            const n1 = document.getElementById('nav-part-1'), n2 = document.getElementById('nav-part-2');
+            n1.innerHTML = ''; n2.innerHTML = '';
+            lessonsData.forEach(l => {
+                const active = l.id === appState.currentLessonId, done = appState.completedLessons.includes(l.id);
+                const b = document.createElement('button');
+                b.onclick = () => { appState.currentLessonId = l.id; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); closeMobileSidebar(); };
+                b.className = `w-full text-right p-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between gap-2 ${active ? 'bg-brand-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+                b.innerHTML = `<span class="truncate">${l.id}. ${l.title}</span>${done ? '<span>✓</span>' : ''}`;
+                (l.part === 1 ? n1 : n2).appendChild(b);
+            });
+        }
+
+        function updateProgressUI() {
+            const total = lessonsData.length, done = appState.completedLessons.length, pct = Math.round((done / total) * 100);
+            document.getElementById('progress-text').textContent = `${pct}% (${done}/${total})`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        function renderLesson() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            const isCompleted = appState.completedLessons.includes(lesson.id);
+            document.getElementById('lesson-badge').textContent = `الدرس ${lesson.id} من ${lessonsData.length}`;
+            document.getElementById('lesson-part-badge').textContent = lesson.part === 1 ? 'القسم الأول' : 'القسم الثاني';
+            document.getElementById('lesson-title').textContent = lesson.title;
+            document.getElementById('lesson-subtitle').textContent = lesson.subtitle;
+            document.getElementById('lesson-status-badge').classList.toggle('hidden', !isCompleted);
+
+            const btn = document.getElementById('complete-lesson-btn');
+            btn.className = isCompleted
+                ? 'px-4 py-2.5 rounded-2xl font-bold text-sm bg-brand-600 text-white'
+                : 'px-4 py-2.5 rounded-2xl font-bold text-sm bg-slate-100 dark:bg-slate-800';
+            btn.textContent = isCompleted ? '✓ تم إكمال الدرس' : '○ تحديد كمكتمل';
+
+            document.getElementById('prev-lesson-btn').disabled = lesson.id === 1;
+            document.getElementById('next-lesson-btn').disabled = lesson.id === lessonsData.length;
+
+            ['summary', 'sim', 'flashcards', 'quiz'].forEach(t => {
+                document.getElementById(`tab-${t}`).className = `tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold ${t === appState.activeTab ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}`;
+            });
+
+            const c = document.getElementById('tab-content');
+            if (appState.activeTab === 'summary') renderSummaryTab(lesson, c);
+            else if (appState.activeTab === 'sim') renderSimTab(lesson, c);
+            else if (appState.activeTab === 'flashcards') renderFlashcardsTab(lesson, c);
+            else renderQuizTab(lesson, c);
+        }
+
+        function switchTab(t) { appState.activeTab = t; saveState(); renderLesson(); }
+        function toggleLessonComplete() {
+            const id = appState.currentLessonId;
+            appState.completedLessons = appState.completedLessons.includes(id)
+                ? appState.completedLessons.filter(x => x !== id)
+                : [...appState.completedLessons, id];
+            saveState(); renderSidebar(); renderLesson();
+        }
+        function navigateLesson(d) {
+            const n = appState.currentLessonId + d;
+            if (n >= 1 && n <= lessonsData.length) { appState.currentLessonId = n; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); scrollTo({ top: 0, behavior: 'smooth' }); }
+        }
+
+        function renderSummaryTab(lesson, c) {
+            c.innerHTML = `
+                <div class="p-4 rounded-3xl bg-amber-50 dark:bg-amber-950/40 border border-amber-400/60 text-xs sm:text-sm font-semibold">⚠️ ${lesson.safetyWarning}</div>
+                ${lesson.sections.map(s => `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+                        <h4 class="font-extrabold text-base sm:text-lg">${s.icon} ${s.title}</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                            <div class="p-3.5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30"><strong>الأعراض:</strong> ${s.symptoms}</div>
+                            <div class="p-3.5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30"><strong>التشخيص:</strong> ${s.diagnosis}</div>
+                            <div class="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30"><strong>الإصلاح:</strong> ${s.repair}</div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-emerald-700 dark:text-emerald-300 font-bold">✅ التحقق: ${s.verification}</p>
+                    </div>
+                `).join('')}
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+                    <table class="w-full text-right text-xs sm:text-sm">
+                        <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-3">الكود/القيمة</th><th class="p-3">المعنى</th><th class="p-3">الملاحظة</th></tr></thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                            ${(lesson.dtcTable || []).map(r => `<tr><td class="p-3 font-mono font-black text-brand-600">${r.code}</td><td class="p-3 font-bold">${r.meaning}</td><td class="p-3">${r.cause}</td></tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
+        }
+
+        function renderSimTab(lesson, c) {
+            if (lesson.simType === 'errorDecoder') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+                    <h3 class="font-black text-lg">🧭 محاكي أكواد أخطاء Xbox One (E100 - E106)</h3>
+                    <select id="err-sel" onchange="showErr()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">
+                        <option value="E100">E100</option><option value="E101">E101</option><option value="E102">E102</option><option value="E105">E105</option><option value="E106">E106</option>
+                    </select>
+                    <div id="err-out" class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/30 font-bold text-sm"></div>
+                </div>`;
+                showErr();
+                return;
+            }
+
+            if (lesson.simType === 'powerRails') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">⚡ محاكي ومخطط جهود مزود الطاقة (PSU) لـ Xbox One</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر الإصدار ثم حالة العطل لمعاينة القيم المتوقعة بالملتيميتر.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <select id="psu-model" onchange="updatePsuSim()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-xs sm:text-sm">
+                            <option value="fat">Xbox One Fat (220W خارجي)</option>
+                            <option value="s">Xbox One S (120W داخلي)</option>
+                            <option value="x">Xbox One X (245W داخلي)</option>
+                        </select>
+                        <select id="psu-state" onchange="updatePsuSim()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-xs sm:text-sm">
+                            <option value="standby">وضع الاستعداد (Standby)</option>
+                            <option value="on">وضع التشغيل (Power On)</option>
+                            <option value="short">حالة قصر 12V (Short Circuit)</option>
+                        </select>
+                    </div>
+                    <div id="psu-sim-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                    <div id="psu-sim-note" class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-bold"></div>
+                </div>`;
+                updatePsuSim();
+                return;
+            }
+
+            if (lesson.simType === 'flashEeprom') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">💾 حاسبة ومقارنة ترقية الهارد ديسك (HDD → SSD)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">احسب المساحة الفعلية المتاحة للألعاب بعد خصم أقسام النظام وتقدير تحسن السرعة.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <select id="hdd-cap" onchange="calcHddUpgrade()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                            <option value="500">500 GB</option>
+                            <option value="1000" selected>1 TB (1000 GB)</option>
+                            <option value="2000">2 TB (2000 GB)</option>
+                        </select>
+                        <select id="hdd-type" onchange="calcHddUpgrade()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                            <option value="hdd">HDD ميكانيكي (5400 RPM)</option>
+                            <option value="ssd" selected>SATA SSD (2.5")</option>
+                        </select>
+                    </div>
+                    <div id="hdd-out" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                </div>`;
+                calcHddUpgrade();
+                return;
+            }
+
+            if (lesson.simType === 'retimerSim') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-3">
+                    <h3 class="font-black text-lg">🖥️ فحص أعطال HDMI Retimer</h3>
+                    <p class="text-sm">إذا كانت الدقة 640x480 أو يوجد قصر على مكثفات TDP158/75DP159 بعد التأكد من المنفذ، فالشريحة تحتاج استبدالاً.</p>
+                </div>`;
+                return;
+            }
+
+            c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-3">
+                <h3 class="font-black text-lg">🔬 مرجع سريع: ${lesson.title}</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300">${lesson.subtitle}</p>
+            </div>`;
+        }
+
+        function showErr() {
+            const map = {
+                E100: 'فشل المرحلة الثانية من التحديث — تحقق من بوردة قارئ الأقراص الأصلية.',
+                E101: 'خطأ في التحديث — جرّب فلاشة USB سريعة مهيأة NTFS مع OSU1.',
+                E102: 'خطأ في إعادة الضبط/التحديث — افحص سلامة القرص الصلب.',
+                E105: 'فشل تركيب قسم النظام — افحص أو استبدل القرص الصلب (HDD/SSD).',
+                E106: 'ملفات النظام تالفة — تحقق من الهارد ديسك ثم مرر OSU1.'
+            };
+            document.getElementById('err-out').textContent = map[document.getElementById('err-sel').value];
+        }
+
+        function updatePsuSim() {
+            const m = document.getElementById('psu-model').value;
+            const s = document.getElementById('psu-state').value;
+            const grid = document.getElementById('psu-sim-grid');
+            const note = document.getElementById('psu-sim-note');
+
+            let cards = [];
+            let msg = '';
+
+            if (m === 'fat') {
+                if (s === 'standby') {
+                    cards = [
+                        { l: '5V Standby', v: '5.02 V', ok: true },
+                        { l: '12V Main', v: '0.00 V (مفصول)', ok: true },
+                        { l: 'لمبة المحول', v: 'برتقالي ثابت', ok: true }
+                    ];
+                    msg = '✅ وضع الاستعداد سليم لمحول Xbox One Fat الخارجي.';
+                } else if (s === 'on') {
+                    cards = [
+                        { l: '5V Standby', v: '5.00 V', ok: true },
+                        { l: '12V Main', v: '12.05 V', ok: true },
+                        { l: 'لمبة المحول', v: 'أبيض ثابت', ok: true }
+                    ];
+                    msg = '✅ الجهاز في وضع التشغيل الطبيعي.';
+                } else {
+                    cards = [
+                        { l: '5V Standby', v: 'متذبذب / 0V', ok: false },
+                        { l: '12V - GND', v: '0.2 Ω (Short)', ok: false },
+                        { l: 'لمبة المحول', v: 'تطفئ / برتقالي', ok: false }
+                    ];
+                    msg = '🔥 قصر على خط 12V أو موسفتات دائرة المعالج أدى لفصل المحول.';
+                }
+            } else {
+                const watt = m === 's' ? '120W' : '245W';
+                if (s === 'standby') {
+                    cards = [
+                        { l: 'خرج PSU الداخلي', v: '12.02 V DC', ok: true },
+                        { l: '3.3V / 5V STBY', v: 'متوفرة على اللوحة', ok: true },
+                        { l: 'القدرة', v: watt, ok: true }
+                    ];
+                    msg = '✅ في One S و One X يخرج مزود الطاقة الداخلي 12V DC مستمرة حتى في وضع الاستعداد.';
+                } else if (s === 'on') {
+                    cards = [
+                        { l: 'خرج PSU الداخلي', v: '12.00 V DC', ok: true },
+                        { l: 'مروحة التبريد', v: 'تدور بهدوء', ok: true },
+                        { l: 'الاستهلاك', v: m === 's' ? '~60-85W' : '~150-180W', ok: true }
+                    ];
+                    msg = '✅ جميع جهود التغذية مستقرة واللوحة تعمل طبيعياً.';
+                } else {
+                    cards = [
+                        { l: 'خرج PSU الداخلي', v: 'يهبط لـ 0V فوراً', ok: false },
+                        { l: '12V - GND', v: '0.00 Ω (Short)', ok: false },
+                        { l: 'استجابة الجهاز', v: 'Beep ثم انطفاء', ok: false }
+                    ];
+                    msg = '🔥 وجود قصر صريح على اللوحة الأم (غالباً موسفت High-Side أو مكثف MLCC).';
+                }
+            }
+
+            grid.innerHTML = cards.map(c => `
+                <div class="p-4 rounded-2xl border-2 text-center ${c.ok ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-400' : 'bg-rose-50 dark:bg-rose-950/30 border-rose-400'}">
+                    <p class="text-xs font-bold text-slate-500 dark:text-slate-400">${c.l}</p>
+                    <p class="font-mono text-lg font-black mt-1 ${c.ok ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-400'}">${c.v}</p>
+                </div>
+            `).join('');
+            note.textContent = msg;
+        }
+
+        function calcHddUpgrade() {
+            const cap = parseInt(document.getElementById('hdd-cap').value, 10);
+            const type = document.getElementById('hdd-type').value;
+            const realGb = Math.round(cap * 0.931);
+            const usableGames = Math.max(0, realGb - 135);
+            const readSpeed = type === 'ssd' ? '500 - 550 MB/s' : '80 - 110 MB/s';
+            const bootEst = type === 'ssd' ? 'أسرع بـ 35% - 50%' : 'السرعة القياسية';
+
+            document.getElementById('hdd-out').innerHTML = `
+                <div class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/30 border border-brand-300 text-center">
+                    <p class="text-xs font-bold text-slate-500">المساحة الفعلية للألعاب</p>
+                    <p class="font-mono text-xl font-black text-brand-700 dark:text-brand-400 mt-1">~${usableGames} GB</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-300 text-center">
+                    <p class="text-xs font-bold text-slate-500">سرعة القراءة المتوقعة</p>
+                    <p class="font-mono text-xl font-black text-sky-700 dark:text-sky-400 mt-1">${readSpeed}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 text-center">
+                    <p class="text-xs font-bold text-slate-500">تحسن الإقلاع والتحميل</p>
+                    <p class="font-base font-black text-emerald-700 dark:text-emerald-400 mt-1">${bootEst}</p>
+                </div>
+            `;
+        }
+
+        function renderFlashcardsTab(lesson, c) {
+            c.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">انقر على أي بطاقة لعرض الإجابة</p>
+                    <span class="px-3 py-1 rounded-full text-xs font-black bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-400">${lesson.flashcards.length} بطاقات تعليمية</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">${lesson.flashcards.map((fc, i) => `
+                <div onclick="this.querySelector('.fc-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-48 cursor-pointer">
+                    <div class="fc-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+                        <div class="absolute inset-0 backface-hidden rounded-3xl p-6 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-center font-extrabold">س${i+1}: ${fc.q}</div>
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl p-6 bg-brand-600 text-white flex items-center justify-center text-center font-bold">${fc.a}</div>
+                    </div>
+                </div>`).join('')}</div>`;
+        }
+
+        function renderQuizTab(lesson, c) {
+            currentQuizAnswers = {};
+            c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                ${lesson.quiz.map((q, qi) => `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2">
+                    <p class="font-extrabold">${qi+1}. ${q.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.options.map((o, oi) => `<button onclick="selOpt(${qi},${oi})" class="q-opt-${qi} p-3 rounded-xl text-right text-xs sm:text-sm bg-white dark:bg-slate-900 border">${o}</button>`).join('')}</div>
+                    <div id="exp-${qi}" class="hidden text-xs sm:text-sm font-bold pt-1"></div>
+                </div>`).join('')}
+                <button onclick="submitQuiz(${lesson.id})" class="px-6 py-3 rounded-2xl bg-brand-600 text-white font-extrabold text-sm">✓ تصحيح الاختبار</button>
+                <div id="quiz-final-result" class="font-black"></div>
+            </div>`;
+        }
+        function selOpt(qi, oi) {
+            currentQuizAnswers[qi] = oi;
+            document.querySelectorAll(`.q-opt-${qi}`).forEach((b, i) => b.className = `q-opt-${qi} p-3 rounded-xl text-right text-xs sm:text-sm border ${i === oi ? 'bg-brand-600 text-white border-brand-600' : 'bg-white dark:bg-slate-900'}`);
+        }
+        function submitQuiz(id) {
+            const l = lessonsData.find(x => x.id === id);
+            if (Object.keys(currentQuizAnswers).length < l.quiz.length) return showToast('⚠️ أجب عن جميع الأسئلة أولاً');
+            let score = 0;
+            l.quiz.forEach((q, qi) => {
+                const ok = currentQuizAnswers[qi] === q.correct; if (ok) score++;
+                const exp = document.getElementById(`exp-${qi}`); exp.classList.remove('hidden');
+                exp.textContent = (ok ? '✅ ' : '❌ ') + q.exp;
+            });
+            appState.quizScores[id] = Math.max(score, appState.quizScores[id] || 0);
+            if (score >= 3 && !appState.completedLessons.includes(id)) appState.completedLessons.push(id);
+            saveState(); renderSidebar();
+            document.getElementById('quiz-final-result').textContent = `النتيجة: ${score} / ${l.quiz.length}`;
+        }
+
+        document.getElementById('global-search').addEventListener('input', e => {
+            const q = e.target.value.trim().toLowerCase(), box = document.getElementById('search-results');
+            if (!q) return box.classList.add('hidden');
+            const m = lessonsData.filter(l => (l.title + l.subtitle).toLowerCase().includes(q));
+            box.innerHTML = m.length ? m.map(x => `<button onclick="jumpLesson(${x.id})" class="w-full text-right p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 block text-xs font-bold">${x.id}. ${x.title}</button>`).join('') : '<p class="p-2 text-xs text-center">لا نتائج</p>';
+            box.classList.remove('hidden');
+        });
+        function jumpLesson(id) { document.getElementById('search-results').classList.add('hidden'); appState.currentLessonId = id; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); }
+
+        function openCertificateModal() {
+            document.getElementById('cert-progress').textContent = `${Math.round((appState.completedLessons.length / lessonsData.length) * 100)}%`;
+            document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ar-EG');
+            const inp = document.getElementById('student-name-input'); inp.value = appState.studentName || '';
+            inp.oninput = e => { appState.studentName = e.target.value; saveState(); };
+            document.getElementById('certificate-modal').classList.remove('hidden'); document.getElementById('certificate-modal').classList.add('flex');
+        }
+        function closeCertificateModal() { document.getElementById('certificate-modal').classList.add('hidden'); document.getElementById('certificate-modal').classList.remove('flex'); }
+
+        document.getElementById('theme-toggle').addEventListener('click', () => { appState.darkMode = !appState.darkMode; saveState(); document.documentElement.classList.toggle('dark', appState.darkMode); });
+        const sidebar = document.getElementById('sidebar'), overlay = document.getElementById('sidebar-overlay');
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => { sidebar.classList.toggle('translate-x-full'); overlay.classList.toggle('hidden'); });
+        function closeMobileSidebar() { sidebar.classList.add('translate-x-full'); overlay.classList.add('hidden'); }
+        overlay.addEventListener('click', closeMobileSidebar);
+        function resetProgress() { localStorage.removeItem(STORAGE_KEY); appState.completedLessons = []; appState.quizScores = {}; appState.currentLessonId = 1; saveState(); renderSidebar(); renderLesson(); showToast('تمت إعادة التعيين'); }
+
+        window.onload = () => { loadState(); updateProgressUI(); renderSidebar(); renderLesson(); };
+    </script>
+</body>
+</html>

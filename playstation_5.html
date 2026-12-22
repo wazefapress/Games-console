@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية المعرفة لصيانة أجهزة PlayStation 5 (Fat / Slim / Pro / Digital)</title>
+
+    <!-- كود تحسين محركات البحث (SEO) -->
+    <meta name="description" content="منصة تعليمية وتفاعلية متكاملة لصيانة وتشخيص وإصلاح أجهزة PlayStation 5 بكافة إصداراتها (CFI-1000/1100/1200 Fat، CFI-2000 Slim، CFI-7000 Pro، Digital) تشمل 15 وحدة، محاكيات، بطاقات تعليمية، اختبارات، وشهادة إتمام.">
+    <meta name="keywords" content="صيانة PS5, إصلاح PlayStation 5, CFI-1200, CFI-2000, CFI-7000, Liquid Metal, ADP-400FR, MN864739, HDMI 2.1, M.2 NVMe Gen4, CE-108255-1, SU-101312-8">
+    <meta name="author" content="هيثم زيدان">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#003791">
+
+    <!-- Tailwind CSS + الخطوط + الأيقونات -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Cairo', 'Tajawal', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff', 100: '#dbeafe', 500: '#0070d1',
+                            600: '#003791', 700: '#002a70', 800: '#001e52', 900: '#001233'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', 'Tajawal', sans-serif; scroll-behavior: smooth; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-modal, #certificate-modal * { visibility: visible; }
+            #certificate-modal { position: fixed; inset: 0; background: white !important; padding: 0 !important; }
+            .no-print { display: none !important; }
+        }
+        .support-section { background: linear-gradient(to left, #eff6ff, #e0f2fe, #f8fafc); border-top: 1px solid #e2e8f0; }
+        .dark .support-section { background: linear-gradient(to left, #001233, #0f172a, #020617); border-top-color: #1e293b; }
+        .support-card { background-color: rgba(255,255,255,0.95); border: 1px solid rgba(147,197,253,0.85); border-radius: 1.5rem; }
+        .dark .support-card { background-color: rgba(15,23,42,0.9); border-color: rgba(51,65,85,0.8); }
+        .support-heart-icon { width: 48px; height: 48px; border-radius: 1rem; background: linear-gradient(135deg, #0070d1, #003791); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+        .btn-patreon { background: linear-gradient(to left, #ff424d, #e63946); color: #fff !important; border-radius: 1rem; padding: 0.85rem 1.5rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800" aria-label="القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <i class="fa-brands fa-playstation text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">أكاديمية المعرفة</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">صيانة أجهزة PlayStation 5 (Fat / Slim / Pro / Digital)</p>
+                </div>
+            </div>
+
+            <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+                <input type="text" id="global-search" placeholder="ابحث في الدروس، الموديلات (CFI-1200, 2000, 7000)، أو MN864739..." class="w-full pr-10 pl-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <div id="search-results" class="hidden absolute top-full mt-2 w-full bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 max-h-80 overflow-y-auto z-50 p-2"></div>
+            </div>
+
+            <div class="flex items-center gap-2 order-2 md:order-3">
+                <div class="hidden xl:flex flex-col items-end min-w-[135px]">
+                    <div class="flex items-center justify-between w-full text-xs font-bold mb-1">
+                        <span>التقدم العام</span>
+                        <span id="progress-text" class="text-brand-600 dark:text-sky-400">0% (0/15)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-brand-500 to-brand-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <button onclick="shareApp()" class="px-3 py-2 rounded-xl bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-share-nodes"></i><span class="hidden sm:inline">مشاركة</span></button>
+                <button onclick="installApp()" class="px-3 py-2 rounded-xl bg-blue-500/10 text-blue-700 dark:text-sky-300 border border-blue-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-download"></i><span class="hidden sm:inline">تثبيت</span></button>
+                <button onclick="openCertificateModal()" class="px-3 py-2 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-award"></i><span class="hidden md:inline">الشهادة</span></button>
+                <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800" title="الوضع الليلي/النهاري">
+                    <i class="fa-solid fa-moon dark:hidden"></i><i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-[1600px] mx-auto w-full px-3 sm:px-6 pt-3">
+        <a href="https://electronics.haythamzeidan.workers.dev/" class="inline-flex items-center gap-2 text-xs font-bold text-brand-600 dark:text-sky-400 hover:underline">
+            <i class="bi bi-arrow-right-circle-fill text-sm"></i><span>العودة إلى الصفحة الرئيسية</span>
+        </a>
+    </div>
+
+    <!-- المحتوى الرئيسي والقائمة الجانبية -->
+    <div class="flex-1 max-w-[1600px] w-full mx-auto flex relative">
+        <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+        <aside id="sidebar" class="fixed lg:sticky top-[65px] right-0 z-30 w-80 h-[calc(100vh-65px)] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 overflow-y-auto transition-transform duration-300 translate-x-full lg:translate-x-0 shrink-0 flex flex-col justify-between">
+            <div class="p-4 space-y-6">
+                <div>
+                    <h2 class="text-xs font-extrabold text-brand-600 dark:text-sky-400 mb-2.5 px-2">القسم الأول: الأساسيات، الفحص، الطاقة، والإقلاع</h2>
+                    <nav id="nav-part-1" class="space-y-1.5"></nav>
+                </div>
+                <div>
+                    <h2 class="text-xs font-extrabold text-brand-500 dark:text-sky-300 mb-2.5 pt-2 border-t border-slate-200 dark:border-slate-800 px-2">القسم الثاني: الأعطال المتقدمة، الشرائح، وإعادة اللحام</h2>
+                    <nav id="nav-part-2" class="space-y-1.5"></nav>
+                </div>
+            </div>
+            <div class="p-4 m-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-xs space-y-1">
+                <p class="font-bold">إعداد: فني مهندس/ هيثم زيدان</p>
+                <p class="text-slate-500 dark:text-slate-400">طولكرم - فلسطين • جوال: 0599827982</p>
+                <button onclick="resetProgress()" class="mt-2 text-[11px] text-rose-600 dark:text-rose-400 hover:underline font-semibold">إعادة تعيين التقدم المحفوظ</button>
+            </div>
+        </aside>
+
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div class="space-y-2 max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="lesson-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-600 dark:bg-brand-900/60 dark:text-sky-300">الدرس 1 من 15</span>
+                            <span id="lesson-part-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800">القسم الأول</span>
+                            <span id="lesson-status-badge" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300">✓ مكتمل</span>
+                        </div>
+                        <h2 id="lesson-title" class="text-xl sm:text-2xl lg:text-3xl font-black"></h2>
+                        <p id="lesson-subtitle" class="text-sm sm:text-base text-slate-600 dark:text-slate-400"></p>
+                    </div>
+                    <button id="complete-lesson-btn" onclick="toggleLessonComplete()" class="px-4 py-2.5 rounded-2xl font-bold text-sm transition flex items-center gap-2 shrink-0"></button>
+                </div>
+
+                <!-- التبويبات الأربعة -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+                    <button onclick="switchTab('summary')" id="tab-summary" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">📖 الملخص التفاعلي</button>
+                    <button onclick="switchTab('sim')" id="tab-sim" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🔬 الرسوم والمحاكيات</button>
+                    <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🗂️ البطاقات التعليمية</button>
+                    <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🎯 الاختبار القصير</button>
+                </div>
+            </div>
+
+            <div id="tab-content" class="space-y-6"></div>
+
+            <div class="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <button id="prev-lesson-btn" onclick="navigateLesson(-1)" class="px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold text-sm disabled:opacity-40">→ الدرس السابق</button>
+                <button id="next-lesson-btn" onclick="navigateLesson(1)" class="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm disabled:opacity-40">الدرس التالي ←</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- نافذة الشهادة القابلة للطباعة -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 bg-slate-900/75 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white text-slate-900 max-w-3xl w-full rounded-3xl p-6 sm:p-10 shadow-2xl border-8 border-double border-brand-600 relative my-auto text-center space-y-4">
+            <button onclick="closeCertificateModal()" class="no-print absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 font-bold">✕</button>
+            <i class="fa-brands fa-playstation text-5xl text-brand-600"></i>
+            <p class="text-sm font-bold text-brand-600">أكاديمية المعرفة لصيانة أجهزة PlayStation 5</p>
+            <h2 class="text-3xl font-black">شهادة إتمام دورة تدريبية متخصصة</h2>
+            <input type="text" id="student-name-input" placeholder="اكتب اسمك الكامل هنا للطباعة..." class="max-w-md w-full text-center text-xl font-black text-brand-600 border-b-2 border-dashed border-brand-500 focus:outline-none py-1 bg-transparent">
+            <p class="text-sm text-slate-700 max-w-2xl mx-auto">قد أتم بنجاح البرنامج التدريبي في صيانة وتشخيص وإصلاح أجهزة PlayStation 5 بكافة إصداراتها (CFI-1000/1100/1200 Fat، CFI-2000 Slim، CFI-7000 Pro، و Digital Edition).</p>
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t text-xs sm:text-sm">
+                <div><p class="text-slate-500">نسبة الإنجاز</p><p id="cert-progress" class="font-black text-brand-600 text-base">0%</p></div>
+                <div><p class="text-slate-500">إشراف واعتماد</p><p class="font-black">م. هيثم زيدان</p></div>
+                <div><p class="text-slate-500">تاريخ الإصدار</p><p id="cert-date" class="font-bold"></p></div>
+            </div>
+            <div class="no-print pt-4 flex justify-center gap-3">
+                <button onclick="window.print()" class="px-6 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm">🖨️ طباعة / حفظ PDF</button>
+                <button onclick="closeCertificateModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 font-bold text-sm">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl text-sm font-semibold"></div>
+
+    <!-- قسم الدعم -->
+    <section class="support-section py-4 px-3 sm:px-6">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="support-card p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="support-heart-icon"><i class="fa-solid fa-heart"></i></div>
+                    <p class="font-bold text-sm">إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد:</p>
+                </div>
+                <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                    <i class="fa-brands fa-patreon text-lg"></i><span>ادعم المحتوى على Patreon</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="no-print bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="text-center sm:text-right space-y-1">
+                <p class="font-extrabold">أكاديمية المعرفة لصيانة أجهزة PlayStation 5 (Fat / Slim / Pro / Digital)</p>
+                <p class="text-slate-500 dark:text-slate-400">جميع الحقوق محفوظة © <span id="footer-year">2026</span> — تطوير وتصميم: <strong>هيثم زيدان</strong></p>
+            </div>
+            <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white font-bold">
+                <i class="fa-brands fa-github text-lg"></i><span>GitHub • wazefapress</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // قاعدة بيانات الدروس الـ 15 الخاصة بصيانة أجهزة PlayStation 5 (Fat / Slim / Pro / Digital)
+        const lessonsData = [
+            {
+                id: 1, part: 1,
+                title: "الفروق المعمارية بين إصدارات PlayStation 5 (CFI-1xxx Fat، CFI-2xxx Slim، CFI-7xxx Pro، Digital)",
+                subtitle: "CFI-1000/1100/1200 Fat (Disc & Digital)، CFI-2000 Slim بمحرك قابل للفصل، و CFI-7000 Pro مع Wi-Fi 7 و PSSR/ML.",
+                safetyWarning: "تنبيه: تختلف مزودات الطاقة، حواجز المعدن السائل، وآليات ربط محرك الأقراص بين إصدارات CFI؛ طابق رقم الموديل قبل أي صيانة.",
+                sections: [
+                    { title: "1. PS5 Fat (CFI-1000 / 1100 / 1200 - Disc & Digital)", icon: "📦", symptoms: "تصميم عمودي/أفقي ضخم مع تبريد بمعدن سائل (Liquid Metal).", diagnosis: "CFI-1200 أعاد تصميم اللوحة الأم وقلّص حجمها مع تغييرات في مراحل الطاقة والمشتت مقارنة بـ 1000/1100.", repair: "مراعاة فروق البراغي والحواجز العازلة حول APU.", verification: "مطابقة رمز CFI على الهيكل." },
+                    { title: "2. PS5 Slim (CFI-2000 - Detachable Disc Drive)", icon: "🎮", symptoms: "هيكل أصغر وسعة تخزين محسّنة مع محرك أقراص قابل للفصل.", diagnosis: "يتطلب ربطاً/مزامنة (Marriage/Pairing) عبر الشبكة مع خوادم سوني عند استبدال أو تركيب المحرك.", repair: "التحقق من سلامة موصل المحرك وقفل التثبيت.", verification: "قراءة الأقراص وعمل النظام." },
+                    { title: "3. PS5 Pro (CFI-7000 - Wi-Fi 7 & PSSR/ML)", icon: "✨", symptoms: "دعم Wi-Fi 7، ترقية معمارية للرسوميات، وتسريع ذكاء اصطناعي PSSR/ML.", diagnosis: "قدرة حرارية وطاقية أعلى تتطلب تهوية ممتازة وفحصاً دقيقاً لخطوط 12V والهوائيات.", repair: "تجنب انسداد فتحات السحب الخلفية والجانبية.", verification: "استقرار 4K 120Hz و PSSR." }
+                ],
+                dtcTable: [
+                    { code: "CFI-1xxx", meaning: "PS5 Fat (Disc/Digital)", cause: "1000/1100/1200 • Liquid Metal • PSU 350W-400W" },
+                    { code: "CFI-2000", meaning: "PS5 Slim", cause: "محرك أقراص قابل للفصل • يتطلب Pairing/Marriage" },
+                    { code: "CFI-7000", meaning: "PS5 Pro", cause: "Wi-Fi 7 • PSSR/ML • أحمال رسومية مرتفعة" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "ما أبرز ميزة في محرك أقراص PS5 Slim (CFI-2000)؟", a: "أنه قابل للفصل والتركيب، ويحتاج إلى ربط/مزامنة إلكترونية مع اللوحة الأم." },
+                    { q: "ماذا يميز CFI-1200 عن CFI-1000/1100؟", a: "إعادة تصميم اللوحة الأم، تصغير الهيكل، وتعديلات في المشتت وتوزيع المكونات." },
+                    { q: "ما أبرز الإضافات التقنية في PS5 Pro (CFI-7000)؟", a: "دعم Wi-Fi 7 وتسريع PSSR/ML لرفع جودة وإطارات العرض." },
+                    { q: "لماذا نتحقق من نسخة Digital مقابل Disc؟", a: "لتحديد وجود منفذ/مكونات المحرك وتوافق الصيانة." }
+                ],
+                quiz: [
+                    { q: "أي إصدار يتميز بمحرك أقراص قابل للفصل يتطلب Pairing؟", options: ["CFI-2000 (Slim)", "CFI-1000", "PS4 Pro", "PS3 Slim"], correct: 0, exp: "محرك Slim القابل للفصل يحتاج مزامنة." },
+                    { q: "CFI-7000 يشير إلى؟", options: ["PS5 Pro (Wi-Fi 7 / PSSR)", "PS5 Digital 2020", "PS4 Fat", "PSP"], correct: 0, exp: "سلسلة PS5 Pro." },
+                    { q: "أهم عامل تبريد أساسي في APU أجهزة PS5؟", options: ["Liquid Metal (معدن سائل)", "شمع حراري", "زيت محركات", "لا يوجد"], correct: 0, exp: "يعتمد على المعدن السائل مع حاجز عازل." },
+                    { q: "الهدف من تحديد رقم CFI قبل الفك؟", options: ["توافق PSU، الحواجز، وقطع الغيار", "تغيير لون الغلاف", "زيادة سعة RAM", "لا فائدة"], correct: 0, exp: "يمنع أخطاء الصيانة." },
+                    { q: "إصدار Digital يختلف عن Disc في؟", options: ["غياب محرك الأقراص المدمج في Fat", "نوع المعالج", "منفذ HDMI 2.1", "لا فرق"], correct: 0, exp: "يعتمد على التحميل الرقمي أو المحرك الملحق." }
+                ]
+            },
+            {
+                id: 2, part: 1,
+                title: "أدوات ومعدات ورشة صيانة PS5 (TR8/TR9 Torx Security، مجهر، ملتيميتر، فلاشة FAT32 لملف PS5UPDATE.PUP)",
+                subtitle: "مفكات TR8/TR9 Security، مجهر رقمي، ملتيميتر عالي الدقة، وتجهيز فلاشة FAT32 لملف PS5UPDATE.PUP.",
+                safetyWarning: "تجنب استخدام المفكات العادية غير المجوفة حتى لا تتلف رؤوس براغي الأمان؛ والتزم بمسار /PS5/UPDATE/PS5UPDATE.PUP.",
+                sections: [
+                    { title: "1. أدوات الفك والقياس واللحام", icon: "🧰", symptoms: "تلف البراغي أو اقتلاع وسادات HDMI 2.1.", diagnosis: "مفكات TR8/TR9 Torx Security + ملتيميتر + مجهر + محطة هواء ساخن مع فلكس.", repair: "عزل المناطق الحساسة وتفريغ الشحنات الساكنة (ESD).", verification: "عمل دقيق دون خدوش." },
+                    { title: "2. فلاشة FAT32 وملف PS5UPDATE.PUP", icon: "💾", symptoms: "تعذر التحديث في Safe Mode.", diagnosis: "تهيئة FAT32 وتأكيد المسار PS5/UPDATE/PS5UPDATE.PUP.", repair: "التحقق من سلامة الملف ومنفذ USB الخلفي.", verification: "اكتمال التحديث." }
+                ],
+                dtcTable: [
+                    { code: "TR8 / TR9", meaning: "Torx Security", cause: "لبراغي الهيكل والمشتت حسب الموديل" },
+                    { code: "FAT32 PUP", meaning: "تحديث النظام", cause: "المسار: /PS5/UPDATE/PS5UPDATE.PUP" }
+                ],
+                simType: "errorDecoder",
+                flashcards: [
+                    { q: "ما المسار الصحيح لملف تحديث PS5 على الفلاشة؟", a: "PS5/UPDATE/PS5UPDATE.PUP على نظام ملفات FAT32." },
+                    { q: "لماذا نحتاج مجهراً في صيانة PS5؟", a: "لفحص أرجل MN864739، دايودات ESD، ومكثفات MLCC الدقيقة." },
+                    { q: "ما خطر استخدام فلكس رديء؟", a: "تآكل المسارات أو حدوث جسور قصديرية تحت الشرائح." },
+                    { q: "أداة أساسية قبل حقن أي جهد؟", a: "ملتيميتر رقمي لقياس الممانعة الباردة." }
+                ],
+                quiz: [
+                    { q: "المسار الصحيح لملف تحديث PS5؟", options: ["PS5/UPDATE/PS5UPDATE.PUP", "PS4/UPDATE/PUP.DAT", "UPDATE/PS5.BIN", "ROOT/FW.PUP"], correct: 0, exp: "مطابق لبنية Safe Mode." },
+                    { q: "نظام الملفات المطلوب لفلاشة التحديث؟", options: ["FAT32", "NTFS", "APFS", "ReFS"], correct: 0, exp: "توافق كامل مع Safe Mode." },
+                    { q: "أداة فحص أرجل IC HDMI 2.1؟", options: ["مجهر دقيق", "مطرقة", "مقص", "شريط"], correct: 0, exp: "يكشف اللحام البارد والجسور." },
+                    { q: "قبل توصيل الطاقة نُجري؟", options: ["فحصاً بارداً بالممانعة", "تحديثاً عشوائياً", "إزالة المروحة", "لا شيء"], correct: 0, exp: "حماية للوحة." },
+                    { q: "حماية ESD تمنع؟", options: ["التفريغ الساكن وتلف الشرائح", "زيادة الحرارة", "امتلاء القرص", "لا شيء"], correct: 0, exp: "ضرورية للـ IC." }
+                ]
+            },
+            {
+                id: 3, part: 1,
+                title: "التعامل مع المعدن السائل (Liquid Metal Application، Dry Spots، وحواجز العزل حول APU)",
+                subtitle: "توزيع المعدن السائل، معالجة البقع الجافة (Dry Spots)، وحماية حواجز العزل حول APU.",
+                safetyWarning: "تحذير شديد: تسرب قطرة من المعدن السائل إلى اللوحة الأم قد يسبب قصراً كارثياً؛ لا تستخدم معجوناً تقليدياً مكان Liquid Metal على APU.",
+                sections: [
+                    { title: "1. Liquid Metal و Dry Spots", icon: "💧", symptoms: "إيقاف تشغيل بسبب الحرارة (Overheating Shutdown) أو ارتفاع مفاجئ للمروحة.", diagnosis: "تجمع المعدن السائل في الأسفل أو وجود بقع جافة (Dry Spots) على سطح APU أو المشتت.", repair: "إعادة توزيع طبقة رقيقة متساوية مع التحقق من سلامة الإسفنج/الحاجز العازل حول APU.", verification: "استقرار الحرارة أثناء اللعب." }
+                ],
+                dtcTable: [
+                    { code: "Dry Spots", meaning: "بقع جافة على APU", cause: "تسبب ارتفاعاً حاداً ومفاجئاً في الحرارة" },
+                    { code: "Barrier Seal", meaning: "حاجز العزل حول APU", cause: "يمنع تسرب المعدن السائل إلى SMD" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "ما سبب ظهور Dry Spots على معالج PS5؟", a: "عدم انتظام التوزيع أو انزياح المعدن السائل مع مرور الوقت." },
+                    { q: "لماذا نحافظ على الحاجز العازل حول APU؟", a: "لمنع تسرب المعدن السائل وحدوث قصر كهربائي على اللوحة." },
+                    { q: "كيف نوزع المعدن السائل بشكل صحيح؟", a: "بطبقة رقيقة جداً ومتساوية على APU وسطح التلامس في المشتت." },
+                    { q: "ما عرض تسرب المعدن السائل؟", a: "إطفاء مفاجئ، أخطاء تغذية، أو قصر على خطوط SMD." }
+                ],
+                quiz: [
+                    { q: "Dry Spots تعني؟", options: ["بقع جافة تمنع التبريد المتجانس", "تلف كابل HDMI", "امتلاء SSD", "لا شيء"], correct: 0, exp: "تسبب ارتفاعاً سريعاً للحرارة." },
+                    { q: "وظيفة الحاجز العازل حول APU؟", options: ["منع تسرب Liquid Metal", "زيادة سعة RAM", "تقوية Wi-Fi", "لا شيء"], correct: 0, exp: "يحمي من القصر." },
+                    { q: "عند إعادة توزيع المعدن السائل نستخدم؟", options: ["طبقة رقيقة ومتساوية", "كمية فائضة جداً", "معجوناً عادياً للـ APU", "لا شيء"], correct: 0, exp: "كفاءة وتفادٍ للتسرب." },
+                    { q: "إطفاء حراري متكرر في PS5 قد يشير لـ؟", options: ["Dry Spots أو انسداد المشتت", "نقص اللغة", "بطارية اليد", "لا شيء"], correct: 0, exp: "يُفحص التبريد فوراً." },
+                    { q: "أداة سحب الفائض بحذر؟", options: ["ماصة دقيقة أو مسحة مناسبة", "مفك حاد", "هواء مضغوط عشوائي", "لا شيء"], correct: 0, exp: "لتفادي التناثر." }
+                ]
+            },
+            {
+                id: 4, part: 1,
+                title: "الفحص البارد واكتشاف القصر (12V، 5V، 3.3V، 1.8V وخطوط APU/GDDR6)",
+                subtitle: "قياس ممانعات 12V و 5V و 3.3V و 1.8V وخطوط APU/GDDR6 لتشخيص انعدام الطاقة.",
+                safetyWarning: "افصل مزود الطاقة كلياً قبل القياس؛ قصر 12V المباشر قد يتلف PSU عند الاختبار.",
+                sections: [
+                    { title: "1. خطوط التغذية الرئيسية", icon: "🔍", symptoms: "لا توجد استجابة لزر الطاقة أو صفارة دون إقلاع.", diagnosis: "قياس 12V، 5V، 3.3V، 1.8V، ومقارنة ممانعات APU/GDDR6.", repair: "عزل المكثف أو الموسفت المقصور قبل التوصيل.", verification: "عودة الممانعات للحد الطبيعي." }
+                ],
+                dtcTable: [
+                    { code: "12V / 5V", meaning: "الخطوط الرئيسية", cause: "تغذي PSU والمراوح والمنافذ" },
+                    { code: "3.3V / 1.8V", meaning: "خطوط المنطق والذاكرة", cause: "أي قصر يعطل تسلسل الإقلاع" }
+                ],
+                simType: "powerRails",
+                flashcards: [
+                    { q: "ما الخطوط الأساسية في الفحص البارد للوحة PS5؟", a: "12V، 5V، 3.3V، 1.8V، وخطوط APU/GDDR6." },
+                    { q: "ماذا يعني قصر 12V مع GND؟", a: "وجود عنصر مقصور (مكثف/موسفت/ممرحلة) يجب عزله فوراً." },
+                    { q: "لماذا نقارن ممانعة APU بمخطط مرجعي؟", a: "لأن قيمتها منخفضة بطبيعتها ولا تعني دائماً عطلاً." },
+                    { q: "ما خطوة ما بعد إزالة القصر؟", a: "إعادة القياس البارد ثم اختبار تسلسل الجهد." }
+                ],
+                quiz: [
+                    { q: "من خطوط الفحص البارد في PS5؟", options: ["12V، 5V، 3.3V، 1.8V", "240V AC", "USB-C PD فقط", "لا شيء"], correct: 0, exp: "خطوط تغذية جوهرية." },
+                    { q: "شرط الفحص البارد السليم؟", options: ["فصل PSU والطاقة كلياً", "تشغيل اللعبة", "توصيل HDMI", "لا شيء"], correct: 0, exp: "أمان تام." },
+                    { q: "قصر 12V المباشر يستدعي؟", options: ["عزل العنصر المقصور قبل التشغيل", "تحديث النظام", "تغيير الكابل", "لا شيء"], correct: 0, exp: "يمنع تلف PSU." },
+                    { q: "خط 3.3V يخدم؟", options: ["دوائر التحكم والمنطق", "المروحة فقط", "الغطاء", "لا شيء"], correct: 0, exp: "مهم للإقلاع." },
+                    { q: "أداة تحديد المكون المقصور بدقة؟", options: ["حقن جهد محدود مع كاميرا حرارية", "مفك", "مقص", "لا شيء"], correct: 0, exp: "دقة عالية." }
+                ]
+            },
+            {
+                id: 5, part: 1,
+                title: "مزودات الطاقة الداخلية PSU (ADP-400FR، ADP-400DR، وموديلات Slim/Pro)",
+                subtitle: "تشخيص أعطال مزودات الطاقة ADP-400FR و ADP-400DR وفروقها في Fat و Slim و Pro.",
+                safetyWarning: "مكثفات الجهد العالي في PSU تحتفظ بالطاقة؛ لا تلمس نقاط 220V/110V أثناء الفحص.",
+                sections: [
+                    { title: "1. PSU ADP-400FR / ADP-400DR", icon: "⚡", symptoms: "انطفاء مفاجئ تحت الضغط أو غياب 12V.", diagnosis: "تدهور مرحلة 12V أو دوائر الحماية في PSU.", repair: "فحص الخرج، غياب القصر على اللوحة، واستبدال PSU بآخر متوافق.", verification: "ثبات 12V أثناء اللعب." }
+                ],
+                dtcTable: [
+                    { code: "ADP-400FR", meaning: "PSU PS5 Fat", cause: "يفحص خرج 12V والاستقرار تحت الحمل" },
+                    { code: "ADP-400DR", meaning: "PSU PS5 Fat", cause: "مراجعة متوافقة ضمن عائلة 400W" }
+                ],
+                simType: "powerRails",
+                flashcards: [
+                    { q: "ما أبرز فرق عملي في تشخيص PSU؟", a: "فحص الجهد مع الحمل وليس بدونه فقط." },
+                    { q: "لماذا نفصل اللوحة قبل الحكم على PSU؟", a: "لأن قصر 12V على اللوحة الأم قد يسقط خرج PSU." },
+                    { q: "ما عرض ضعف PSU أثناء اللعب؟", a: "انطفاء فوري عند الانتقال لمشهد رسومي ثقيل." },
+                    { q: "هل نبدل PSU دون فحص بارد؟", a: "لا، لتفادي إتلاف المزود الجديد." }
+                ],
+                quiz: [
+                    { q: "ADP-400FR و ADP-400DR يرتبطان بـ؟", options: ["مزودات طاقة PS5", "عدسات Blu-ray", "مراوح M.2", "لا شيء"], correct: 0, exp: "عائلة مزودات PS5." },
+                    { q: "انطفاء الجهاز تحت الضغط قد يشير لـ؟", options: ["ضعف PSU أو هبوط 12V", "تلف الكابل", "نقص اللغة", "لا شيء"], correct: 0, exp: "يُفحص تحت الحمل." },
+                    { q: "قبل استبدال PSU نتحقق من؟", options: ["غياب القصر على اللوحة الأم", "لون الغلاف", "حجم SSD", "لا شيء"], correct: 0, exp: "حماية للمزود الجديد." },
+                    { q: "فحص 12V المستقر يؤكد؟", options: ["قدرة المزود على تلبية الحمل", "سلامة العدسة", "سرعة Wi-Fi", "لا شيء"], correct: 0, exp: "مؤشر مهم." },
+                    { q: "مكثفات PSU العالية قد تبقى مشحونة؟", options: ["نعم، تتطلب حذراً وفصلاً", "لا أبداً", "فقط في Slim", "لا شيء"], correct: 0, exp: "سلامة مهنية." }
+                ]
+            },
+            {
+                id: 6, part: 1,
+                title: "أكواد أخطاء النظام والوضع الآمن (Safe Mode، CE-108255-1، SU-101312-8، NW-102265-6)",
+                subtitle: "فك شيفرة CE-108255-1 و SU-101312-8 و NW-102265-6 وإجراءات Safe Mode.",
+                safetyWarning: "إعادة الضبط الكاملة تمسح البيانات؛ جرّب إعادة بناء قاعدة البيانات أولاً.",
+                sections: [
+                    { title: "1. Safe Mode وأكواد PS5", icon: "📟", symptoms: "إغلاق الألعاب أو فشل تحديث أو تعذر الاتصال.", diagnosis: "CE-108255-1 (انهيار لعبة/نظام)، SU-101312-8 (تحديث/توافق)، NW-102265-6 (شبكة).", repair: "التحديث، إعادة بناء قاعدة البيانات، أو التحقق من العتاد عند تكرار الخطأ.", verification: "تشغيل مستقر." }
+                ],
+                dtcTable: [
+                    { code: "CE-108255-1", meaning: "انهيار لعبة / نظام", cause: "تحديث، بيانات، أو استقرار عتادي" },
+                    { code: "SU-101312-8", meaning: "فشل تحديث النظام", cause: "فحص PUP، USB، أو مكونات الربط" },
+                    { code: "NW-102265-6", meaning: "خطأ شبكة", cause: "فحص الراوتر، LAN، أو Wi-Fi" }
+                ],
+                simType: "errorDecoder",
+                flashcards: [
+                    { q: "ماذا يشير كود CE-108255-1؟", a: "إلى انهيار لعبة أو تطبيق وقد يرتبط بالبرمجيات أو الاستقرار." },
+                    { q: "ما خطوات Safe Mode الأولية؟", a: "إعادة التشغيل، تحديث النظام، وإعادة بناء قاعدة البيانات." },
+                    { q: "كيف نفحص SU-101312-8؟", a: "بالتحقق من ملف PUP، منفذ USB، وتوافق المكونات." },
+                    { q: "متى نلجأ لإعادة التهيئة؟", a: "بعد استبعاد الحلول غير المدمرة وأخذ نسخة احتياطية." }
+                ],
+                quiz: [
+                    { q: "كود CE-108255-1 يرتبط غالباً بـ؟", options: ["انهيار لعبة أو تطبيق", "كسر منفذ LAN", "نقص الصوت", "لا شيء"], correct: 0, exp: "يحتاج تحديثاً أو فحصاً." },
+                    { q: "كود SU-101312-8 يتعلق بـ؟", options: ["تحديث النظام", "لون اليد", "حجم الشاشة", "لا شيء"], correct: 0, exp: "تحقق من PUP والمكونات." },
+                    { q: "NW-102265-6 يشير إلى؟", options: ["مشكلة شبكة", "تلف المروحة", "فصل SSD", "لا شيء"], correct: 0, exp: "فحص الاتصال." },
+                    { q: "إجراء يحافظ على البيانات غالباً؟", options: ["Rebuild Database", "Reset Factory", "فصل الكهرباء", "لا شيء"], correct: 0, exp: "إصلاح الفهرس." },
+                    { q: "فلاشة التحديث تستخدم؟", options: ["FAT32 ومسار PS5/UPDATE", "NTFS", "EXFAT فقط", "لا شيء"], correct: 0, exp: "توافق Safe Mode." }
+                ]
+            },
+            {
+                id: 7, part: 1,
+                title: "دوائر VRM والموسفتات وشرائح تنظيم الجهد (مراحل APU و GDDR6 و MLCC)",
+                subtitle: "تشخيص أعطال VRM، الموسفتات، ومكثفات MLCC على خطوط APU و GDDR6.",
+                safetyWarning: "قصر مكثف MLCC واحد على خط تغذية قد يمنع الإقلاع؛ اعزله بدقة.",
+                sections: [
+                    { title: "1. VRM و GDDR6 و MLCC", icon: "🔋", symptoms: "انطفاء مفاجئ أو فشل تسلسل الإقلاع.", diagnosis: "تلف موسفتات VRM أو قصر مكثف MLCC.", repair: "قياس الممانعات، عزل القصر، واستبدال المكون المطابق.", verification: "ثبات الجهد تحت الحمل." }
+                ],
+                dtcTable: [
+                    { code: "APU VRM", meaning: "تنظيم المعالج", cause: "مراحل متعددة عالية التيار" },
+                    { code: "GDDR6 VRM", meaning: "تنظيم الذاكرة", cause: "مهم للاستقرار الرسومي" }
+                ],
+                simType: "powerRails",
+                flashcards: [
+                    { q: "ما دور VRM في PS5؟", a: "توفير جهد نظيف ومستقر لـ APU و GDDR6." },
+                    { q: "ما أثر قصر MLCC؟", a: "إسقاط الجهد أو إطفاء الجهاز فوراً." },
+                    { q: "كيف نفحص المكونات بعد الاستبدال؟", a: "بالقياس البارد ثم اختبار الجهد والحمل." },
+                    { q: "لماذا نستخدم فلكساً مناسباً؟", a: "لمنع الجسور القصديرية وحماية الوسادات." }
+                ],
+                quiz: [
+                    { q: "قصر MLCC على خط التغذية يسبب؟", options: ["إطفاءً أو فشل إقلاع", "تحسن الصورة", "زيادة السعة", "لا شيء"], correct: 0, exp: "يُعزل ويُستبدل." },
+                    { q: "مراحل VRM تخدم؟", options: ["APU و GDDR6", "الغطاء فقط", "الكابل", "لا شيء"], correct: 0, exp: "تغذية أساسية." },
+                    { q: "قبل تركيب موسفت نتحقق من؟", options: ["غياب القصر في المسار", "اللون", "الوزن", "لا شيء"], correct: 0, exp: "أمان للمكون." },
+                    { q: "الاختبار النهائي لـ VRM؟", options: ["ثبات تحت الضغط والحرارة", "النظر فقط", "لا شيء", "فصل المروحة"], correct: 0, exp: "تأكيد الجودة." },
+                    { q: "أداة فحص القصر الصامت؟", options: ["ملتيميتر وحرارة/حقن محدود", "مقص", "مفك", "لا شيء"], correct: 0, exp: "دقة عالية." }
+                ]
+            },
+            {
+                id: 8, part: 1,
+                title: "صيانة منافذ HDMI 2.1 و USB-A/C و LAN",
+                subtitle: "تبديل منافذ HDMI 2.1، USB-A/C، و LAN وفحص المسارات والدايودات.",
+                safetyWarning: "منافذ HDMI 2.1 ذات أرجل كثيفة جداً؛ استخدم فلكساً ومجهراً وتجنب الشد القسري.",
+                sections: [
+                    { title: "1. HDMI 2.1 و USB و LAN", icon: "🔌", symptoms: "انقطاع 4K 120Hz، فصل USB، أو عدم تعرف الشبكة.", diagnosis: "كسر ميكانيكي أو لحام بارد في المنفذ.", repair: "رفع المنفذ بحرارة متوازنة، تنظيف الوسادات، ولحام منفذ جديد.", verification: "عمل جميع المنافذ بكفاءة." }
+                ],
+                dtcTable: [
+                    { code: "HDMI 2.1", meaning: "إخراج عالي السرعة", cause: "يدعم 4K 120Hz • حساس للثني" },
+                    { code: "USB-A / USB-C", meaning: "منافذ الإدخال", cause: "تفحص للتغذية والبيانات" }
+                ],
+                simType: "retimerSim",
+                flashcards: [
+                    { q: "ما عرض كسر منفذ HDMI 2.1؟", a: "انقطاع الإشارة أو وميض الشاشة عند تحريك الكابل." },
+                    { q: "لماذا نستخدم مجهر بعد لحام HDMI 2.1؟", a: "للتأكد من عدم وجود جسور بين الأرجل الدقيقة." },
+                    { q: "أداة تنظيف بقايا الفلكس؟", a: "IPA 99%." },
+                    { q: "ماذا نختبر بعد تبديل LAN؟", a: "السرعة والاستقرار والمؤشرات." }
+                ],
+                quiz: [
+                    { q: "وميض الصورة عند تحريك كابل HDMI يشير لـ؟", options: ["مشكلة في منفذ HDMI 2.1", "تلف المروحة", "نقص اللغة", "لا شيء"], correct: 0, exp: "افحص المنفذ واللحام." },
+                    { q: "بعد لحام HDMI 2.1 نتحقق من؟", options: ["عدم وجود جسور عبر المجهر", "اللون فقط", "الوزن", "لا شيء"], correct: 0, exp: "جودة اللحام." },
+                    { q: "مذيب آمن لتنظيف الفلكس؟", options: ["IPA 99%", "الماء", "الزيت", "لا شيء"], correct: 0, exp: "يتبخر دون أثر." },
+                    { q: "فحص USB-C يشمل؟", options: ["التغذية والبيانات", "العدسة", "البطارية", "لا شيء"], correct: 0, exp: "تشخيص شامل." },
+                    { q: "الاختبار النهائي لـ HDMI 2.1؟", options: ["4K/HDR واستقرار الإشارة", "النظر فقط", "القياس البارد فقط", "لا شيء"], correct: 0, exp: "تأكيد الأداء." }
+                ]
+            },
+            {
+                id: 9, part: 2,
+                title: "شريحة HDMI 2.1 IC (Panasonic MN864739) ودايودات الحماية ESD",
+                subtitle: "تشخيص واستبدال Panasonic MN864739 وفحص دايودات الحماية ESD.",
+                safetyWarning: "احمِ المكثفات والمقاومات المجاورة لـ MN864739 قبل التسخين.",
+                sections: [
+                    { title: "1. MN864739 و ESD Diodes", icon: "📺", symptoms: "غياب إشارة HDMI رغم سلامة المنفذ والكابل.", diagnosis: "تلف MN864739 أو قصر دايودات ESD.", repair: "فحص الدايودات ثم استبدال MN864739 بملف حراري مضبوط.", verification: "إشارة 4K 120Hz مستقرة." }
+                ],
+                dtcTable: [
+                    { code: "MN864739", meaning: "Panasonic HDMI 2.1 IC", cause: "معالجة إشارة HDMI 2.1 في PS5" },
+                    { code: "ESD Diodes", meaning: "حماية الإشارة", cause: "تمنع القصر العابر" }
+                ],
+                simType: "retimerSim",
+                flashcards: [
+                    { q: "ما وظيفة Panasonic MN864739؟", a: "إدارة وتقوية إشارة HDMI 2.1 في PS5." },
+                    { q: "متى نشك في MN864739؟", a: "عند استمرار غياب الصورة بعد التأكد من المنفذ ودايودات ESD." },
+                    { q: "ما دور دايودات الحماية؟", a: "امتصاص الصدمات الكهربائية على خطوط HDMI." },
+                    { q: "أهم خطوة بعد التركيب؟", a: "التنظيف والفحص البصري ثم اختبار العرض." }
+                ],
+                quiz: [
+                    { q: "شريحة HDMI 2.1 الشهيرة في PS5؟", options: ["Panasonic MN864739", "CXD90037GG", "NVMe Gen4", "DDR5"], correct: 0, exp: "IC HDMI 2.1." },
+                    { q: "قصر دايودات ESD يسبب؟", options: ["فقدان أو ضعف الإشارة", "زيادة الصوت", "تسريع القرص", "لا شيء"], correct: 0, exp: "تُفحص أولاً." },
+                    { q: "قبل تسخين MN864739 يجب؟", options: ["حماية المحيط واستخدام فلكس", "إزالة PSU", "تغيير الغلاف", "لا شيء"], correct: 0, exp: "لتفادي تلف القطع." },
+                    { q: "الاختبار بعد الاستبدال؟", options: ["إشارة 4K/HDR مستقرة", "اللمبة فقط", "الوزن", "لا شيء"], correct: 0, exp: "تأكيد الحل." },
+                    { q: "استبعاد الكابل والشاشة يكون؟", options: ["قبل أي عمل BGA", "بعد اللحام", "لا يلزم", "أثناء الفك"], correct: 0, exp: "توفير للوقت." }
+                ]
+            },
+            {
+                id: 10, part: 2,
+                title: "منفذ التوسعة M.2 NVMe PCIe Gen4 وتوافق الأقراص وحساب السعات",
+                subtitle: "توافق M.2 NVMe PCIe Gen4، المشتت الحراري، وحساب المساحة الفعلية.",
+                safetyWarning: "تأكد من توافق أبعاد القرص (2280) وتركيب مشتت مناسب دون إعاقة الغطاء.",
+                sections: [
+                    { title: "1. M.2 NVMe PCIe Gen4", icon: "⚡", symptoms: "فشل التعرف على SSD أو تحذير سرعة القراءة.", diagnosis: "استخدام قرص أبطأ من المتطلبات أو سوء تثبيت.", repair: "اختيار NVMe PCIe Gen4 متوافق مع مشتت حراري وتهيئته.", verification: "اجتياز اختبار السرعة." }
+                ],
+                dtcTable: [
+                    { code: "Gen4 x4", meaning: "واجهة التوسعة", cause: "تتطلب سرعة قراءة عالية ومشتتاً" },
+                    { code: "2280", meaning: "مقاس شائع", cause: "تحقق من الطول والسمك" }
+                ],
+                simType: "flashEeprom",
+                flashcards: [
+                    { q: "ما المعيار المطلوب لمنفذ توسعة PS5 الداخلي؟", a: "M.2 NVMe PCIe Gen4 x4." },
+                    { q: "لماذا نحتاج مشتتاً حرارياً لـ M.2 SSD؟", a: "لمنع الاختناق الحراري والحفاظ على السرعة." },
+                    { q: "ما خطأ شائع عند تركيب برغي التثبيت؟", a: "تشديده بقوة مفرطة أو عدم مطابقته للمقاس." },
+                    { q: "ماذا يختبر النظام بعد التهيئة؟", a: "سرعة القراءة المتسلسلة." }
+                ],
+                quiz: [
+                    { q: "منفذ توسعة PS5 يدعم؟", options: ["M.2 NVMe PCIe Gen4", "SATA 2.5\"", "IDE", "SD Card"], correct: 0, exp: "واجهة Gen4 عالية السرعة." },
+                    { q: "فائدة المشتت الحراري على M.2؟", options: ["منع الاختناق الحراري", "زيادة سعة RAM", "تقوية Wi-Fi", "لا شيء"], correct: 0, exp: "استقرار الأداء." },
+                    { q: "قبل التركيب نتحقق من؟", options: ["التوافق والسرعة والغطاء", "اللون فقط", "الوزن", "لا شيء"], correct: 0, exp: "توافق كامل." },
+                    { q: "فشل اختبار السرعة يشير لـ؟", options: ["قرص غير مطابق أو مشكلة تثبيت", "تلف HDMI", "نقص الصوت", "لا شيء"], correct: 0, exp: "يُراجع القرص." },
+                    { q: "المقاس الأكثر شيوعاً؟", options: ["2280", "2230", "3.5\"", "M.2 SATA"], correct: 0, exp: "يتوافق مع المجرى." }
+                ]
+            },
+            {
+                id: 11, part: 2,
+                title: "محرك الأقراص في PS5 وربط/مزامنة Slim (Detachable Drive Pairing & Marriage)",
+                subtitle: "تركيب ومزامنة محرك الأقراص القابل للفصل في CFI-2000 وفحص الأعطال الميكانيكية.",
+                safetyWarning: "تأكد من الاتصال بالإنترنت/الخوادم لإتمام مزامنة المحرك القابل للفصل وفق إرشادات النظام.",
+                sections: [
+                    { title: "1. Detachable Drive & Pairing", icon: "💿", symptoms: "عدم تعرف المحرك أو فشل تشغيل الأقراص.", diagnosis: "سوء تعشيق، تلف موصل، أو عدم إتمام المزامنة.", repair: "إعادة التركيب المحكم، فحص التغذية، وإتمام الربط.", verification: "قراءة مستقرة للأقراص." }
+                ],
+                dtcTable: [
+                    { code: "Pairing", meaning: "مزامنة المحرك", cause: "ضرورية في Slim القابل للفصل" },
+                    { code: "Connector", meaning: "موصل المحرك", cause: "يفحص للغبار أو الانحناء" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "متى نحتاج مزامنة محرك PS5 Slim؟", a: "عند تركيب أو استبدال المحرك القابل للفصل." },
+                    { q: "ما أول فحص عند عدم سحب القرص؟", a: "التثبيت الميكانيكي والتغذية." },
+                    { q: "ما خطر إجبار المحرك أثناء القفل؟", a: "كسر الألسنة أو إتلاف الموصل." },
+                    { q: "كيف نختبر بعد المزامنة؟", a: "بتجربة قرص Blu-ray/UHD." }
+                ],
+                quiz: [
+                    { q: "محرك Slim القابل للفصل يتطلب؟", options: ["مزامنة/ربط مع النظام", "لحاماً دائماً", "تبديل PSU", "لا شيء"], correct: 0, exp: "إجراء ربط رسمي." },
+                    { q: "عدم تعرف المحرك قد يسببه؟", options: ["سوء تعشيق أو عدم إتمام الربط", "تلف كابل LAN", "نقص اللغة", "لا شيء"], correct: 0, exp: "يُفحص التوصيل." },
+                    { q: "عند التركيب نراعي؟", options: ["محاذاة القفل دون ضغط زائد", "إزالة الغطاء", "فصل SSD", "لا شيء"], correct: 0, exp: "حماية ميكانيكية." },
+                    { q: "اختبار المحرك يكون بـ؟", options: ["قراءة قرص اختبار", "اللمبة فقط", "الوزن", "لا شيء"], correct: 0, exp: "تأكيد الجاهزية." },
+                    { q: "الغبار في الموصل يسبب؟", options: ["ضعف أو انقطاع الاتصال", "زيادة الدقة", "تحسن الصوت", "لا شيء"], correct: 0, exp: "يُنظف بحذر." }
+                ]
+            },
+            {
+                id: 12, part: 2,
+                title: "إعادة اللحام وإعادة الكرات (BGA / Southbridge / GDDR6 / APU Rework)",
+                subtitle: "المعايير الهندسية لأعمال BGA على Southbridge و GDDR6 و APU في PS5.",
+                safetyWarning: "أعمال BGA على لوحة PS5 عالية التعقيد؛ لا تُجرى دون تشخيص قاطع ومعدات معايرة.",
+                sections: [
+                    { title: "1. BGA Rework في PS5", icon: "🔬", symptoms: "أعطال اتصال أو ذاكرة متكررة بعد استبعاد الطاقة و HDMI.", diagnosis: "تقييم Southbridge، GDDR6، أو APU عبر القياسات والمخططات.", repair: "Reballing بملف حراري دقيق وفلكس مناسب.", verification: "اختبارات ضغط مطولة." }
+                ],
+                dtcTable: [
+                    { code: "Southbridge", meaning: "الجسر الجنوبي", cause: "يدير I/O والاتصال" },
+                    { code: "GDDR6 / APU", meaning: "الذاكرة والمعالج", cause: "تتطلب حرارة متوازنة جداً" }
+                ],
+                simType: "retimerSim",
+                flashcards: [
+                    { q: "متى نلجأ لأعمال BGA في PS5؟", a: "فقط بعد استبعاد PSU، المنافذ، دايودات ESD، و MN864739." },
+                    { q: "ما خطر التقوس الحراري على اللوحة؟", a: "انقطاع المسارات الداخلية وتلف الشرائح." },
+                    { q: "ما الفرق بين Reflow و Reballing؟", a: "Reballing يعيد تشكيل الكرات بينما Reflow حل مؤقت غير موصى به." },
+                    { q: "كيف نتحقق بعد BGA؟", a: "بقياس الممانعات ثم اختبار الضغط." }
+                ],
+                quiz: [
+                    { q: "الخطوة الأولى قبل BGA؟", options: ["تأكيد العطل واستبعاد البسيط", "التسخين المباشر", "إزالة المروحة", "لا شيء"], correct: 0, exp: "منهجية مهنية." },
+                    { q: "Southbridge مسؤول عن؟", options: ["إدارة I/O والاتصال", "التبريد", "الإضاءة", "لا شيء"], correct: 0, exp: "وظيفة محورية." },
+                    { q: "Reballing أفضل من Reflow لأنه؟", options: ["يعيد تشكيل الكرات بدقة", "أسرع بدون أدوات", "لا يحتاج فلكس", "لا شيء"], correct: 0, exp: "موثوقية أعلى." },
+                    { q: "بعد BGA نتحقق من؟", options: ["الممانعات ثم الضغط الحراري", "اللون فقط", "الوزن", "لا شيء"], correct: 0, exp: "تأكيد الاستقرار." },
+                    { q: "تلف GDDR6 قد يظهر كـ؟", options: ["تشويش رسومي أو انهيارات", "تحسن الصوت", "زيادة SSD", "لا شيء"], correct: 0, exp: "يحتاج تشخيصاً." }
+                ]
+            },
+            {
+                id: 13, part: 2,
+                title: "صيانة وحدات Wi-Fi / Bluetooth (بما فيها Wi-Fi 7 في Pro) والهوائيات",
+                subtitle: "انقطاع DualSense، ضعف الشبكة، وفحص وحدات Wi-Fi/BT والهوائيات.",
+                safetyWarning: "مقابس الهوائيات حساسة جداً؛ ارفعها عمودياً دون تمزيق المسارات.",
+                sections: [
+                    { title: "1. Wi-Fi / BT والهوائيات", icon: "📶", symptoms: "فصل يد DualSense أو بطء الشبكة.", diagnosis: "انفصال هوائي أو خلل في وحدة Wi-Fi/BT (بما في ذلك Wi-Fi 7 في Pro).", repair: "إعادة تثبيت الهوائي أو استبدال الوحدة المتوافقة.", verification: "اقتران واستقرار الإشارة." }
+                ],
+                dtcTable: [
+                    { code: "Wi-Fi 7 (Pro)", meaning: "اتصال لاسلكي متقدم", cause: "يتطلب هوائيات وتوافقاً دقيقاً" },
+                    { code: "DualSense RF", meaning: "اقتران اليد", cause: "يتأثر بالهوائي والتداخل" }
+                ],
+                simType: "powerRails",
+                flashcards: [
+                    { q: "ما عرض خلل الهوائي في PS5؟", a: "ضعف مدى DualSense أو انخفاض سرعة Wi-Fi." },
+                    { q: "كيف نركب موصل الهوائي؟", a: "بمحاذاته ثم ضغطه عمودياً برفق." },
+                    { q: "ما فحص USB مع DualSense؟", a: "للتمييز بين مشكلة البطارية والاتصال اللاسلكي." },
+                    { q: "متى نختبر الشبكة؟", a: "بعد إغلاق الهيكل بالكامل." }
+                ],
+                quiz: [
+                    { q: "انقطاع DualSense لاسلكياً قد يشير لـ؟", options: ["هوائي أو وحدة Wi-Fi/BT", "تلف القرص", "نقص اللغة", "لا شيء"], correct: 0, exp: "افحص الاتصال اللاسلكي." },
+                    { q: "Wi-Fi 7 يرتبط بإصدار؟", options: ["PS5 Pro (CFI-7000)", "PS3 Fat", "PS4 Slim", "لا شيء"], correct: 0, exp: "دعم متقدم في Pro." },
+                    { q: "عند فصل الهوائي نستخدم؟", options: ["رفعاً عمودياً بأداة مناسبة", "مقصاً", "شد الكابل", "لا شيء"], correct: 0, exp: "حماية المقبس." },
+                    { q: "اختبار الشبكة يتم؟", options: ["بعد الإغلاق النهائي", "قبل PSU", "أثناء اللحام", "لا يلزم"], correct: 0, exp: "اختبار واقعي." },
+                    { q: "سلامة LAN مع ضعف Wi-Fi ترجح؟", options: ["مسار أو وحدة Wi-Fi", "تلف HDMI", "بطارية", "لا شيء"], correct: 0, exp: "حصر العطل." }
+                ]
+            },
+            {
+                id: 14, part: 2,
+                title: "تشخيص الأعطال الصامتة وبدون إقلاع (No Power / BLOD / YLOD وشجرة القرار)",
+                subtitle: "شجرة قرار لـ No Power و BLOD و YLOD وفصل الطاقة عن العرض والتبريد.",
+                safetyWarning: "لا تكرر التشغيل مع قصر مثبت على 12V أو خطوط التغذية.",
+                sections: [
+                    { title: "1. شجرة قرار الإقلاع", icon: "🧭", symptoms: "لا طاقة، إضاءة زرقاء دون صورة، أو إطفاء سريع.", diagnosis: "فحص PSU و 12V/5V/3.3V/1.8V، ثم Liquid Metal/الحرارة، ثم HDMI 2.1/MN864739.", repair: "عزل الجزء المتعطل وفق القياس الفعلي.", verification: "إقلاع وإخراج مستقران." }
+                ],
+                dtcTable: [
+                    { code: "No Power", meaning: "انعدام الطاقة", cause: "PSU، قصر 12V، أو دائرة إقلاع" },
+                    { code: "BLOD / YLOD", meaning: "إقلاع غير مكتمل", cause: "تغذية، حرارة، HDMI، أو BGA" }
+                ],
+                simType: "powerRails",
+                flashcards: [
+                    { q: "ما أول خطوة في شجرة قرار No Power؟", a: "الفحص البارد لـ 12V وغياب القصر قبل اختبار PSU." },
+                    { q: "كيف نفرق بين عطل العرض وعطل الإقلاع؟", a: "بمراقبة سلوك الإضاءة، Safe Mode، والقياسات." },
+                    { q: "لماذا نتجنب التشغيل المتكرر مع القصر؟", a: "لتفادي توسيع الضرر في اللوحة." },
+                    { q: "متى ننتهي من التشخيص؟", a: "عند نجاح الإقلاع واختبار الضغط." }
+                ],
+                quiz: [
+                    { q: "أول خطوة في No Power؟", options: ["قياس بارد لـ 12V و PSU", "تغيير الغلاف", "تحديث اللعبة", "لا شيء"], correct: 0, exp: "استبعاد القصر أولاً." },
+                    { q: "إطفاء سريع بعد الإضاءة قد يرتبط بـ؟", options: ["تغذية، حرارة، أو قصر فرعي", "تغير الكابل", "نقص الصوت", "لا شيء"], correct: 0, exp: "تعدد الأسباب." },
+                    { q: "تكرار التشغيل مع القصر يسبب؟", options: ["تلفاً أوسع", "إصلاحاً", "زيادة السرعة", "لا شيء"], correct: 0, exp: "يُمنع." },
+                    { q: "القياس البارد يفيد في؟", options: ["كشف القصر قبل التشغيل", "تنظيف المروحة", "فرمتة القرص", "لا شيء"], correct: 0, exp: "أمان عالٍ." },
+                    { q: "بعد الإصلاح نختبر؟", options: ["الإقلاع، 4K، والضغط", "اللمبة فقط", "الوزن", "لا شيء"], correct: 0, exp: "تأكيد الحل." }
+                ]
+            },
+            {
+                id: 15, part: 2,
+                title: "الصيانة الوقائية واختبارات الضغط قبل التسليم (4K 120Hz Stress Test، التهوية، التوثيق)",
+                subtitle: "اختبار 4K 120Hz، مراقبة الحرارة، التهوية، وبروتوكول التسليم.",
+                safetyWarning: "لا تسلّم الجهاز قبل إتمام اختبار الضغط بعد الإغلاق النهائي وتوثيق النتائج.",
+                sections: [
+                    { title: "1. بروتوكول التسليم النهائي", icon: "✅", symptoms: "عودة الجهاز بنفس العطل بعد التسليم.", diagnosis: "اختبار 4K 120Hz، المروحة، M.2، المنافذ، و Wi-Fi/BT.", repair: "توثيق التقرير وتقديم إرشادات التهوية والعناية.", verification: "اجتياز جميع بنود الفحص." }
+                ],
+                dtcTable: [
+                    { code: "4K 120Hz QA", meaning: "اختبار ضغط العرض", cause: "يختبر MN864739 والحرارة والاستقرار" },
+                    { code: "Ventilation", meaning: "تهوية سليمة", cause: "تحافظ على Liquid Metal و PSU" }
+                ],
+                simType: "flashEeprom",
+                flashcards: [
+                    { q: "ماذا يختبر 4K 120Hz Stress Test؟", a: "استقرار HDMI 2.1، التبريد، ومزود الطاقة تحت الحمل." },
+                    { q: "ما أهمية التوثيق؟", a: "حفظ الضمان ومصداقية الورشة." },
+                    { q: "نصيحة وقائية للعميل؟", a: "توفير تهوية جيدة وتنظيف دوري للغبار." },
+                    { q: "متى نُجري الفحص النهائي؟", a: "بعد إغلاق الهيكل بالكامل." }
+                ],
+                quiz: [
+                    { q: "اختبار 4K 120Hz يهدف إلى؟", options: ["فحص الاستقرار والحرارة و HDMI 2.1", "زيادة السعة", "تغيير اللون", "لا شيء"], correct: 0, exp: "اختبار عملي شامل." },
+                    { q: "أفضل مكان لوضع PS5؟", options: ["مكان جيد التهوية", "خزانة مغلقة", "قرب مدفأة", "فوق سجادة"], correct: 0, exp: "يمنع الحرارة." },
+                    { q: "توثيق الصيانة يفيد في؟", options: ["المتابعة والضمان", "إضاعة الوقت", "زيادة الأعطال", "لا شيء"], correct: 0, exp: "احترافية." },
+                    { q: "الفحص النهائي يشمل؟", options: ["الطاقة، HDMI، USB، LAN، M.2، Wi-Fi", "الكابل فقط", "الغطاء فقط", "لا شيء"], correct: 0, exp: "قائمة تحقق." },
+                    { q: "ظهور خلل أثناء الاختبار يعني؟", options: ["إعادة التشخيص قبل التسليم", "التسليم فوراً", "إهماله", "لا شيء"], correct: 0, exp: "الجودة أولاً." }
+                ]
+            }
+        ];
+
+        const STORAGE_KEY = 'haitham_ps5_academy_v1';
+        let appState = { currentLessonId: 1, activeTab: 'summary', completedLessons: [], quizScores: {}, studentName: '', darkMode: false };
+        let deferredInstallPrompt = null, currentQuizAnswers = {};
+
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+        window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; showToast('✅ تم تثبيت التطبيق بنجاح!'); });
+
+        async function shareApp() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            if (navigator.share) {
+                try { await navigator.share({ title: 'أكاديمية المعرفة - PlayStation 5', text: lesson.title, url: location.href }); return; } catch (e) {}
+            }
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = location.href;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('🔗 تم نسخ رابط التطبيق');
+            } catch (e) {}
+        }
+
+        async function installApp() {
+            if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; return; }
+            showToast('💡 استخدم قائمة المتصفح لاختيار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".');
+        }
+
+        function loadState() {
+            try { const s = localStorage.getItem(STORAGE_KEY); if (s) appState = { ...appState, ...JSON.parse(s) }; } catch (e) {}
+            document.documentElement.classList.toggle('dark', appState.darkMode);
+        }
+        function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {} updateProgressUI(); }
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg; box.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        function renderSidebar() {
+            const n1 = document.getElementById('nav-part-1'), n2 = document.getElementById('nav-part-2');
+            n1.innerHTML = ''; n2.innerHTML = '';
+            lessonsData.forEach(l => {
+                const active = l.id === appState.currentLessonId, done = appState.completedLessons.includes(l.id);
+                const b = document.createElement('button');
+                b.onclick = () => { appState.currentLessonId = l.id; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); closeMobileSidebar(); };
+                b.className = `w-full text-right p-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between gap-2 ${active ? 'bg-brand-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+                b.innerHTML = `<span class="truncate">${l.id}. ${l.title}</span>${done ? '<span>✓</span>' : ''}`;
+                (l.part === 1 ? n1 : n2).appendChild(b);
+            });
+        }
+
+        function updateProgressUI() {
+            const total = lessonsData.length, done = appState.completedLessons.length, pct = Math.round((done / total) * 100);
+            document.getElementById('progress-text').textContent = `${pct}% (${done}/${total})`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        function renderLesson() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            const isCompleted = appState.completedLessons.includes(lesson.id);
+            document.getElementById('lesson-badge').textContent = `الدرس ${lesson.id} من ${lessonsData.length}`;
+            document.getElementById('lesson-part-badge').textContent = lesson.part === 1 ? 'القسم الأول' : 'القسم الثاني';
+            document.getElementById('lesson-title').textContent = lesson.title;
+            document.getElementById('lesson-subtitle').textContent = lesson.subtitle;
+            document.getElementById('lesson-status-badge').classList.toggle('hidden', !isCompleted);
+
+            const btn = document.getElementById('complete-lesson-btn');
+            btn.className = isCompleted
+                ? 'px-4 py-2.5 rounded-2xl font-bold text-sm bg-brand-600 text-white'
+                : 'px-4 py-2.5 rounded-2xl font-bold text-sm bg-slate-100 dark:bg-slate-800';
+            btn.textContent = isCompleted ? '✓ تم إكمال الدرس' : '○ تحديد كمكتمل';
+
+            document.getElementById('prev-lesson-btn').disabled = lesson.id === 1;
+            document.getElementById('next-lesson-btn').disabled = lesson.id === lessonsData.length;
+
+            ['summary', 'sim', 'flashcards', 'quiz'].forEach(t => {
+                document.getElementById(`tab-${t}`).className = `tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold ${t === appState.activeTab ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}`;
+            });
+
+            const c = document.getElementById('tab-content');
+            if (appState.activeTab === 'summary') renderSummaryTab(lesson, c);
+            else if (appState.activeTab === 'sim') renderSimTab(lesson, c);
+            else if (appState.activeTab === 'flashcards') renderFlashcardsTab(lesson, c);
+            else renderQuizTab(lesson, c);
+        }
+
+        function switchTab(t) { appState.activeTab = t; saveState(); renderLesson(); }
+        function toggleLessonComplete() {
+            const id = appState.currentLessonId;
+            appState.completedLessons = appState.completedLessons.includes(id)
+                ? appState.completedLessons.filter(x => x !== id)
+                : [...appState.completedLessons, id];
+            saveState(); renderSidebar(); renderLesson();
+        }
+        function navigateLesson(d) {
+            const n = appState.currentLessonId + d;
+            if (n >= 1 && n <= lessonsData.length) { appState.currentLessonId = n; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); scrollTo({ top: 0, behavior: 'smooth' }); }
+        }
+
+        function renderSummaryTab(lesson, c) {
+            c.innerHTML = `
+                <div class="p-4 rounded-3xl bg-amber-50 dark:bg-amber-950/40 border border-amber-400/60 text-xs sm:text-sm font-semibold">⚠️ ${lesson.safetyWarning}</div>
+                ${lesson.sections.map(s => `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+                        <h4 class="font-extrabold text-base sm:text-lg">${s.icon} ${s.title}</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                            <div class="p-3.5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30"><strong>الأعراض:</strong> ${s.symptoms}</div>
+                            <div class="p-3.5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30"><strong>التشخيص:</strong> ${s.diagnosis}</div>
+                            <div class="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30"><strong>الإصلاح:</strong> ${s.repair}</div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-brand-600 dark:text-sky-300 font-bold">✅ التحقق: ${s.verification}</p>
+                    </div>
+                `).join('')}
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+                    <table class="w-full text-right text-xs sm:text-sm">
+                        <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-3">الكود/القيمة</th><th class="p-3">المعنى</th><th class="p-3">الملاحظة</th></tr></thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                            ${(lesson.dtcTable || []).map(r => `<tr><td class="p-3 font-mono font-black text-brand-600 dark:text-sky-400">${r.code}</td><td class="p-3 font-bold">${r.meaning}</td><td class="p-3">${r.cause}</td></tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
+        }
+
+        function renderSimTab(lesson, c) {
+            if (lesson.simType === 'modelCompare') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">🎮 محاكي مقارنة إصدارات PS5 (Fat / Slim / Pro / Digital)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر الإصدار لاستعراض التبريد، PSU، وملاحظات الصيانة.</p>
+                    </div>
+                    <select id="model-sel" onchange="updateModelCompare()" class="w-full sm:w-auto p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="fat">Fat (CFI-1000 / 1100 / 1200)</option>
+                        <option value="slim" selected>Slim (CFI-2000 - Detachable Drive)</option>
+                        <option value="pro">Pro (CFI-7000 - Wi-Fi 7 / PSSR)</option>
+                        <option value="digital">Digital Edition</option>
+                    </select>
+                    <div id="model-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                </div>`;
+                updateModelCompare();
+                return;
+            }
+
+            if (lesson.simType === 'errorDecoder') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">📟 فك شيفرة أكواد أخطاء PS5</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر الكود لمعاينة المجال، السبب المحتمل، وإجراء الفحص.</p>
+                    </div>
+                    <select id="err-sel" onchange="updateErrorDecoder()" class="w-full sm:w-auto p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono font-bold text-sm">
+                        <option value="CE-108255-1" selected>CE-108255-1</option>
+                        <option value="SU-101312-8">SU-101312-8</option>
+                        <option value="NW-102265-6">NW-102265-6</option>
+                        <option value="CE-100005-6">CE-100005-6</option>
+                    </select>
+                    <div id="err-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                </div>`;
+                updateErrorDecoder();
+                return;
+            }
+
+            if (lesson.simType === 'powerRails') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">⚡ محاكي خطوط التغذية و PSU (12V / 5V / 3.3V / 1.8V)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر حالة التشغيل لمراجعة القيم المتوقعة وتنبيهات القصر.</p>
+                    </div>
+                    <select id="pwr-state" onchange="updatePowerRails()" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="standby">Standby (وضع الاستعداد)</option>
+                        <option value="on" selected>On (تشغيل طبيعي)</option>
+                        <option value="short">Short (قصر على خط 12V)</option>
+                    </select>
+                    <div id="pwr-grid" class="grid grid-cols-1 sm:grid-cols-4 gap-3"></div>
+                    <div id="pwr-note" class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-bold"></div>
+                </div>`;
+                updatePowerRails();
+                return;
+            }
+
+            if (lesson.simType === 'retimerSim') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">📺 دليل شريحة HDMI 2.1 (Panasonic MN864739)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر سيناريو الفحص لمعاينة المسار وخطوات المعالجة.</p>
+                    </div>
+                    <select id="ret-sel" onchange="updateRetimerSim()" class="w-full sm:w-auto p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="port" selected>فحص منفذ HDMI 2.1 ودايودات ESD</option>
+                        <option value="ic">استبدال MN864739 BGA</option>
+                    </select>
+                    <div id="ret-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                </div>`;
+                updateRetimerSim();
+                return;
+            }
+
+            c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                <div>
+                    <h3 class="font-black text-lg">💾 حاسبة سعة M.2 NVMe PCIe Gen4 SSD</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">احسب السعة الفعلية التقريبية وتقدير عدد الألعاب لمنفذ التوسعة.</p>
+                </div>
+                <select id="m2-cap" onchange="calcM2()" class="w-full sm:w-auto p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                    <option value="1000" selected>1 TB (1000 GB)</option>
+                    <option value="2000">2 TB (2000 GB)</option>
+                    <option value="4000">4 TB (4000 GB)</option>
+                </select>
+                <div id="m2-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            </div>`;
+            calcM2();
+        }
+
+        function updateModelCompare() {
+            const data = {
+                fat: [['الموديلات', 'CFI-1000 / 1100 / 1200'], ['PSU', 'ADP-400FR / ADP-400DR'], ['التبريد', 'Liquid Metal + حاجز'], ['التخزين', 'داخلي + M.2 Gen4'], ['الملاحظة', 'راقب Dry Spots']],
+                slim: [['الموديلات', 'CFI-2000'], ['المحرك', 'قابل للفصل + Pairing'], ['التبريد', 'Liquid Metal'], ['التخزين', 'سعة محسّنة + M.2'], ['الملاحظة', 'مزامنة عند الربط']],
+                pro: [['الموديلات', 'CFI-7000'], ['الاتصال', 'Wi-Fi 7'], ['الرسوميات', 'PSSR / ML'], ['العرض', '4K 120Hz محسّن'], ['الملاحظة', 'تهوية ممتازة']],
+                digital: [['الفئة', 'Digital Edition'], ['المحرك', 'بدون قرص مدمج في Fat'], ['التخزين', 'رقمي + M.2 Gen4'], ['PSU', 'متوافق مع المراجعة'], ['الملاحظة', 'ملاءمة الملحقات']]
+            };
+            const sel = document.getElementById('model-sel').value;
+            document.getElementById('model-grid').innerHTML = data[sel].map(([k, v]) => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+                    <p class="text-xs font-bold text-slate-500">${k}</p>
+                    <p class="font-extrabold text-brand-600 dark:text-sky-400 mt-1">${v}</p>
+                </div>
+            `).join('');
+        }
+
+        function updateErrorDecoder() {
+            const map = {
+                'CE-108255-1': ['النظام / الألعاب', 'انهيار لعبة أو تطبيق أثناء التشغيل', 'تحديث النظام واللعبة، إعادة بناء قاعدة البيانات، وفحص الاستقرار'],
+                'SU-101312-8': ['تحديث النظام', 'تعذر إتمام التحديث أو التحقق', 'التحقق من ملف PUP، منفذ USB، وتوافق المكونات'],
+                'NW-102265-6': ['الشبكة', 'فشل الاتصال بالشبكة أو الخوادم', 'فحص Wi-Fi 7/LAN، الراوتر، وإعدادات الشبكة'],
+                'CE-100005-6': ['قراءة القرص', 'تعذر قراءة القرص أو المحرك', 'فحص القرص، المحرك، ومزامنة Slim إن لزم']
+            };
+            const sel = document.getElementById('err-sel').value;
+            const [area, cause, fix] = map[sel];
+            document.getElementById('err-grid').innerHTML = `
+                <div class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/30 border border-brand-500/40 text-center">
+                    <p class="text-xs font-bold text-slate-500">المجال</p>
+                    <p class="font-black text-brand-600 dark:text-sky-300 mt-1">${area}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+                    <p class="text-xs font-bold text-slate-500">السبب المحتمل</p>
+                    <p class="text-xs font-bold mt-1">${cause}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-300 text-center">
+                    <p class="text-xs font-bold text-slate-500">الإجراء</p>
+                    <p class="text-xs font-bold mt-1">${fix}</p>
+                </div>
+            `;
+        }
+
+        function updatePowerRails() {
+            const s = document.getElementById('pwr-state').value;
+            let cards = [], msg = '';
+            if (s === 'standby') {
+                cards = [['12V', '0.00 V', true], ['5V', '5.1 V', true], ['3.3V', '3.3 V', true], ['1.8V', 'مستقر', true]];
+                msg = '✅ في وضع الاستعداد تقتصر التغذية على خطوط التحكم والمنطق.';
+            } else if (s === 'on') {
+                cards = [['12V', '12.08 V', true], ['5V', '5.05 V', true], ['3.3V', '3.31 V', true], ['1.8V', '1.80 V', true]];
+                msg = '✅ راقب ثبات 12V أثناء اختبارات 4K 120Hz للكشف عن أي هبوط في PSU.';
+            } else {
+                cards = [['12V', '0.00 Ω (قصر)', false], ['5V', 'هبوط', false], ['3.3V', 'فحص', false], ['1.8V', 'فحص', false]];
+                msg = '🔥 قصر على خط 12V؛ افصل PSU فوراً واعزل العنصر المقصور.';
+            }
+            document.getElementById('pwr-grid').innerHTML = cards.map(([l, v, ok]) => `
+                <div class="p-4 rounded-2xl border-2 text-center ${ok ? 'bg-sky-50 dark:bg-sky-950/30 border-sky-400' : 'bg-rose-50 dark:bg-rose-950/30 border-rose-400'}">
+                    <p class="text-xs font-bold text-slate-500">${l}</p>
+                    <p class="font-mono text-sm font-black mt-1 ${ok ? 'text-brand-600 dark:text-sky-300' : 'text-rose-600 dark:text-rose-400'}">${v}</p>
+                </div>
+            `).join('');
+            document.getElementById('pwr-note').textContent = msg;
+        }
+
+        function updateRetimerSim() {
+            const sel = document.getElementById('ret-sel').value;
+            const map = sel === 'port'
+                ? ['المنفذ و ESD', 'كسر أرجل أو قصر دايودات الحماية', 'فحص بالمجهر وتبديل المنفذ/الدايودات']
+                : ['MN864739 BGA', 'غياب إشارة HDMI 2.1 رغم سلامة المنفذ', 'حماية المحيط، فلكس، ملف حراري، وتنظيف IPA'];
+            document.getElementById('ret-grid').innerHTML = map.map((txt, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+                    <p class="text-xs font-bold text-slate-500">${['المرحلة', 'التشخيص', 'التنفيذ'][idx]}</p>
+                    <p class="text-xs sm:text-sm font-black text-brand-600 dark:text-sky-400 mt-1">${txt}</p>
+                </div>
+            `).join('');
+        }
+
+        function calcM2() {
+            const cap = parseInt(document.getElementById('m2-cap').value, 10);
+            const usable = Math.round(cap * 0.931 * 0.96);
+            const games = Math.max(1, Math.floor(usable / 85));
+            document.getElementById('m2-grid').innerHTML = `
+                <div class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/30 border border-brand-500/40 text-center">
+                    <p class="text-xs font-bold text-slate-500">السعة الفعلية التقديرية</p>
+                    <p class="font-mono text-lg font-black text-brand-600 dark:text-sky-300 mt-1">≈ ${usable} GB</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+                    <p class="text-xs font-bold text-slate-500">الواجهة المطلوبة</p>
+                    <p class="text-xs font-black mt-1">PCIe Gen4 x4 + Heatsink</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-300 text-center">
+                    <p class="text-xs font-bold text-slate-500">ألعاب تقديرية (~85GB)</p>
+                    <p class="font-mono text-lg font-black text-brand-600 dark:text-sky-300 mt-1">≈ ${games} لعبة</p>
+                </div>
+            `;
+        }
+
+        function renderFlashcardsTab(lesson, c) {
+            c.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">انقر على أي بطاقة لعرض الإجابة</p>
+                    <span class="px-3 py-1 rounded-full text-xs font-black bg-brand-100 text-brand-600 dark:bg-brand-900/60 dark:text-sky-300">${lesson.flashcards.length} بطاقات تعليمية</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">${lesson.flashcards.map((fc, i) => `
+                <div onclick="this.querySelector('.fc-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-48 cursor-pointer">
+                    <div class="fc-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+                        <div class="absolute inset-0 backface-hidden rounded-3xl p-6 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-center font-extrabold">س${i+1}: ${fc.q}</div>
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl p-6 bg-brand-600 text-white flex items-center justify-center text-center font-bold">${fc.a}</div>
+                    </div>
+                </div>`).join('')}</div>`;
+        }
+
+        function renderQuizTab(lesson, c) {
+            currentQuizAnswers = {};
+            c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                ${lesson.quiz.map((q, qi) => `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2">
+                    <p class="font-extrabold">${qi+1}. ${q.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.options.map((o, oi) => `<button onclick="selOpt(${qi},${oi})" class="q-opt-${qi} p-3 rounded-xl text-right text-xs sm:text-sm bg-white dark:bg-slate-900 border">${o}</button>`).join('')}</div>
+                    <div id="exp-${qi}" class="hidden text-xs sm:text-sm font-bold pt-1"></div>
+                </div>`).join('')}
+                <button onclick="submitQuiz(${lesson.id})" class="px-6 py-3 rounded-2xl bg-brand-600 text-white font-extrabold text-sm">✓ تصحيح الاختبار</button>
+                <div id="quiz-final-result" class="font-black"></div>
+            </div>`;
+        }
+        function selOpt(qi, oi) {
+            currentQuizAnswers[qi] = oi;
+            document.querySelectorAll(`.q-opt-${qi}`).forEach((b, i) => b.className = `q-opt-${qi} p-3 rounded-xl text-right text-xs sm:text-sm border ${i === oi ? 'bg-brand-600 text-white border-brand-600' : 'bg-white dark:bg-slate-900'}`);
+        }
+        function submitQuiz(id) {
+            const l = lessonsData.find(x => x.id === id);
+            if (Object.keys(currentQuizAnswers).length < l.quiz.length) return showToast('⚠️ أجب عن جميع الأسئلة أولاً');
+            let score = 0;
+            l.quiz.forEach((q, qi) => {
+                const ok = currentQuizAnswers[qi] === q.correct; if (ok) score++;
+                const exp = document.getElementById(`exp-${qi}`); exp.classList.remove('hidden');
+                exp.textContent = (ok ? '✅ ' : '❌ ') + q.exp;
+            });
+            appState.quizScores[id] = Math.max(score, appState.quizScores[id] || 0);
+            if (score >= 3 && !appState.completedLessons.includes(id)) appState.completedLessons.push(id);
+            saveState(); renderSidebar();
+            document.getElementById('quiz-final-result').textContent = `النتيجة: ${score} / ${l.quiz.length}`;
+        }
+
+        document.getElementById('global-search').addEventListener('input', e => {
+            const q = e.target.value.trim().toLowerCase(), box = document.getElementById('search-results');
+            if (!q) return box.classList.add('hidden');
+            const m = lessonsData.filter(l => (l.title + l.subtitle).toLowerCase().includes(q));
+            box.innerHTML = m.length ? m.map(x => `<button onclick="jumpLesson(${x.id})" class="w-full text-right p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 block text-xs font-bold">${x.id}. ${x.title}</button>`).join('') : '<p class="p-2 text-xs text-center">لا نتائج</p>';
+            box.classList.remove('hidden');
+        });
+        function jumpLesson(id) { document.getElementById('search-results').classList.add('hidden'); appState.currentLessonId = id; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); }
+
+        function openCertificateModal() {
+            document.getElementById('cert-progress').textContent = `${Math.round((appState.completedLessons.length / lessonsData.length) * 100)}%`;
+            document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ar-EG');
+            const inp = document.getElementById('student-name-input'); inp.value = appState.studentName || '';
+            inp.oninput = e => { appState.studentName = e.target.value; saveState(); };
+            document.getElementById('certificate-modal').classList.remove('hidden'); document.getElementById('certificate-modal').classList.add('flex');
+        }
+        function closeCertificateModal() { document.getElementById('certificate-modal').classList.add('hidden'); document.getElementById('certificate-modal').classList.remove('flex'); }
+
+        document.getElementById('theme-toggle').addEventListener('click', () => { appState.darkMode = !appState.darkMode; saveState(); document.documentElement.classList.toggle('dark', appState.darkMode); });
+        const sidebar = document.getElementById('sidebar'), overlay = document.getElementById('sidebar-overlay');
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => { sidebar.classList.toggle('translate-x-full'); overlay.classList.toggle('hidden'); });
+        function closeMobileSidebar() { sidebar.classList.add('translate-x-full'); overlay.classList.add('hidden'); }
+        overlay.addEventListener('click', closeMobileSidebar);
+        function resetProgress() { localStorage.removeItem(STORAGE_KEY); appState.completedLessons = []; appState.quizScores = {}; appState.currentLessonId = 1; saveState(); renderSidebar(); renderLesson(); showToast('تمت إعادة التعيين'); }
+
+        window.onload = () => { loadState(); updateProgressUI(); renderSidebar(); renderLesson(); };
+    </script>
+</body>
+</html>
