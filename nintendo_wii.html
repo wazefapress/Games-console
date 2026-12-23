@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية المعرفة لصيانة أجهزة Nintendo Wii بكافة إصداراتها (RVL-001 / RVL-101 / Mini)</title>
+
+    <!-- كود تحسين محركات البحث (SEO) -->
+    <meta name="description" content="منصة تعليمية وتفاعلية متكاملة لصيانة وتشخيص وإصلاح أجهزة Nintendo Wii بكافة إصداراتها (RVL-001، RVL-101 Family Edition، RVL-201 Wii Mini) تشمل 15 وحدة، محاكيات تفاعلية، بطاقات تعليمية، اختبارات، وشهادة إتمام.">
+    <meta name="keywords" content="صيانة Nintendo Wii, إصلاح نينتندو وي, RVL-001, RVL-101, RVL-201, Wii Mini, RAF-3350, RAF-3355, Sensor Bar, Wii Remote, Bluetooth Module, System Files are Corrupted, Error 003">
+    <meta name="author" content="هيثم زيدان">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#009AC7">
+
+    <!-- Tailwind CSS + الخطوط + الأيقونات -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Cairo', 'Tajawal', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#e0f7fe', 100: '#bae6fd', 500: '#009AC7',
+                            600: '#009AC7', 700: '#0077a3', 800: '#075985', 900: '#0c4a6e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', 'Tajawal', sans-serif; scroll-behavior: smooth; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-modal, #certificate-modal * { visibility: visible; }
+            #certificate-modal { position: fixed; inset: 0; background: white !important; padding: 0 !important; }
+            .no-print { display: none !important; }
+        }
+        .support-section { background: linear-gradient(to left, #e0f7fe, #f0f9ff, #f8fafc); border-top: 1px solid #e2e8f0; }
+        .dark .support-section { background: linear-gradient(to left, #0c4a6e, #0f172a, #020617); border-top-color: #1e293b; }
+        .support-card { background-color: rgba(255,255,255,0.95); border: 1px solid rgba(0,154,199,0.45); border-radius: 1.5rem; }
+        .dark .support-card { background-color: rgba(15,23,42,0.9); border-color: rgba(0,154,199,0.4); }
+        .support-heart-icon { width: 48px; height: 48px; border-radius: 1rem; background: linear-gradient(135deg, #009AC7, #0077a3); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+        .btn-patreon { background: linear-gradient(to left, #ff424d, #e63946); color: #fff !important; border-radius: 1rem; padding: 0.85rem 1.5rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800" aria-label="القائمة">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <i class="bi bi-controller text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">أكاديمية المعرفة</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">صيانة أجهزة Nintendo Wii (RVL-001 / RVL-101 / Mini)</p>
+                </div>
+            </div>
+
+            <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+                <input type="text" id="global-search" placeholder="ابحث في الدروس، الموديلات (RVL-001, Mini)، أو RAF-3350 / Error 003..." class="w-full pr-10 pl-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <div id="search-results" class="hidden absolute top-full mt-2 w-full bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 max-h-80 overflow-y-auto z-50 p-2"></div>
+            </div>
+
+            <div class="flex items-center gap-2 order-2 md:order-3">
+                <div class="hidden xl:flex flex-col items-end min-w-[135px]">
+                    <div class="flex items-center justify-between w-full text-xs font-bold mb-1">
+                        <span>التقدم العام</span>
+                        <span id="progress-text" class="text-brand-600 dark:text-sky-400">0% (0/15)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-brand-500 to-brand-700 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <button onclick="shareApp()" class="px-3 py-2 rounded-xl bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-share-nodes"></i><span class="hidden sm:inline">مشاركة</span></button>
+                <button onclick="installApp()" class="px-3 py-2 rounded-xl bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-download"></i><span class="hidden sm:inline">تثبيت</span></button>
+                <button onclick="openCertificateModal()" class="px-3 py-2 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-award"></i><span class="hidden md:inline">الشهادة</span></button>
+                <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800" title="الوضع الليلي/النهاري">
+                    <i class="fa-solid fa-moon dark:hidden"></i><i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-[1600px] mx-auto w-full px-3 sm:px-6 pt-3">
+        <a href="https://electronics.haythamzeidan.workers.dev/" class="inline-flex items-center gap-2 text-xs font-bold text-brand-600 dark:text-sky-400 hover:underline">
+            <i class="bi bi-arrow-right-circle-fill text-sm"></i><span>العودة إلى الصفحة الرئيسية</span>
+        </a>
+    </div>
+
+    <!-- المحتوى الرئيسي والقائمة الجانبية -->
+    <div class="flex-1 max-w-[1600px] w-full mx-auto flex relative">
+        <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
+        <aside id="sidebar" class="fixed lg:sticky top-[65px] right-0 z-30 w-80 h-[calc(100vh-65px)] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 overflow-y-auto transition-transform duration-300 translate-x-full lg:translate-x-0 shrink-0 flex flex-col justify-between">
+            <div class="p-4 space-y-6">
+                <div>
+                    <h2 class="text-xs font-extrabold text-brand-600 dark:text-sky-400 mb-2.5 px-2">القسم الأول: الأساسيات، الطاقة، والـ NAND ومحرك DVD</h2>
+                    <nav id="nav-part-1" class="space-y-1.5"></nav>
+                </div>
+                <div>
+                    <h2 class="text-xs font-extrabold text-brand-700 dark:text-sky-300 mb-2.5 pt-2 border-t border-slate-200 dark:border-slate-800 px-2">القسم الثاني: الاتصال، الفيديو، الملحقات، والتسليم</h2>
+                    <nav id="nav-part-2" class="space-y-1.5"></nav>
+                </div>
+            </div>
+            <div class="p-4 m-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-xs space-y-1">
+                <p class="font-bold">إعداد: فني مهندس/ هيثم زيدان</p>
+                <p class="text-slate-500 dark:text-slate-400">طولكرم - فلسطين • جوال: 0599827982</p>
+                <button onclick="resetProgress()" class="mt-2 text-[11px] text-rose-600 dark:text-rose-400 hover:underline font-semibold">إعادة تعيين التقدم المحفوظ</button>
+            </div>
+        </aside>
+
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div class="space-y-2 max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="lesson-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-700 dark:bg-brand-900/60 dark:text-sky-300">الدرس 1 من 15</span>
+                            <span id="lesson-part-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800">القسم الأول</span>
+                            <span id="lesson-status-badge" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300">✓ مكتمل</span>
+                        </div>
+                        <h2 id="lesson-title" class="text-xl sm:text-2xl lg:text-3xl font-black"></h2>
+                        <p id="lesson-subtitle" class="text-sm sm:text-base text-slate-600 dark:text-slate-400"></p>
+                    </div>
+                    <button id="complete-lesson-btn" onclick="toggleLessonComplete()" class="px-4 py-2.5 rounded-2xl font-bold text-sm transition flex items-center gap-2 shrink-0"></button>
+                </div>
+
+                <!-- التبويبات الأربعة -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+                    <button onclick="switchTab('summary')" id="tab-summary" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">📖 الملخص التفاعلي</button>
+                    <button onclick="switchTab('sim')" id="tab-sim" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🔬 الرسوم والمحاكيات</button>
+                    <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🗂️ البطاقات التعليمية</button>
+                    <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2">🎯 الاختبار القصير</button>
+                </div>
+            </div>
+
+            <div id="tab-content" class="space-y-6"></div>
+
+            <div class="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <button id="prev-lesson-btn" onclick="navigateLesson(-1)" class="px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold text-sm disabled:opacity-40">→ الدرس السابق</button>
+                <button id="next-lesson-btn" onclick="navigateLesson(1)" class="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm disabled:opacity-40">الدرس التالي ←</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- نافذة الشهادة القابلة للطباعة -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 bg-slate-900/75 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white text-slate-900 max-w-3xl w-full rounded-3xl p-6 sm:p-10 shadow-2xl border-8 border-double border-brand-600 relative my-auto text-center space-y-4">
+            <button onclick="closeCertificateModal()" class="no-print absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 font-bold">✕</button>
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center text-3xl">
+                <i class="bi bi-controller"></i>
+            </div>
+            <p class="text-sm font-bold text-brand-600">أكاديمية المعرفة لصيانة أجهزة Nintendo Wii</p>
+            <h2 class="text-3xl font-black">شهادة إتمام دورة تدريبية متخصصة</h2>
+            <input type="text" id="student-name-input" placeholder="اكتب اسمك الكامل هنا للطباعة..." class="max-w-md w-full text-center text-xl font-black text-brand-600 border-b-2 border-dashed border-brand-500 focus:outline-none py-1 bg-transparent">
+            <p class="text-sm text-slate-700 max-w-2xl mx-auto">قد أتم بنجاح البرنامج التدريبي في صيانة وتشخيص وإصلاح أجهزة Nintendo Wii بكافة إصداراتها (RVL-001 / RVL-101 Family Edition / RVL-201 Wii Mini).</p>
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t text-xs sm:text-sm">
+                <div><p class="text-slate-500">نسبة الإنجاز</p><p id="cert-progress" class="font-black text-brand-600 text-base">0%</p></div>
+                <div><p class="text-slate-500">إشراف واعتماد</p><p class="font-black"></p></div>
+                <div><p class="text-slate-500">تاريخ الإصدار</p><p id="cert-date" class="font-bold"></p></div>
+            </div>
+            <div class="no-print pt-4 flex justify-center gap-3">
+                <button onclick="window.print()" class="px-6 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-sm">🖨️ طباعة / حفظ PDF</button>
+                <button onclick="closeCertificateModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 font-bold text-sm">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl text-sm font-semibold"></div>
+
+    <!-- قسم الدعم -->
+    <section class="support-section py-4 px-3 sm:px-6">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="support-card p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="support-heart-icon"><i class="fa-solid fa-heart"></i></div>
+                    <p class="font-bold text-sm">إذا ساعدك هذا المحتوى في فهم فكرة أو اختصار وقتك، فدعمك هنا يساعدنا على إنتاج المزيد:</p>
+                </div>
+                <a href="https://www.patreon.com/cw/haythamzeidan/membership" target="_blank" rel="noopener noreferrer" class="btn-patreon">
+                    <i class="fa-brands fa-patreon text-lg"></i><span>ادعم المحتوى على Patreon</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="no-print bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-auto">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="text-center sm:text-right space-y-1">
+                <p class="font-extrabold">أكاديمية المعرفة لصيانة أجهزة Nintendo Wii بكافة إصداراتها (RVL-001 / RVL-101 / Mini)</p>
+                <p class="text-slate-500 dark:text-slate-400">جميع الحقوق محفوظة © <span id="footer-year">2026</span> — تطوير وتصميم: <strong>هيثم زيدان</strong></p>
+            </div>
+            <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white font-bold">
+                <i class="fa-brands fa-github text-lg"></i><span>GitHub • wazefapress</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // قاعدة بيانات الدروس الـ 15 الخاصة بصيانة أجهزة Nintendo Wii بكافة إصداراتها
+        const lessonsData = [
+            {
+                id: 1, part: 1,
+                title: "الفروق المعمارية بين إصدارات Nintendo Wii (RVL-001 مع منافذ GameCube، RVL-101 Family Edition بدون GameCube، RVL-201 Wii Mini بدون Wi-Fi و GameCube)",
+                subtitle: "مقارنة معمارية شاملة بين الإصدارات الثلاثة، دعم GameCube، Wi-Fi، فتحة SD، ونوع محرك الأقراص.",
+                safetyWarning: "تنبيه: افصل مزود الطاقة الخارجي (12V 3.7A) دائماً وانتظر ثوانٍ لتفريغ المكثفات قبل فتح الهيكل.",
+                sections: [
+                    { title: "1. RVL-001 (الإصدار الأصلي)", icon: "🎮", symptoms: "يدعم ألعاب وأذرع وكروت ذاكرة GameCube بالكامل.", diagnosis: "يضم 4 منافذ تحكم GameCube وفتحتي Memory Card أعلى الجهاز، إضافة إلى Wi-Fi وفتحة SD ومحرك سحب أمامي.", repair: "مطابقة لوحات ومنافذ GameCube عند الصيانة.", verification: "عمل أقراص Wii و GameCube." },
+                    { title: "2. RVL-101 (Family Edition)", icon: "🧩", symptoms: "مصمم للوضع الأفقي ولا يحتوي على منافذ GameCube.", diagnosis: "أُزيلت منافذ GameCube ودعم أقراصها مع الاحتفاظ بـ Wi-Fi وفتحة SD ومحرك السحب الأمامي.", repair: "التأكد من طلب الهيكل أو المحرك المتوافق مع RVL-101.", verification: "استقرار القراءة والاتصال." },
+                    { title: "3. RVL-201 (Wii Mini)", icon: "🔴", symptoms: "إصدار اقتصادي بغطاء علوي لقرص DVD وبدون Wi-Fi أو SD.", diagnosis: "بدون منافذ GameCube وبدون Wi-Fi وبدون فتحة SD، وبمنفذ USB واحد فقط ومزود طاقة متوافق 12V.", repair: "فحص آلية فتح الغطاء العلوي وقارئ العدسة مباشرة.", verification: "تشغيل الأقراص والصوت والصورة." }
+                ],
+                dtcTable: [
+                    { code: "RVL-001", meaning: "الأصلي", cause: "GameCube ✓ • Wi-Fi ✓ • SD ✓ • محرك سحب" },
+                    { code: "RVL-101", meaning: "Family Edition", cause: "GameCube ✗ • Wi-Fi ✓ • SD ✓ • محرك سحب" },
+                    { code: "RVL-201", meaning: "Wii Mini", cause: "GameCube ✗ • Wi-Fi ✗ • SD ✗ • غطاء علوي" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "أي إصدار من Wii يدعم أذرع وأقراص GameCube رسمياً؟", a: "RVL-001 فقط." },
+                    { q: "ما أبرز فرق بين RVL-101 و RVL-001؟", a: "RVL-101 (Family Edition) بدون منافذ أو دعم GameCube ومصمم للوضع الأفقي." },
+                    { q: "ما نوع محرك الأقراص في RVL-201 (Wii Mini)؟", a: "محرك بغطاء علوي (Top-Loading) بدلاً من السحب الأمامي." },
+                    { q: "هل يمتلك Wii Mini وحدة Wi-Fi أو فتحة SD؟", a: "لا، تم الاستغناء عن Wi-Fi وفتحة بطاقة SD في Wii Mini." }
+                ],
+                quiz: [
+                    { q: "الإصدار الوحيد من Wii المزود بمنافذ GameCube رسمياً؟", options: ["RVL-001", "RVL-101", "RVL-201 Wii Mini", "جميعها"], correct: 0, exp: "RVL-001 يحتوي على 4 منافذ تحكم ومنفذي ذاكرة لـ GameCube." },
+                    { q: "إصدار Wii Mini (RVL-201) يفتقر إلى؟", options: ["Wi-Fi وفتحة SD و GameCube", "منفذ الطاقة", "زر التشغيل", "مخرج الصوت"], correct: 0, exp: "نسخة اقتصادية مبسطة." },
+                    { q: "تصميم RVL-101 (Family Edition) مخصص للوضع؟", options: ["الأفقي", "العمودي فقط", "المعلق", "لا فرق"], correct: 0, exp: "عكس الشعار ليتناسب مع الوضع الأفقي." },
+                    { q: "آلية تحميل الأقراص في RVL-201؟", options: ["غطاء علوي (Top-Loading)", "سحب أمامي آلي", "بدون محرك", "USB"], correct: 0, exp: "ميكانيكية أبسط." },
+                    { q: "قبل طلب قطع الغيار لـ Wii يجب التحقق من؟", options: ["رمز الموديل RVL أسفل الجهاز", "لون Sensor Bar", "عدد الألعاب", "لا شيء"], correct: 0, exp: "يحدد توافق المحرك واللوحة والهيكل." }
+                ]
+            },
+            {
+                id: 2, part: 1,
+                title: "الأدوات الأساسية ومعدات ورشة صيانة Wii (مفك Tri-wing Y0، Phillips #00، Spudger، كاوية لحام، فلاشة SD، ملتيميتر)",
+                subtitle: "تجهيز الورشة لفك البراغي الثلاثية، فحص الفيوزات، والتعامل مع فلاتات محرك DVD.",
+                safetyWarning: "تنبيه: استخدم مفك Tri-wing Y0 بجودة عالية لأن براغي Wii الجانبية ناعمة وسهلة التآكل.",
+                sections: [
+                    { title: "1. أدوات الفك والقياس والبرمجة", icon: "🧰", symptoms: "تآكل رؤوس البراغي الثلاثية أو تمزق كابل لوحة الواجهة الأمامية.", diagnosis: "الخلط بين مفك Phillips و Tri-wing، أو عدم استخدام Spudger بلاستيكي مع الفلاتات.", repair: "اعتماد Tri-wing Y0 و Phillips #00 و Spudger وملتيميتر وكاوية لحام دقيقة وبطاقة SD جاهزة.", verification: "فك وتجميع نظيف بدون تلف." }
+                ],
+                dtcTable: [
+                    { code: "Tri-wing Y0", meaning: "مفك ثلاثي الأجنحة", cause: "للبراغي الخارجية الثلاثية في Wii" },
+                    { code: "Phillips #00", meaning: "مفك صليبي دقيق", cause: "للبراغي الداخلية وتثبيت اللوحة والمحرك" },
+                    { code: "SD Card", meaning: "بطاقة ذاكرة SD", cause: "لاستعادة النظام عبر BootMii/Priiloader" }
+                ],
+                simType: "faultMatrix",
+                flashcards: [
+                    { q: "ما المفك اللازم لفتح براغي Wii الخارجية؟", a: "Tri-wing Y0." },
+                    { q: "لماذا نحتاج بطاقة SD في ورشة صيانة Wii؟", a: "لتشغيل أدوات النسخ الاحتياطي والاستعادة مثل BootMii و Priiloader." },
+                    { q: "ما دور Spudger البلاستيكي؟", a: "فصل موصلات الواجهة الأمامية وكابلات الفلاتات بأمان دون قصر." },
+                    { q: "أداة فحص الفيوزات F1 و F2؟", a: "ملتيميتر رقمي على وضع الاستمرارية." }
+                ],
+                quiz: [
+                    { q: "المفك المستخدم لبراغي Wii الخارجية الثلاثية؟", options: ["Tri-wing Y0", "Torx T10", "Allen 4mm", "Flat 6mm"], correct: 0, exp: "براغي ثلاثية خاصة بـ Nintendo." },
+                    { q: "المفك المستخدم للبراغي الداخلية في Wii؟", options: ["Phillips #00", "Tri-wing كبير", "مطرقة", "لا شيء"], correct: 0, exp: "براغي صليبية دقيقة." },
+                    { q: "فائدة بطاقة SD في تشخيص Wii؟", options: ["النسخ الاحتياطي واستعادة النظام (BootMii)", "تبريد المعالج", "زيادة الرام", "لا شيء"], correct: 0, exp: "ضرورية لأعطال السوفتوير." },
+                    { q: "أداة فصل كابل لوحة التشغيل الأمامية بأمان؟", options: ["Spudger بلاستيكي", "مفك عريض معدني", "مقص", "لا شيء"], correct: 0, exp: "تحمي الموصل والأسلاك." },
+                    { q: "لتنظيف الفلكس والغبار عن اللوحة الأم نستخدم؟", options: ["كحول IPA 99%", "الماء", "الزيت", "لا شيء"], correct: 0, exp: "يتبخر دون أثر موصل." }
+                ]
+            },
+            {
+                id: 3, part: 1,
+                title: "التفكيك الآمن والتنظيف واستبدال مروحة التبريد والمعجون الحراري (تحذير من براغي Tri-wing المخفية وكابل لوحة التشغيل)",
+                subtitle: "الوصول إلى اللوحة الأم، إزالة البراغي المخفية تحت الملصقات المطاطية، وتجديد التبريد.",
+                safetyWarning: "تحذير: لا تسحب الواجهة الأمامية بقوة لأن كابل لوحة التشغيل (Power/Reset/Eject) قصير ومرتبط باللوحة الأم؛ وتفقد البراغي المخفية أسفل الغطاء والمطاط.",
+                sections: [
+                    { title: "1. البراغي المخفية وكابل الواجهة", icon: "🔩", symptoms: "انكسار الهيكل أثناء الفتح أو تمزق كابل أزرار التشغيل.", diagnosis: "وجود براغي Tri-wing مخفية أسفل الأغطية البلاستيكية وملصقات القدم المطاطية.", repair: "إزالة جميع الأغطية والملصقات أولاً، ثم فك الواجهة برفق وفصل كابل التشغيل.", verification: "إغلاق متوازن بدون فجوات." },
+                    { title: "2. مروحة التبريد والمعجون الحراري", icon: "❄️", symptoms: "سخونة زائدة أو توقف مروحة التبريد الخلفية.", diagnosis: "انسداد المروحة بالغبار أو جفاف المعجون الحراري فوق معالجي Broadway و Hollywood.", repair: "تنظيف المروحة أو استبدالها، ووضع معجون حراري جديد وتجديد الوسادات عند الحاجة.", verification: "دوران هادئ وانخفاض الحرارة." }
+                ],
+                dtcTable: [
+                    { code: "Hidden Y0", meaning: "براغي Tri-wing مخفية", cause: "توجد أسفل الأقدام المطاطية وأغطية المسامير" },
+                    { code: "Front Panel Cable", meaning: "كابل الواجهة الأمامية", cause: "قصير وحساس للقطع عند الفتح العنيف" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "أين تختبئ بعض براغي Tri-wing في جهاز Wii؟", a: "تحت الأقدام المطاطية والأغطية البلاستيكية الصغيرة." },
+                    { q: "ما الخطر الأبرز عند نزع الواجهة الأمامية لـ Wii؟", a: "تمزق كابل لوحة التشغيل (Power/Reset/Eject) المرتبط باللوحة الأم." },
+                    { q: "كيف ننظف المروحة دون إتلافها؟", a: "بتثبيت شفراتها واستخدام فرشاة ناعمة وهواء جاف." },
+                    { q: "ماذا يبرد المشتت الرئيسي في Nintendo Wii؟", a: "معالج Broadway ووحدة الرسوميات Hollywood." }
+                ],
+                quiz: [
+                    { q: "قبل سحب الواجهة الأمامية بالكامل يجب؟", options: ["فصل كابل لوحة التشغيل الأمامية برفق", "كسر الأغطية", "تشغيل الجهاز", "لا شيء"], correct: 0, exp: "كابل قصير سهل التمزق." },
+                    { q: "البراغي المخفية غالباً ما تكون تحت؟", options: ["الأقدام المطاطية والأغطية البلاستيكية", "قارئ DVD فقط", "خارج العلبة", "لا توجد"], correct: 0, exp: "يجب التحقق قبل الرفع." },
+                    { q: "تراكم الغبار وجفاف المعجون يسببان؟", options: ["ارتفاع حرارة أو تجمد اللعب", "تحسن الصورة", "سرعة القرص", "لا شيء"], correct: 0, exp: "تنظيف وتجديد التبريد." },
+                    { q: "أداة فك وتثبيت البراغي الداخلية؟", options: ["Phillips #00", "Allen 5mm", "كماشة", "لا شيء"], correct: 0, exp: "مقاس دقيق." },
+                    { q: "تثبيت شفرات المروحة أثناء التنظيف بالهواء يمنع؟", options: ["تلف المحامل وتوليد جهد عكسي", "زيادة الغبار", "تغير اللون", "لا شيء"], correct: 0, exp: "إجراء وقائي مهم." }
+                ]
+            },
+            {
+                id: 4, part: 1,
+                title: "الفحص البارد بالملتيميتر واكتشاف القصر (فحص الفيوزات F1/F2 وخطوط 12V و 3.3V و 1.8V و 1.15V)",
+                subtitle: "اختبار الفيوزات F1 و F2، وقياس ممانعات خطوط التغذية الأساسية على اللوحة الأم.",
+                safetyWarning: "الفحص البارد يتم والجهاز مفصول تماماً عن مزود الطاقة 12V لتجنب أي قصر أو تلف.",
+                sections: [
+                    { title: "1. فحص الفيوزات F1 و F2 وخطوط الجهد", icon: "🔍", symptoms: "انطفاء تام (No Power) أو فصل مزود الطاقة فور التوصيل.", diagnosis: "احتراق الفيوز F1 أو F2 أو وجود قصر على خط 12V أو 3.3V أو 1.8V أو 1.15V.", repair: "فحص الاستمرارية على F1/F2، ثم فحص الممانعات وعزل أي مكثف مقصور.", verification: "عودة القراءات للحد الطبيعي قبل التغذية." }
+                ],
+                dtcTable: [
+                    { code: "F1 / F2", meaning: "فيوزات الحماية", cause: "تفحص بالاستمرارية عند أعطال No Power" },
+                    { code: "12V / 3.3V", meaning: "خطوط التغذية الرئيسية", cause: "أي قصر يسقط مزود الطاقة الخارجي" },
+                    { code: "1.8V / 1.15V", meaning: "تغذية المعالج والذاكرة", cause: "تتبع منظمات الجهد على اللوحة الأم" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "ما أول ما نفحصه بالملتيميتر عند عطل No Power في Wii؟", a: "استمرارية الفيوزين F1 و F2 وسلامة خط دخل 12V." },
+                    { q: "ما أهم خطوط الجهد المنظم على اللوحة الأم لـ Wii؟", a: "12V و 3.3V و 1.8V و 1.15V." },
+                    { q: "ماذا يشير سماع صفارة مستمرة بين 12V و GND؟", a: "وجود قصر صريح على خط الدخل يتطلب عزلاً قبل التوصيل." },
+                    { q: "هل يجوز تعويض فيوز F1 بسلك مباشر؟", a: "لا، يجب استبداله بفيوز مطابق لحماية اللوحة الأم." }
+                ],
+                quiz: [
+                    { q: "الفيوزات الأساسية التي تُفحص عند No Power في Wii؟", options: ["F1 و F2", "F10 و F12", "HDMI Fuse", "لا توجد"], correct: 0, exp: "حماية دخل الطاقة والدوائر." },
+                    { q: "خطوط التغذية الرئيسية على اللوحة الأم لـ Wii؟", options: ["12V، 3.3V، 1.8V، 1.15V", "220V فقط", "48V", "9V فقط"], correct: 0, exp: "تشمل الدخل والجهود المنظمة." },
+                    { q: "شرط إجراء الفحص البارد؟", options: ["فصل مزود الطاقة تماماً", "تشغيل اللعبة", "توصيل Sensor Bar", "لا شيء"], correct: 0, exp: "للسلامة ودقة القياس." },
+                    { q: "احتراق F1/F2 يدل غالباً على؟", options: ["تيار زائد أو قصر أو شاحن خاطئ", "تلف عدسة DVD", "نقص لغة", "لا شيء"], correct: 0, exp: "افحص المسبب قبل الاستبدال." },
+                    { q: "بديل الفيوز المحترق الصحيح؟", options: ["فيوز مطابق في القيمة والنوع", "قطعة قصدير", "سلك سميك", "لا شيء"], correct: 0, exp: "يحافظ على الحماية." }
+                ]
+            },
+            {
+                id: 5, part: 1,
+                title: "دوائر الطاقة ومزودات الطاقة الخارجية (12V 3.7A RVL-002 / Wii Mini) وقواعد الشحن",
+                subtitle: "اختبار محول RVL-002، التمييز بين ألوان مصباح Standby (أحمر/أصفر/أخضر)، وفحص قواعد الشحن.",
+                safetyWarning: "لا تستخدم محول جهد مختلف عن 12V 3.7A؛ لأن زيادة الجهد أو عكس القطبية تحرق فيوزات الدخل فوراً.",
+                sections: [
+                    { title: "1. مزود الطاقة الخارجي RVL-002 و Wii Mini", icon: "⚡", symptoms: "عدم إضاءة مصباح Standby أو وميض أحمر.", diagnosis: "تلف محول 12V 3.7A (RVL-002) أو قصر داخلي يسقط جهد المحول.", repair: "اختبار خرج المحول بالملتيميتر (12V DC) وتجربة محول موثوق.", verification: "ثبات 12V وإضاءة Standby طبيعية." },
+                    { title: "2. دلالات مصباح الطاقة (LED)", icon: "🚦", symptoms: "أحمر (إيقاف Standby)، أصفر (Standby متصل بـ WiiConnect24)، أخضر (يعمل).", diagnosis: "وميض أحمر أو انطفاء مفاجئ يشير لمشكلة طاقة أو قصر.", repair: "فحص دائرة الدخل ومنظمات الجهد.", verification: "تحول مستقر إلى الأخضر عند التشغيل." }
+                ],
+                dtcTable: [
+                    { code: "RVL-002", meaning: "مزود الطاقة الخارجي", cause: "خرج 12V DC — 3.7A" },
+                    { code: "Red / Yellow / Green", meaning: "حالات LED الطاقة", cause: "إيقاف / Standby متصل / يعمل" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "ما مواصفات مزود الطاقة القياسي RVL-002 لـ Nintendo Wii؟", a: "12V DC وتيار 3.7A." },
+                    { q: "ماذا يعني مصباح الطاقة الأصفر في Wii؟", a: "وضع الاستعداد (Standby) مع تفعيل WiiConnect24." },
+                    { q: "كيف نفصل عطل المحول عن عطل اللوحة الأم؟", a: "بقياس خرج المحول (12V) أو تجربة محول RVL-002 سليم." },
+                    { q: "ما خطر استخدام شاحن بقطبية معكوسة؟", a: "احتراق فيوزات الدخل F1/F2 أو دايودات الحماية فوراً." }
+                ],
+                quiz: [
+                    { q: "الجهد والتيار القياسي لمزود طاقة RVL-002؟", options: ["12V 3.7A", "5V 1A", "19V 4A", "24V 2A"], correct: 0, exp: "المواصفات الرسمية لـ Wii." },
+                    { q: "لون لمبة Wii عند التشغيل الطبيعي؟", options: ["أخضر", "أحمر ثابت", "برتقالي وامض", "منطفئ"], correct: 0, exp: "أحمر لإيقاف Standby، أصفر لـ WiiConnect24." },
+                    { q: "أول خطوة عند عدم إضاءة لمبة Standby؟", options: ["فحص مزود الطاقة 12V أو تجربة آخر سليم", "تبديل العدسة", "تبديل Sensor Bar", "لا شيء"], correct: 0, exp: "استبعاد الخارجي أولاً." },
+                    { q: "دلالة اللون الأصفر في Wii؟", options: ["Standby مع WiiConnect24", "احتراق المعالج", "تلف DVD", "لا شيء"], correct: 0, exp: "وضع طبيعي في الإعدادات." },
+                    { q: "انطفاء الجهاز فوراً بعد التشغيل مع عودة المحول للعمل بعد الفصل يعني؟", options: ["قصر داخلي أو حماية زائدة", "اكتمال التحديث", "نقص لغة", "لا شيء"], correct: 0, exp: "يفحص 12V و F1/F2." }
+                ]
+            },
+            {
+                id: 6, part: 1,
+                title: "شاشة الخطأ السوداء (System Files are Corrupted) وأعطال الـ NAND و BootMii/Priiloader",
+                subtitle: "التعامل مع تلف ملفات النظام، الشاشة السوداء، وأدوات الاستعادة BootMii و Priiloader.",
+                safetyWarning: "لا تقم أبداً بإيقاف التشغيل أثناء الكتابة على ذاكرة NAND لتجنب Brick كامل غير قابل للاستعادة.",
+                sections: [
+                    { title: "1. System Files are Corrupted و NAND", icon: "💾", symptoms: "رسالة (The system files are corrupted) أو شاشة سوداء عند الإقلاع.", diagnosis: "تلف قطاعات أو ملفات النظام داخل ذاكرة NAND أو تعارض قناة/تحديث.", repair: "استخدام Priiloader (الضغط على Reset أثناء التشغيل) أو استعادة نسخة NAND عبر BootMii من بطاقة SD.", verification: "إقلاع طبيعي إلى قائمة Wii Menu." }
+                ],
+                dtcTable: [
+                    { code: "System Files", meaning: "تلف ملفات النظام", cause: "NAND تالف جزئياً أو تعارض برمجي" },
+                    { code: "BootMii / Priiloader", meaning: "أدوات الاستعادة", cause: "تُشغّل عبر بطاقة SD أو زر Reset" }
+                ],
+                simType: "errorDecoder",
+                flashcards: [
+                    { q: "كيف ندخل إلى Priiloader أثناء تشغيل Wii؟", a: "بالضغط المستمر على زر Reset فور تشغيل الجهاز." },
+                    { q: "ما دور BootMii في صيانة Wii؟", a: "أخذ نسخة احتياطية من ذاكرة NAND واستعادتها عند حدوث Brick." },
+                    { q: "ماذا تشير رسالة System files are corrupted؟", a: "تلف ملفات النظام داخل NAND أو خلل في إحدى القنوات/الذاكرة." },
+                    { q: "متى يظهر Error 003؟", a: "عند تحديث جهاز معدّل/مغيّر المنطقة بتحديث منطقة مختلفة." }
+                ],
+                quiz: [
+                    { q: "للدخول إلى قائمة Priiloader عند التشغيل نضغط باستمرار على؟", options: ["زر Reset", "زر Eject", "زر Power مرتين", "لا يمكن"], correct: 0, exp: "يفتح قائمة الحماية والاستعادة." },
+                    { q: "أداة أخذ واستعادة نسخة ذاكرة NAND في Wii؟", options: ["BootMii", "Sensor Bar", "Nunchuk", "لا شيء"], correct: 0, exp: "تعمل عبر بطاقة SD." },
+                    { q: "رسالة System files are corrupted تشير إلى؟", options: ["تلف/خلل في ملفات النظام أو NAND", "تلف عدسة DVD", "ضعف البطارية", "لا شيء"], correct: 0, exp: "خطأ سوفتوير/NAND." },
+                    { q: "السبب الأشهر لظهور Error 003؟", options: ["عدم تطابق منطقة التحديث (Region Mismatch)", "تلف مروحة التبريد", "عطل Sensor Bar", "لا شيء"], correct: 0, exp: "خطأ منطقة فيرموير." },
+                    { q: "إجراء الأمان الأهم قبل تعديل السوفتوير؟", options: ["أخذ نسخة NAND احتياطية عبر BootMii", "فك الشاشة", "تغيير المروحة", "لا شيء"], correct: 0, exp: "ينقذ الجهاز من الـ Brick." }
+                ]
+            },
+            {
+                id: 7, part: 1,
+                title: "صيانة محرك أقراص DVD (عدسة RAF-3350 / RAF-3355، تروس السحب، ومفاتيح الاستشعار)",
+                subtitle: "إصلاح Drive Clicking، فشل قراءة الأقراص، وتبديل عدسة RAF-3350 / RAF-3355.",
+                safetyWarning: "تنبيه: عند تركيب عدسة RAF-3350 أو RAF-3355 جديدة قد يلزم إزالة نقطة الحماية القصديرية (Anti-Static Solder Blob) إن وجدت.",
+                sections: [
+                    { title: "1. عدسة RAF-3350 / RAF-3355 وتروس السحب", icon: "💿", symptoms: "صوت طقطقة (Clicking)، عدم سحب القرص، أو رسالة Unable to read the disc.", diagnosis: "ضعف عدسة RAF-3350/3355، كسر/انزلاق تروس السحب، أو تعطل مفاتيح استشعار وجود القرص.", repair: "تنظيف العدسة بـ IPA أو استبدالها، تشحيم/تبديل التروس التالفة، وفحص مفاتيح الحساسات.", verification: "سحب وقراءة وإخراج سلس للقرص." }
+                ],
+                dtcTable: [
+                    { code: "RAF-3350 / 3355", meaning: "عدسات قراءة DVD", cause: "الشائعة في محركات Nintendo Wii" },
+                    { code: "Drive Clicking", meaning: "صوت طقطقة المحرك", cause: "انزلاق ترس أو تعثر مفتاح الاستشعار" }
+                ],
+                simType: "faultMatrix",
+                flashcards: [
+                    { q: "ما رموز العدسات الشائعة في محرك Nintendo Wii؟", a: "RAF-3350 و RAF-3355." },
+                    { q: "ما السبب الأشهر لصوت الطقطقة (Drive Clicking)؟", a: "كسر أو انزلاق أحد تروس السحب أو خلل في مفتاح استشعار القرص." },
+                    { q: "ما أول فحص لرسالة Unable to read the disc؟", a: "تنظيف القرص ثم تنظيف عدسة الليزر برفق بـ IPA." },
+                    { q: "ما دور مفاتيح الاستشعار داخل محرك Wii؟", a: "إخبار اللوحة بوصول القرص لمكانه لبدء التدوير والقراءة." }
+                ],
+                quiz: [
+                    { q: "العدسة القياسية المستخدمة في محرك أقراص Wii؟", options: ["RAF-3350 / RAF-3355", "KES-400A", "HOP-141X", "SF-HD65"], correct: 0, exp: "عدسات Panasonic/Wii المعروفة." },
+                    { q: "صوت طقطقة متكرر من محرك الأقراص يرجح؟", options: ["تروس السحب أو مفاتيح الاستشعار", "عطل Bluetooth", "تلف CR2032", "لا شيء"], correct: 0, exp: "عطل ميكانيكي." },
+                    { q: "قبل استبدال العدسة نختبر؟", options: ["نظافة القرص والعدسة وسلامة الفلاتة", "لون الواجهة", "Sensor Bar", "لا شيء"], correct: 0, exp: "استبعاد الأسباب البسيطة." },
+                    { q: "أداة تنظيف عدسة RAF-3350؟", options: ["مسحة ناعمة مع IPA خفيف", "ماء", "صنفرة", "لا شيء"], correct: 0, exp: "حماية السطح البصري." },
+                    { q: "في Wii Mini (RVL-201) يكون تحميل القرص؟", options: ["يدوياً بغطاء علوي", "آلياً بسحب أمامي", "بدون محرك", "USB"], correct: 0, exp: "بدون تروس سحب أمامي." }
+                ]
+            },
+            {
+                id: 8, part: 1,
+                title: "صيانة شرائح Bluetooth و Wi-Fi الداخلية (سبب شاشة السوداء No Signal / Black Screen upon boot)",
+                subtitle: "لماذا يؤدي تلف شريحة Bluetooth أو Wi-Fi إلى شاشة سوداء كاملة عند إقلاع Wii.",
+                safetyWarning: "تجنب إجهاد موصلات شريحتي Bluetooth و Wi-Fi الصغيرة على اللوحة الأم عند فكهما.",
+                sections: [
+                    { title: "1. شاشة سوداء بسبب Bluetooth / Wi-Fi", icon: "📶", symptoms: "لمبة الطاقة خضراء لكن الشاشة سوداء تماماً (No Signal) ولا يزامن Wii Remote.", diagnosis: "يفحص نظام Wii سلامة شريحتي Bluetooth و Wi-Fi أثناء الإقلاع؛ تلف أي منهما يمنع إكمال الإقلاع.", repair: "إعادة تثبيت الشريحة أو استبدال شريحة Bluetooth/Wi-Fi بقطعة سليمة.", verification: "عودة الصورة ومزامنة اليد والواي فاي." }
+                ],
+                dtcTable: [
+                    { code: "Bluetooth Module", meaning: "شريحة البلوتوث", cause: "تلفها يسبب شاشة سوداء وعدم مزامنة اليد" },
+                    { code: "Wi-Fi Module", meaning: "شريحة الواي فاي", cause: "تلفها يوقف الإقلاع تماماً (Black Screen)" }
+                ],
+                simType: "faultMatrix",
+                flashcards: [
+                    { q: "لماذا تسبب شريحة Bluetooth التالفة شاشة سوداء في Wii؟", a: "لأن النظام يتوقف عن إكمال الإقلاع إذا فشل فحص Bluetooth أو Wi-Fi." },
+                    { q: "هل يؤدي تلف شريحة Wi-Fi إلى نفس العرض؟", a: "نعم، يسبب شاشة سوداء وعدم إقلاع رغم إضاءة اللمبة الخضراء." },
+                    { q: "كيف نفحص المشكلة قبل افتراض تلف اللوحة الأم؟", a: "بتبديل شريحتي Bluetooth و Wi-Fi بقطع موثوقة واختبار الإقلاع." },
+                    { q: "هل يمتلك Wii Mini شريحة Wi-Fi؟", a: "لا، يمتلك Bluetooth لليد فقط." }
+                ],
+                quiz: [
+                    { q: "عطل شريحة Bluetooth أو Wi-Fi في Wii قد يسبب؟", options: ["شاشة سوداء عند الإقلاع مع لمبة خضراء", "طقطقة محرك DVD", "انخفاض صوت التلفاز", "لا شيء"], correct: 0, exp: "النظام يفحصهما عند التشغيل." },
+                    { q: "أول إجراء تشخيصي لشاشة سوداء مع لمبة خضراء في Wii؟", options: ["اختبار استبدال شريحتي Bluetooth و Wi-Fi", "تبديل البطارية CR2032", "تبديل الغطاء", "لا شيء"], correct: 0, exp: "من أشهر أعطال Wii." },
+                    { q: "إصدار Wii الذي لا يحتوي على شريحة Wi-Fi؟", options: ["RVL-201 Wii Mini", "RVL-001", "RVL-101", "لا يوجد"], correct: 0, exp: "يحتوي Bluetooth فقط." },
+                    { q: "إذا لم يزامن Wii Remote رغم عمل الشاشة فالمشتبه الأول؟", options: ["شريحة Bluetooth أو زر Sync", "عدسة DVD", "منفذ SD", "لا شيء"], correct: 0, exp: "فحص المزامنة والشريحة." },
+                    { q: "تركيب شريحة Bluetooth جديدة يتطلب؟", options: ["الضغط المتوازن دون ثني الدبابيس", "استخدام غراء", "إزالة الفلاتة", "لا شيء"], correct: 0, exp: "موصل دقيق." }
+                ]
+            },
+            {
+                id: 9, part: 2,
+                title: "صيانة منافذ العرض (AV Multi-Out، كابلات Component/HDMI Adapter، وشريحة الفيديو)",
+                subtitle: "غياب الصورة، تشويش الألوان، اختيار الكابل الصحيح (Composite / Component / HDMI)، وفحص المخرج.",
+                safetyWarning: "افصل كابل الفيديو قبل فك اللوحة الأم، وتفقد سلامة أرجل AV Multi-Out من أي انثناء.",
+                sections: [
+                    { title: "1. AV Multi-Out و Component و HDMI Adapter", icon: "📺", symptoms: "صوت بدون صورة، ألوان باهتة، أو تشويش متقطع.", diagnosis: "تلف كابل AV أو محول Wii2HDMI، اتساخ/تلف منفذ AV Multi-Out، أو خلل في مكثفات/شريحة الفيديو.", repair: "تجربة كابل أصلي، تنظيف أو إعادة لحام منفذ AV Multi-Out، وفحص مسار الفيديو.", verification: "صورة وصوت مستقران بدقة 480i/480p." }
+                ],
+                dtcTable: [
+                    { code: "AV Multi-Out", meaning: "مخرج الفيديو الرسمي", cause: "يدعم Composite و Component (480p)" },
+                    { code: "Wii2HDMI", meaning: "محول HDMI خارجي", cause: "يفحص على شاشة أخرى لاستبعاد تلفه" }
+                ],
+                simType: "faultMatrix",
+                flashcards: [
+                    { q: "ما أفضل دقة رسمية عبر كابل Component في Nintendo Wii؟", a: "480p (EDTV / Progressive Scan)." },
+                    { q: "أول خطوة عند ظهور صوت بدون صورة؟", a: "تجربة كابل AV آخر ومدخل تلفاز مختلف قبل فتح الجهاز." },
+                    { q: "هل يخرج Wii إشارة HDMI مباشرة بدون محول؟", a: "لا، يحتاج محول Wii2HDMI متصلاً بمنفذ AV Multi-Out." },
+                    { q: "ماذا نفحص في منفذ AV Multi-Out على اللوحة؟", a: "سلامة لحامات الأرجل من التشققات وعدم وجود أكسدة." }
+                ],
+                quiz: [
+                    { q: "مخرج الفيديو الرسمي في أجهزة Nintendo Wii؟", options: ["AV Multi-Out", "DisplayPort", "HDMI مدمج", "VGA"], correct: 0, exp: "يدعم Composite و Component." },
+                    { q: "أعلى دقة رسمية يدعمها Wii عبر كابل Component؟", options: ["480p", "1080p", "4K", "8K"], correct: 0, exp: "Progressive Scan." },
+                    { q: "أول إجراء عند غياب الصورة مع وجود الصوت؟", options: ["تجربة كابل AV/محول آخر ومدخل مختلف", "تبديل عدسة DVD", "تبديل المروحة", "لا شيء"], correct: 0, exp: "استبعاد الملحقات." },
+                    { q: "سبب تشويش الصورة عند تحريك كابل الفيديو؟", options: ["لحامات باردة في منفذ AV أو تلف الكابل", "تلف CR2032", "نقص SD", "لا شيء"], correct: 0, exp: "إعادة لحام المنفذ." },
+                    { q: "لا يدعم كابل Component في Wii Mini رسمياً إلا؟", options: ["Composite AV", "HDMI", "DisplayPort", "لا شيء"], correct: 0, exp: "تبسيط مخرج الفيديو في Mini." }
+                ]
+            },
+            {
+                id: 10, part: 2,
+                title: "صيانة منافذ USB وفتحة بطاقة SD ومنافذ GameCube (في RVL-001)",
+                subtitle: "تنظيف وتثبيت منافذ USB الخلفية، قارئ بطاقات SD الأمامي، ومنافذ GameCube العلوية.",
+                safetyWarning: "تأكد من عدم إدخال بطاقة SD مقلوبة أو كابل USB قسراً لتجنب كسر الألسنة البلاستيكية.",
+                sections: [
+                    { title: "1. USB و SD ومنافذ GameCube", icon: "🔌", symptoms: "عدم تعرف فلاشة USB، فشل قراءة بطاقة SD، أو عدم استجابة ذراع GameCube.", diagnosis: "انحناء دبابيس داخل المنفذ، أوساخ/أكسدة، أو لحامات مكسورة على اللوحة الأم.", repair: "تنظيف بـ IPA 99%، إعادة لحام الأرجل أو استبدال المنفذ المتضرر.", verification: "قراءة فورية وثابتة للمنافذ." }
+                ],
+                dtcTable: [
+                    { code: "SD Slot", meaning: "قارئ بطاقات SD", cause: "موجود في RVL-001 و RVL-101 فقط" },
+                    { code: "GC Ports", meaning: "منافذ GameCube", cause: "4 منافذ تحكم + 2 ذاكرة في RVL-001 فقط" }
+                ],
+                simType: "modelCompare",
+                flashcards: [
+                    { q: "كم منفذ USB يوجد في Wii الأصلي مقابل Wii Mini؟", a: "منفذان في RVL-001/101 مقابل منفذ واحد في RVL-201 Wii Mini." },
+                    { q: "في أي إصدار توجد منافذ GameCube؟", a: "في RVL-001 فقط." },
+                    { q: "ما السبب الشائع لفشل قراءة بطاقة SD؟", a: "اتساخ دبابيس القارئ أو قفل الحماية الجانبي على البطاقة أو تلف البطاقة." },
+                    { q: "كيف نعالج منفذ USB غير ثابت؟", a: "بإعادة لحام أرجل التثبيت والبيانات أو استبدال المنفذ." }
+                ],
+                quiz: [
+                    { q: "عدد منافذ تحكم GameCube في RVL-001؟", options: ["4 منافذ", "منفذان", "منفذ واحد", "لا توجد"], correct: 0, exp: "أسفل الغطاء العلوي." },
+                    { q: "عدد منافذ USB في RVL-201 Wii Mini؟", options: ["منفذ واحد", "منفذان", "ثلاثة منافذ", "أربعة"], correct: 0, exp: "تم تقليصها إلى منفذ واحد." },
+                    { q: "أول فحص عند عدم تعرف Wii على بطاقة SD؟", options: ["التأكد من عدم قفل البطاقة وتنظيفها", "تبديل العدسة", "تبديل المروحة", "لا شيء"], correct: 0, exp: "مفتاح Lock الجانبي." },
+                    { q: "مذيب تنظيف دبابيس المنافذ؟", options: ["IPA 99%", "الماء", "الزيت", "لا شيء"], correct: 0, exp: "تنظيف آمن." },
+                    { q: "إعادة لحام أرجل منفذ USB تعالج؟", options: ["الانقطاع عند تحريك الكابل", "سرعة المعالج", "تلف الشاشة", "لا شيء"], correct: 0, exp: "تثبيت كهربائي وميكانيكي." }
+                ]
+            },
+            {
+                id: 11, part: 2,
+                title: "صيانة يد التحكم Wii Remote / Wii Remote Plus ومستشعر IR و Sensor Bar (كسر السلك أو ضعف إضاءة LEDs)",
+                subtitle: "معالجة تسرب البطاريات AA، كابل Sensor Bar الرفيع، وفحص إضاءة IR LEDs بكاميرا الهاتف.",
+                safetyWarning: "تجنب لمس سوائل تسرب البطاريات مباشرة؛ نظّف الأقطاب بفرشاة مبللة بـ IPA ثم جففها تماماً.",
+                sections: [
+                    { title: "1. Wii Remote و Sensor Bar (IR)", icon: "📡", symptoms: "اهتزاز أو اختفاء مؤشر اليد على الشاشة أو عدم تشغيل اليد.", diagnosis: "أكسدة أقطاب بطاريات AA أو قطع سلك Sensor Bar الرفيع أو ضعف/تلف إضاءة IR LEDs.", repair: "تنظيف أقطاب البطارية، فحص Sensor Bar بكاميرا الهاتف (ترى ضوءاً بنفسجياً خافتاً)، وإصلاح السلك أو استبداله.", verification: "مؤشر ثابت وسلس على الشاشة." }
+                ],
+                dtcTable: [
+                    { code: "Sensor Bar", meaning: "شريط مستشعر IR", cause: "مصدر إضاءة IR (ليس مستقبلاً) يُفحص بالكاميرا" },
+                    { code: "AA Corrosion", meaning: "أكسدة البطاريات", cause: "تمنع وصول التغذية ليد Wii Remote" }
+                ],
+                simType: "faultMatrix",
+                flashcards: [
+                    { q: "كيف نفحص إضاءة IR LEDs في Sensor Bar بسرعة؟", a: "بتوجيه كاميرا الهاتف نحو طرفي الشريط؛ يجب رؤية نقاط ضوء بنفسجية/بيضاء." },
+                    { q: "ما أكثر سبب شائع لتعطل Sensor Bar؟", a: "قطع أو تمزق السلك الرفيع نتيجة الشد أو القضم." },
+                    { q: "كيف نعيد المزامنة ليد Wii Remote؟", a: "بالضغط على زر Sync الأحمر داخل اليد ثم زر Sync الأحمر داخل الجهاز." },
+                    { q: "هل Sensor Bar يرسل بيانات إلى الجهاز؟", a: "لا، هو فقط مصدر ضوء IR تلتقطه كاميرا يد Wii Remote." }
+                ],
+                quiz: [
+                    { q: "الطريقة الأسرع لفحص عمل إضاءة IR في Sensor Bar؟", options: ["توجيه كاميرا الهاتف نحو طرفيه", "ملاحظته بالعين المجردة فقط", "توصيله بالكهرباء 220V", "لا يمكن"], correct: 0, exp: "الكاميرا تكشف الأشعة تحت الحمراء." },
+                    { q: "السبب الأشهر لتوقف Sensor Bar؟", options: ["انقطاع سلكه الرفيع", "تلف عدسة DVD", "تلف بطارية CR2032", "لا شيء"], correct: 0, exp: "سلك رقيق سهل القطع." },
+                    { q: "الجزء الذي يستقبل إشارة IR فعلياً؟", options: ["الكاميرا الأمامية في يد Wii Remote", "Sensor Bar نفسه", "منفذ SD", "المروحة"], correct: 0, exp: "الشريط يبعث الضوء فقط." },
+                    { q: "أكسدة أقطاب بطارية Wii Remote تُعالج بـ؟", options: ["التنظيف الدقيق وإزالة الصدأ بـ IPA", "صب الماء", "التسخين", "لا شيء"], correct: 0, exp: "يعيد التوصيل." },
+                    { q: "لمزامنة اليد مع الجهاز نستخدم؟", options: ["زر Sync الأحمر في اليد والجهاز", "زر Eject", "إزالة البطارية فقط", "لا شيء"], correct: 0, exp: "اقتران Bluetooth." }
+                ]
+            },
+            {
+                id: 12, part: 2,
+                title: "صيانة وحدة التحكم Nunchuk والأنالوج والأزرار ومشاكل الاتصال",
+                subtitle: "تنظيف وتبديل موصل Nunchuk، معالجة انجراف الأنالوج (Drift)، وإصلاح أزرار C و Z.",
+                safetyWarning: "تجنب شد كابل Nunchuk عند فصله من أسفل يد Wii Remote؛ اسحبه من الرأس البلاستيكي.",
+                sections: [
+                    { title: "1. Nunchuk والأنالوج وأزرار C/Z", icon: "🎮", symptoms: "انحراف عصا الأنالوج أو عدم تعرف اليد على Nunchuk أو تعطل C/Z.", diagnosis: "انقطاع أسلاك الكابل قرب الرأس، اتساخ/تآكل مقاومات الأنالوج، أو اتساخ جلود الأزرار.", repair: "تنظيف التلامسات أو استبدال وحدة الأنالوج/الكابل وإعادة لحام الموصل.", verification: "استجابة دقيقة للأنالوج والأزرار." }
+                ],
+                dtcTable: [
+                    { code: "Nunchuk Port", meaning: "موصل أسفل Wii Remote", cause: "ينقل بيانات I2C من الملحق لليد" },
+                    { code: "C / Z Buttons", meaning: "أزرار Nunchuk", cause: "تفحص لتلف الجلد الموصل أو الكابل" }
+                ],
+                simType: "faultMatrix",
+                flashcards: [
+                    { q: "كيف نفحص إذا كان العطل في Nunchuk أم في منفذ اليد؟", a: "بتجربة Nunchuk آخر موثوق على نفس يد Wii Remote." },
+                    { q: "أين يحدث أغلب قطع كابل Nunchuk؟", a: "بالقرب من رأس الموصل أو نقطة دخوله إلى هيكل الملحق." },
+                    { q: "ماذا نفعل إذا انحرفت عصا أنالوج Nunchuk؟", a: "تنظيف أو استبدال وحدة المقاومة المتغيرة (Potentiometer/Stick)." },
+                    { q: "هل يحتوي Nunchuk على حساس حركة؟", a: "نعم، يحتوي على مقياس تسارع داخلي (Accelerometer)." }
+                ],
+                quiz: [
+                    { q: "النقطة الأكثر عرضة لانقطاع سلك Nunchuk؟", options: ["قرب رأس الموصل أو مدخل الهيكل", "منتصف الكابل", "زر Home", "لا شيء"], correct: 0, exp: "أكثر مكان يتعرض للانثناء." },
+                    { q: "لفصل عطل Nunchuk عن عطل Wii Remote؟", options: ["تجربة Nunchuk آخر على نفس اليد", "تبديل عدسة DVD", "فصل Sensor Bar", "لا شيء"], correct: 0, exp: "تشخيص سريع." },
+                    { q: "معالجة زر C أو Z غير المستجيب؟", options: ["تنظيف الجلود الموصلة ومسارات اللوحة", "تبديل المروحة", "فرمتة SD", "لا شيء"], correct: 0, exp: "إزالة الأوساخ والأكسدة." },
+                    { q: "طريقة فصل Nunchuk الصحيحة من اليد؟", options: ["السحب من القابس البلاستيكي", "شد السلك بقوة", "اللف بعنف", "لا شيء"], correct: 0, exp: "يحمي الأسلاك." },
+                    { q: "تلف وحدة أنالوج Nunchuk يسبب؟", options: ["انجراف حركة الشخصية (Drift)", "فصل الواي فاي", "تلف الشاشة", "لا شيء"], correct: 0, exp: "يُستبدل أو يُنظف." }
+                ]
+            },
+            {
+                id: 13, part: 2,
+                title: "أعطال ارتفاع الحرارة وتلف البطارية الداخلية (CR2032) لإعدادات الساعة",
+                subtitle: "استبدال بطارية الساعة CR2032 ومراقبة كفاءة مروحة التبريد والمعجون الحراري.",
+                safetyWarning: "تأكد من قطبية بطارية CR2032 الجديدة (+ للأعلى) وتجنب إجهاد حاملها البلاستيكي.",
+                sections: [
+                    { title: "1. بطارية الساعة CR2032", icon: "🔋", symptoms: "إعادة ضبط التاريخ والوقت في كل مرة يُفصل فيها مزود الطاقة.", diagnosis: "نفاد جهد بطارية الليثيوم CR2032 (أقل من 3.0V).", repair: "فتح غطاء البطارية الجانبي/السفلي الصغير واستبدالها بأخرى جديدة 3V.", verification: "حفظ الساعة والتاريخ بعد فصل الكهرباء." },
+                    { title: "2. ارتفاع الحرارة", icon: "🌡️", symptoms: "مروحة لا تدور أو صوت عالٍ وتوقف اللعب.", diagnosis: "انسداد المروحة أو جفاف المعجون الحراري.", repair: "تنظيف وتجديد المعجون الحراري واستبدال المروحة عند الحاجة.", verification: "حرارة مستقرة وتشغيل هادئ." }
+                ],
+                dtcTable: [
+                    { code: "CR2032", meaning: "بطارية الساعة 3V", cause: "سهلة الوصول وتُستبدل عند فقدان الوقت" },
+                    { code: "Cooling Fan", meaning: "مروحة التبريد", cause: "تحافظ على استقرار Broadway و Hollywood" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "ما رمز بطارية حفظ الوقت والتاريخ في Nintendo Wii؟", a: "CR2032 (جهد 3V)." },
+                    { q: "هل يتطلب استبدال بطارية CR2032 فك الجهاز بالكامل؟", a: "لا، لها درج/غطاء خاص صغير يمكن فكه بمفك Phillips صغير." },
+                    { q: "ما عرض نفاد بطارية CR2032؟", a: "عودة التاريخ والوقت للافتراضي بعد فصل الكهرباء." },
+                    { q: "ماذا يسبب توقف مروحة التبريد عن الدوران؟", a: "ارتفاع حرارة المعالج وتجمد أو انطفاء الجهاز." }
+                ],
+                quiz: [
+                    { q: "البطارية الداخلية لحفظ إعدادات الساعة في Wii؟", options: ["CR2032 (3V)", "AA x2", "9V", "LR44"], correct: 0, exp: "بطارية ليثيوم دائرية قياسية." },
+                    { q: "فقدان الوقت والتاريخ بعد فصل الكهرباء يعني؟", options: ["نفاد بطارية CR2032", "تلف عدسة DVD", "عطل Bluetooth", "لا شيء"], correct: 0, exp: "تُستبدل فوراً." },
+                    { q: "الجهد القياسي لبطارية CR2032 السليمة؟", options: ["3.0V تقريباً", "1.2V", "9V", "12V"], correct: 0, exp: "ليثيوم 3 فولت." },
+                    { q: "توقف المروحة يظهر غالباً كـ؟", options: ["سخونة وتجمد أثناء اللعب", "فقدان الوقت فقط", "تعطل SD", "لا شيء"], correct: 0, exp: "يجب فحص المروحة والتهوية." },
+                    { q: "تركيب CR2032 يتم مع؟", options: ["مراعاة القطبية (+ للأعلى غالباً)", "بأي اتجاه", "توصيل 12V", "لا شيء"], correct: 0, exp: "حماية الدائرة." }
+                ]
+            },
+            {
+                id: 14, part: 2,
+                title: "تشخيص الأعطال الصامتة وبدون إقلاع (No Power / Blinking Red Light / Black Screen Tree)",
+                subtitle: "شجرة قرار منهجية لفصل أعطال الطاقة (12V/F1/F2) عن الشاشة السوداء (Bluetooth/Wi-Fi/NAND).",
+                safetyWarning: "لا تكرر توصيل محول 12V على لوحة بها قصر مثبت حتى لا يتوسع التلف.",
+                sections: [
+                    { title: "1. شجرة قرار No Power و Black Screen", icon: "🧭", symptoms: "لا إضاءة، وميض أحمر، أو لمبة خضراء مع شاشة سوداء.", diagnosis: "فحص محول 12V -> فحص فيوزات F1/F2 -> فحص القصر البارد -> فحص Bluetooth/Wi-Fi -> فحص NAND.", repair: "تنفيذ الإصلاح وفق المرحلة التي يتوقف عندها الفحص.", verification: "إقلاع طبيعي إلى قائمة Wii Menu." }
+                ],
+                dtcTable: [
+                    { code: "Stage 1", meaning: "No Power", cause: "محول RVL-002 (12V) ثم F1/F2" },
+                    { code: "Stage 2", meaning: "Blinking Red", cause: "قصر 12V/3.3V أو تلف منظم جهد" },
+                    { code: "Stage 3", meaning: "Black Screen", cause: "Bluetooth / Wi-Fi / NAND" }
+                ],
+                simType: "powerSim",
+                flashcards: [
+                    { q: "ما أول خطوة في شجرة قرار No Power لـ Wii؟", a: "فحص مزود الطاقة الخارجي 12V 3.7A ثم فيوزات F1 و F2." },
+                    { q: "ما الفرق بين No Power و Black Screen؟", a: "في No Power لا تضيء اللمبة؛ في Black Screen تضيء خضراء بلا صورة." },
+                    { q: "ما أشهر سببين لـ Black Screen مع لمبة خضراء؟", a: "تلف شريحة Bluetooth أو Wi-Fi أو تلف في ملفات NAND." },
+                    { q: "متى نشك بقصر على خط 12V/3.3V؟", a: "عند وميض أو انطفاء مصباح الطاقة فور التوصيل." }
+                ],
+                quiz: [
+                    { q: "الترتيب الصحيح في شجرة قرار No Power؟", options: ["محول 12V -> F1/F2 -> القصر البارد -> المنظمات", "تبديل العدسة -> تجاهل الطاقة", "تغيير CR2032 فقط", "لا شيء"], correct: 0, exp: "تشخيص منظم." },
+                    { q: "لمبة خضراء مع شاشة سوداء توجهنا أولاً نحو؟", options: ["كابل AV ثم Bluetooth/Wi-Fi ثم NAND", "بطارية AA", "تنظيف الهيكل", "لا شيء"], correct: 0, exp: "أشهر مسببات الشاشة السوداء." },
+                    { q: "انطفاء المحول عند توصيله بـ Wii يشير إلى؟", options: ["قصر داخلي على خط الدخل", "اكتمال الشحن", "تلف SD", "لا شيء"], correct: 0, exp: "لا تكرر التوصيل قبل الفحص." },
+                    { q: "الفيوزان الرئيسيان للتحقق منهما؟", options: ["F1 و F2", "F9 و F10", "USB Fuse", "لا توجد"], correct: 0, exp: "أساسيان في اللوحة الأم." },
+                    { q: "إتمام التشخيص يُؤكد بـ؟", options: ["إقلاع طبيعي وصورة وصوت ومزامنة", "اللمبة فقط", "اللون", "لا شيء"], correct: 0, exp: "فحص شامل." }
+                ]
+            },
+            {
+                id: 15, part: 2,
+                title: "الصيانة الوقائية واختبارات الضغط قبل التسليم (45-60 دقيقة اختبار قراءة الأقراص و Sensor Bar والبلوتوث)",
+                subtitle: "بروتوكول الفحص النهائي (QA Checklist) قبل تسليم الجهاز للعميل لضمان الجودة.",
+                safetyWarning: "لا تسلّم الجهاز قبل إتمام اختبار الضغط 45-60 دقيقة بعد إغلاق الهيكل بالكامل.",
+                sections: [
+                    { title: "1. اختبار الضغط 45-60 دقيقة", icon: "✅", symptoms: "عودة العميل بشكوى عدم قراءة القرص أو انقطاع اليد بعد الصيانة.", diagnosis: "تشغيل لعبة متواصلة 45-60 دقيقة لاختبار العدسة، الحرارة، Sensor Bar، ومزامنة البلوتوث.", repair: "توثيق النتائج وتقديم نصائح التهوية وتخزين الأقراص للعميل.", verification: "اجتياز كافة بنود قائمة QA." }
+                ],
+                dtcTable: [
+                    { code: "Stress 45-60m", meaning: "اختبار ضغط", cause: "يكشف ضعف العدسة أو الحرارة أو الاتصال" },
+                    { code: "QA Checklist", meaning: "قائمة التسليم", cause: "DVD، Bluetooth، Sensor Bar، AV، USB/SD" }
+                ],
+                simType: "faultMatrix",
+                flashcards: [
+                    { q: "ما المدة الموصى بها لاختبار الضغط النهائي في Wii؟", a: "45 إلى 60 دقيقة من التشغيل المتواصل." },
+                    { q: "ماذا تشمل قائمة الفحص النهائي (QA)؟", a: "قراءة الأقراص، المروحة والحرارة، Sensor Bar، Bluetooth، الصوت والصورة." },
+                    { q: "متى يُجرى اختبار الضغط النهائي؟", a: "بعد إغلاق الهيكل وشد جميع البراغي." },
+                    { q: "ما أهم نصيحة وقائية للعميل؟", a: "عدم سد فتحات التهوية الخلفية واستخدام مزود طاقة 12V 3.7A موثوق." }
+                ],
+                quiz: [
+                    { q: "مدة اختبار الضغط المقترحة قبل التسليم؟", options: ["45-60 دقيقة", "10 ثوانٍ", "دقيقة واحدة", "لا يلزم"], correct: 0, exp: "يكشف الأعطال الحرارية والمتقطعة." },
+                    { q: "تشمل قائمة QA النهائية اختبار؟", options: ["قراءة الأقراص و Sensor Bar والبلوتوث", "الكابل فقط", "الغطاء فقط", "لا شيء"], correct: 0, exp: "فحص شامل." },
+                    { q: "أهم نصيحة لحماية Wii من السخونة؟", options: ["إبقاء فتحات التهوية مكشوفة ونظيفة", "تغطية الجهاز", "وضعه في درج مغلق", "لا شيء"], correct: 0, exp: "يطيل عمر اللوحة." },
+                    { q: "ظهور صوت طقطقة أو تجمد أثناء اختبار الضغط يعني؟", options: ["إعادة الصيانة قبل التسليم", "التسليم فوراً", "تجاهل المشكلة", "لا شيء"], correct: 0, exp: "الجودة أولاً." },
+                    { q: "توثيق الصيانة للعميل يرفع من؟", options: ["المصداقية وضمان العمل", "نسبة المرتجعات", "الأعطال", "لا شيء"], correct: 0, exp: "ممارسة احترافية." }
+                ]
+            }
+        ];
+
+        const STORAGE_KEY = 'haitham_wii_academy_v1';
+        let appState = { currentLessonId: 1, activeTab: 'summary', completedLessons: [], quizScores: {}, studentName: '', darkMode: false };
+        let deferredInstallPrompt = null, currentQuizAnswers = {};
+
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+        window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; showToast('✅ تم تثبيت التطبيق بنجاح!'); });
+
+        async function shareApp() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            if (navigator.share) {
+                try { await navigator.share({ title: 'أكاديمية المعرفة - Nintendo Wii', text: lesson.title, url: location.href }); return; } catch (e) {}
+            }
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = location.href;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('🔗 تم نسخ رابط التطبيق');
+            } catch (e) {}
+        }
+
+        async function installApp() {
+            if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; return; }
+            showToast('💡 استخدم قائمة المتصفح لاختيار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".');
+        }
+
+        function loadState() {
+            try { const s = localStorage.getItem(STORAGE_KEY); if (s) appState = { ...appState, ...JSON.parse(s) }; } catch (e) {}
+            document.documentElement.classList.toggle('dark', appState.darkMode);
+        }
+        function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {} updateProgressUI(); }
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg; box.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        function renderSidebar() {
+            const n1 = document.getElementById('nav-part-1'), n2 = document.getElementById('nav-part-2');
+            n1.innerHTML = ''; n2.innerHTML = '';
+            lessonsData.forEach(l => {
+                const active = l.id === appState.currentLessonId, done = appState.completedLessons.includes(l.id);
+                const b = document.createElement('button');
+                b.onclick = () => { appState.currentLessonId = l.id; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); closeMobileSidebar(); };
+                b.className = `w-full text-right p-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between gap-2 ${active ? 'bg-brand-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+                b.innerHTML = `<span class="truncate">${l.id}. ${l.title}</span>${done ? '<span>✓</span>' : ''}`;
+                (l.part === 1 ? n1 : n2).appendChild(b);
+            });
+        }
+
+        function updateProgressUI() {
+            const total = lessonsData.length, done = appState.completedLessons.length, pct = Math.round((done / total) * 100);
+            document.getElementById('progress-text').textContent = `${pct}% (${done}/${total})`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        function renderLesson() {
+            const lesson = lessonsData.find(l => l.id === appState.currentLessonId) || lessonsData[0];
+            const isCompleted = appState.completedLessons.includes(lesson.id);
+            document.getElementById('lesson-badge').textContent = `الدرس ${lesson.id} من ${lessonsData.length}`;
+            document.getElementById('lesson-part-badge').textContent = lesson.part === 1 ? 'القسم الأول' : 'القسم الثاني';
+            document.getElementById('lesson-title').textContent = lesson.title;
+            document.getElementById('lesson-subtitle').textContent = lesson.subtitle;
+            document.getElementById('lesson-status-badge').classList.toggle('hidden', !isCompleted);
+
+            const btn = document.getElementById('complete-lesson-btn');
+            btn.className = isCompleted
+                ? 'px-4 py-2.5 rounded-2xl font-bold text-sm bg-brand-600 text-white'
+                : 'px-4 py-2.5 rounded-2xl font-bold text-sm bg-slate-100 dark:bg-slate-800';
+            btn.textContent = isCompleted ? '✓ تم إكمال الدرس' : '○ تحديد كمكتمل';
+
+            document.getElementById('prev-lesson-btn').disabled = lesson.id === 1;
+            document.getElementById('next-lesson-btn').disabled = lesson.id === lessonsData.length;
+
+            ['summary', 'sim', 'flashcards', 'quiz'].forEach(t => {
+                document.getElementById(`tab-${t}`).className = `tab-btn px-3 py-3 rounded-2xl text-xs sm:text-sm font-bold ${t === appState.activeTab ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}`;
+            });
+
+            const c = document.getElementById('tab-content');
+            if (appState.activeTab === 'summary') renderSummaryTab(lesson, c);
+            else if (appState.activeTab === 'sim') renderSimTab(lesson, c);
+            else if (appState.activeTab === 'flashcards') renderFlashcardsTab(lesson, c);
+            else renderQuizTab(lesson, c);
+        }
+
+        function switchTab(t) { appState.activeTab = t; saveState(); renderLesson(); }
+        function toggleLessonComplete() {
+            const id = appState.currentLessonId;
+            appState.completedLessons = appState.completedLessons.includes(id)
+                ? appState.completedLessons.filter(x => x !== id)
+                : [...appState.completedLessons, id];
+            saveState(); renderSidebar(); renderLesson();
+        }
+        function navigateLesson(d) {
+            const n = appState.currentLessonId + d;
+            if (n >= 1 && n <= lessonsData.length) { appState.currentLessonId = n; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); scrollTo({ top: 0, behavior: 'smooth' }); }
+        }
+
+        function renderSummaryTab(lesson, c) {
+            c.innerHTML = `
+                <div class="p-4 rounded-3xl bg-amber-50 dark:bg-amber-950/40 border border-amber-400/60 text-xs sm:text-sm font-semibold">⚠️ ${lesson.safetyWarning}</div>
+                ${lesson.sections.map(s => `
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+                        <h4 class="font-extrabold text-base sm:text-lg">${s.icon} ${s.title}</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                            <div class="p-3.5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30"><strong>الأعراض:</strong> ${s.symptoms}</div>
+                            <div class="p-3.5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30"><strong>التشخيص:</strong> ${s.diagnosis}</div>
+                            <div class="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30"><strong>الإصلاح:</strong> ${s.repair}</div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-brand-700 dark:text-sky-300 font-bold">✅ التحقق: ${s.verification}</p>
+                    </div>
+                `).join('')}
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+                    <table class="w-full text-right text-xs sm:text-sm">
+                        <thead class="bg-slate-100 dark:bg-slate-800"><tr><th class="p-3">الكود/القيمة</th><th class="p-3">المعنى</th><th class="p-3">الملاحظة</th></tr></thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                            ${(lesson.dtcTable || []).map(r => `<tr><td class="p-3 font-mono font-black text-brand-600 dark:text-sky-400">${r.code}</td><td class="p-3 font-bold">${r.meaning}</td><td class="p-3">${r.cause}</td></tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
+        }
+
+        function renderSimTab(lesson, c) {
+            if (lesson.simType === 'modelCompare') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">🎮 محاكي مقارنة إصدارات Nintendo Wii</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">قارن بين RVL-001 و RVL-101 Family Edition و RVL-201 Wii Mini من حيث GameCube و Wi-Fi و SD ومحرك الأقراص.</p>
+                    </div>
+                    <select id="model-sel" onchange="updateModelCompare()" class="w-full sm:w-auto p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="rvl001" selected>RVL-001 (الأصلي مع GameCube)</option>
+                        <option value="rvl101">RVL-101 (Family Edition)</option>
+                        <option value="rvl201">RVL-201 (Wii Mini)</option>
+                    </select>
+                    <div id="model-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                </div>`;
+                updateModelCompare();
+                return;
+            }
+
+            if (lesson.simType === 'powerSim') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">⚡ محاكي فحص الطاقة ومصباح Standby (Red/Yellow/Green) والفيوزات F1/F2</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر الحالة لمراجعة جهد 12V/3.3V، حالة الفيوزين F1/F2، ودلالة مصباح الطاقة.</p>
+                    </div>
+                    <select id="pwr-state" onchange="updatePowerSim()" class="w-full sm:w-auto p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="standby_red">Standby (مصباح أحمر ثابت)</option>
+                        <option value="standby_yellow">Standby WiiConnect24 (مصباح أصفر)</option>
+                        <option value="on_green" selected>On (مصباح أخضر - يعمل طبيعي)</option>
+                        <option value="short_12v">قصر على 12V / 3.3V (احتراق F1/F2)</option>
+                    </select>
+                    <div id="pwr-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                    <div id="pwr-note" class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-bold"></div>
+                </div>`;
+                updatePowerSim();
+                return;
+            }
+
+            if (lesson.simType === 'errorDecoder') {
+                c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                    <div>
+                        <h3 class="font-black text-lg">📟 فك شيفرة رسائل وأكواد أخطاء Nintendo Wii</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر رسالة الخطأ لمعاينة المجال المتأثر، السبب المحتمل، وإجراء الفحص.</p>
+                    </div>
+                    <select id="err-sel" onchange="updateErrorDecoder()" class="w-full sm:w-auto p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                        <option value="an_error" selected>An error has occurred</option>
+                        <option value="corrupted">The system files are corrupted</option>
+                        <option value="unable_disc">Unable to read the disc</option>
+                        <option value="err003">Error 003</option>
+                        <option value="err004">Error 004</option>
+                    </select>
+                    <div id="err-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                </div>`;
+                updateErrorDecoder();
+                return;
+            }
+
+            c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                <div>
+                    <h3 class="font-black text-lg">🧩 مصفوفة تشخيص أعطال Nintendo Wii السريعة</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">مرجع تشخيصي تفاعلي لأبرز 5 أعطال شائعة في ورش صيانة Wii.</p>
+                </div>
+                <select id="fault-sel" onchange="updateFaultMatrix()" class="w-full sm:w-auto p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">
+                    <option value="black_screen" selected>شاشة سوداء عند الإقلاع (Black Screen)</option>
+                    <option value="drive_click">طقطقة محرك الأقراص (Drive Clicking)</option>
+                    <option value="no_sync">عدم مزامنة يد التحكم (Wii Remote Not Syncing)</option>
+                    <option value="disc_err">خطأ قراءة القرص (Disc Read Error)</option>
+                    <option value="no_power">لا يوجد طاقة (No Power)</option>
+                </select>
+                <div id="fault-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+            </div>`;
+            updateFaultMatrix();
+        }
+
+        function updateModelCompare() {
+            const data = {
+                rvl001: [['الموديل', 'RVL-001 (الأصلي)'], ['منافذ GameCube', 'مدعوم (4 أذرع + 2 ذاكرة)'], ['Wi-Fi', 'مدمج ✓'], ['فتحة SD', 'مدمجة ✓'], ['محرك الأقراص', 'سحب أمامي (Slot-Load)'], ['USB', 'منفذان (2)']],
+                rvl101: [['الموديل', 'RVL-101 (Family Edition)'], ['منافذ GameCube', 'غير مدعوم ✗'], ['Wi-Fi', 'مدمج ✓'], ['فتحة SD', 'مدمجة ✓'], ['محرك الأقراص', 'سحب أمامي (Slot-Load)'], ['USB', 'منفذان (2)']],
+                rvl201: [['الموديل', 'RVL-201 (Wii Mini)'], ['منافذ GameCube', 'غير مدعوم ✗'], ['Wi-Fi', 'غير مدمج ✗'], ['فتحة SD', 'غير مدمجة ✗'], ['محرك الأقراص', 'غطاء علوي (Top-Load)'], ['USB', 'منفذ واحد (1)']]
+            };
+            const sel = document.getElementById('model-sel').value;
+            document.getElementById('model-grid').innerHTML = data[sel].map(([k, v]) => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+                    <p class="text-xs font-bold text-slate-500">${k}</p>
+                    <p class="font-extrabold text-brand-600 dark:text-sky-400 mt-1">${v}</p>
+                </div>
+            `).join('');
+        }
+
+        function updatePowerSim() {
+            const s = document.getElementById('pwr-state').value;
+            let cards = [], msg = '';
+            if (s === 'standby_red') {
+                cards = [['LED', 'أحمر ثابت', true], ['12V Line', '12.0 V', true], ['F1 / F2', 'سليمان', true], ['الحالة', 'Standby', true]];
+                msg = '✅ وضع الاستعداد الطبيعي (Standby)؛ مزود الطاقة RVL-002 والفيوزان F1/F2 سليمون.';
+            } else if (s === 'standby_yellow') {
+                cards = [['LED', 'أصفر ثابت', true], ['12V Line', '12.0 V', true], ['F1 / F2', 'سليمان', true], ['الوضع', 'WiiConnect24', true]];
+                msg = '✅ وضع Standby مع تفعيل WiiConnect24؛ طبيعي ولا يشير لعطل.';
+            } else if (s === 'on_green') {
+                cards = [['LED', 'أخضر ثابت', true], ['12V / 3.3V', 'مستقران', true], ['F1 / F2', '0.1 Ω (سليم)', true], ['الإقلاع', 'نشط', true]];
+                msg = '✅ الجهاز يعمل بكفاءة وجميع خطوط التغذية ضمن الحدود القياسية.';
+            } else {
+                cards = [['LED', 'منطفئ / وامض', false], ['12V / 3.3V', '0.00 Ω (قصر)', false], ['F1 / F2', 'OL (محترق)', false], ['الإجراء', 'افصل فوراً', false]];
+                msg = '🔥 قصر صريح على خط 12V أو 3.3V واحتراق F1/F2؛ افصل مزود الطاقة واعزل القصر قبل استبدال الفيوز.';
+            }
+            document.getElementById('pwr-grid').innerHTML = cards.map(([l, v, ok]) => `
+                <div class="p-4 rounded-2xl border-2 text-center ${ok ? 'bg-brand-50 dark:bg-brand-950/30 border-brand-500' : 'bg-rose-50 dark:bg-rose-950/30 border-rose-400'}">
+                    <p class="text-xs font-bold text-slate-500">${l}</p>
+                    <p class="font-mono text-sm font-black mt-1 ${ok ? 'text-brand-700 dark:text-sky-300' : 'text-rose-600 dark:text-rose-400'}">${v}</p>
+                </div>
+            `).join('');
+            document.getElementById('pwr-note').textContent = msg;
+        }
+
+        function updateErrorDecoder() {
+            const map = {
+                'an_error': ['محرك الأقراص / عام', 'انقطاع قراءة القرص أو تعليق نظام مفاجئ', 'أخرج القرص، نظف العدسة RAF-3350/3355، وأعد التشغيل'],
+                'corrupted': ['ملفات النظام / NAND', 'تلف في ملفات النظام داخل ذاكرة NAND', 'الدخول عبر Priiloader (Reset) أو استعادة BootMii من SD'],
+                'unable_disc': ['قارئ DVD', 'قرص متسخ/مخدوش أو ضعف عدسة RAF-3350/3355', 'اختبر قرصاً آخر، نظف العدسة أو استبدلها'],
+                'err003': ['تحديث / Region', 'تحديث منطقة غير متوافقة على جهاز معدّل', 'فحص تاريخ التعديل وعدم تنفيذ تحديثات خاطئة'],
+                'err004': ['ملفات / SD / نظام', 'ملف أو قناة غير صالحة أو خلل في بطاقة SD', 'اختبر بطاقة SD أخرى وراجع توافق ملفات النظام']
+            };
+            const sel = document.getElementById('err-sel').value;
+            const [area, cause, fix] = map[sel];
+            document.getElementById('err-grid').innerHTML = `
+                <div class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/30 border border-brand-500/40 text-center">
+                    <p class="text-xs font-bold text-slate-500">المجال</p>
+                    <p class="font-black text-brand-700 dark:text-sky-300 mt-1">${area}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+                    <p class="text-xs font-bold text-slate-500">السبب المحتمل</p>
+                    <p class="text-xs font-bold mt-1">${cause}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-300 text-center">
+                    <p class="text-xs font-bold text-slate-500">الإجراء</p>
+                    <p class="text-xs font-bold mt-1">${fix}</p>
+                </div>
+            `;
+        }
+
+        function updateFaultMatrix() {
+            const map = {
+                'black_screen': ['المشتبه الأول', 'شريحة Bluetooth / Wi-Fi أو NAND', 'اختبر استبدال الشريحتين ثم كابل AV'],
+                'drive_click': ['ميكانيكي', 'تروس السحب أو مفتاح الاستشعار', 'افتح محرك DVD وافحص التروس والمفاتيح'],
+                'no_sync': ['الاتصال', 'زر Sync أو شريحة Bluetooth', 'اضغط Sync الأحمر باليد والجهاز أو بدّل الشريحة'],
+                'disc_err': ['بصري', 'عدسة RAF-3350 / RAF-3355', 'نظف العدسة بـ IPA أو استبدلها'],
+                'no_power': ['طاقة', 'مزود 12V 3.7A أو فيوزات F1/F2', 'اختبر المحول ثم الفحص البارد لـ F1/F2']
+            };
+            const sel = document.getElementById('fault-sel').value;
+            const [tag, suspect, action] = map[sel];
+            document.getElementById('fault-grid').innerHTML = `
+                <div class="p-4 rounded-2xl bg-brand-50 dark:bg-brand-950/30 border border-brand-500/40 text-center">
+                    <p class="text-xs font-bold text-slate-500">التصنيف</p>
+                    <p class="font-black text-brand-700 dark:text-sky-300 mt-1">${tag}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+                    <p class="text-xs font-bold text-slate-500">السبب المرجح</p>
+                    <p class="text-xs font-bold mt-1">${suspect}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-300 text-center">
+                    <p class="text-xs font-bold text-slate-500">خطوة التشخيص</p>
+                    <p class="text-xs font-bold mt-1">${action}</p>
+                </div>
+            `;
+        }
+
+        function renderFlashcardsTab(lesson, c) {
+            c.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">انقر على أي بطاقة لعرض الإجابة</p>
+                    <span class="px-3 py-1 rounded-full text-xs font-black bg-brand-50 text-brand-700 dark:bg-brand-900/60 dark:text-sky-300">${lesson.flashcards.length} بطاقات تعليمية</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">${lesson.flashcards.map((fc, i) => `
+                <div onclick="this.querySelector('.fc-inner').classList.toggle('rotate-y-180')" class="perspective-1000 h-48 cursor-pointer">
+                    <div class="fc-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+                        <div class="absolute inset-0 backface-hidden rounded-3xl p-6 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-center font-extrabold">س${i+1}: ${fc.q}</div>
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl p-6 bg-brand-600 text-white flex items-center justify-center text-center font-bold">${fc.a}</div>
+                    </div>
+                </div>`).join('')}</div>`;
+        }
+
+        function renderQuizTab(lesson, c) {
+            currentQuizAnswers = {};
+            c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 space-y-5">
+                ${lesson.quiz.map((q, qi) => `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2">
+                    <p class="font-extrabold">${qi+1}. ${q.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.options.map((o, oi) => `<button onclick="selOpt(${qi},${oi})" class="q-opt-${qi} p-3 rounded-xl text-right text-xs sm:text-sm bg-white dark:bg-slate-900 border">${o}</button>`).join('')}</div>
+                    <div id="exp-${qi}" class="hidden text-xs sm:text-sm font-bold pt-1"></div>
+                </div>`).join('')}
+                <button onclick="submitQuiz(${lesson.id})" class="px-6 py-3 rounded-2xl bg-brand-600 text-white font-extrabold text-sm">✓ تصحيح الاختبار</button>
+                <div id="quiz-final-result" class="font-black"></div>
+            </div>`;
+        }
+        function selOpt(qi, oi) {
+            currentQuizAnswers[qi] = oi;
+            document.querySelectorAll(`.q-opt-${qi}`).forEach((b, i) => b.className = `q-opt-${qi} p-3 rounded-xl text-right text-xs sm:text-sm border ${i === oi ? 'bg-brand-600 text-white border-brand-600' : 'bg-white dark:bg-slate-900'}`);
+        }
+        function submitQuiz(id) {
+            const l = lessonsData.find(x => x.id === id);
+            if (Object.keys(currentQuizAnswers).length < l.quiz.length) return showToast('⚠️ أجب عن جميع الأسئلة أولاً');
+            let score = 0;
+            l.quiz.forEach((q, qi) => {
+                const ok = currentQuizAnswers[qi] === q.correct; if (ok) score++;
+                const exp = document.getElementById(`exp-${qi}`); exp.classList.remove('hidden');
+                exp.textContent = (ok ? '✅ ' : '❌ ') + q.exp;
+            });
+            appState.quizScores[id] = Math.max(score, appState.quizScores[id] || 0);
+            if (score >= 3 && !appState.completedLessons.includes(id)) appState.completedLessons.push(id);
+            saveState(); renderSidebar();
+            document.getElementById('quiz-final-result').textContent = `النتيجة: ${score} / ${l.quiz.length}`;
+        }
+
+        document.getElementById('global-search').addEventListener('input', e => {
+            const q = e.target.value.trim().toLowerCase(), box = document.getElementById('search-results');
+            if (!q) return box.classList.add('hidden');
+            const m = lessonsData.filter(l => (l.title + l.subtitle).toLowerCase().includes(q));
+            box.innerHTML = m.length ? m.map(x => `<button onclick="jumpLesson(${x.id})" class="w-full text-right p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 block text-xs font-bold">${x.id}. ${x.title}</button>`).join('') : '<p class="p-2 text-xs text-center">لا نتائج</p>';
+            box.classList.remove('hidden');
+        });
+        function jumpLesson(id) { document.getElementById('search-results').classList.add('hidden'); appState.currentLessonId = id; appState.activeTab = 'summary'; saveState(); renderSidebar(); renderLesson(); }
+
+        function openCertificateModal() {
+            document.getElementById('cert-progress').textContent = `${Math.round((appState.completedLessons.length / lessonsData.length) * 100)}%`;
+            document.getElementById('cert-date').textContent = new Date().toLocaleDateString('ar-EG');
+            const inp = document.getElementById('student-name-input'); inp.value = appState.studentName || '';
+            inp.oninput = e => { appState.studentName = e.target.value; saveState(); };
+            document.getElementById('certificate-modal').classList.remove('hidden'); document.getElementById('certificate-modal').classList.add('flex');
+        }
+        function closeCertificateModal() { document.getElementById('certificate-modal').classList.add('hidden'); document.getElementById('certificate-modal').classList.remove('flex'); }
+
+        document.getElementById('theme-toggle').addEventListener('click', () => { appState.darkMode = !appState.darkMode; saveState(); document.documentElement.classList.toggle('dark', appState.darkMode); });
+        const sidebar = document.getElementById('sidebar'), overlay = document.getElementById('sidebar-overlay');
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => { sidebar.classList.toggle('translate-x-full'); overlay.classList.toggle('hidden'); });
+        function closeMobileSidebar() { sidebar.classList.add('translate-x-full'); overlay.classList.add('hidden'); }
+        overlay.addEventListener('click', closeMobileSidebar);
+        function resetProgress() { localStorage.removeItem(STORAGE_KEY); appState.completedLessons = []; appState.quizScores = {}; appState.currentLessonId = 1; saveState(); renderSidebar(); renderLesson(); showToast('تمت إعادة التعيين'); }
+
+        window.onload = () => { loadState(); updateProgressUI(); renderSidebar(); renderLesson(); };
+    </script>
+</body>
+</html>
