@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل ومفحَص تعديل PlayStation (Softmod Checker & Guide)</title>
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 RTL CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ps-navy: #003791;
+      --ps-blue: #0070d1;
+      --ps-cyan: #29a3ff;
+      --ps-bg: #070b14;
+      --ps-surface: #0e1626;
+      --ps-surface-2: #141f35;
+      --ps-border: rgba(41, 163, 255, 0.2);
+      --ps-text: #eef3fb;
+      --ps-muted: #9eb0cc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--ps-bg);
+      color: var(--ps-text);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(0, 112, 209, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(0, 55, 145, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(0, 112, 209, 0.12) 0%, transparent 50%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Header & Hero */
+    .ps-navbar {
+      background: rgba(7, 11, 20, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--ps-border);
+    }
+
+    .ps-brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--ps-navy), var(--ps-blue));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 112, 209, 0.35);
+      font-size: 1.35rem;
+      color: #fff;
+    }
+
+    .hero-section {
+      padding: 2.5rem 0 1.5rem;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(0, 112, 209, 0.16);
+      border: 1px solid rgba(41, 163, 255, 0.32);
+      color: #79c4ff;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Glass Cards */
+    .ps-card {
+      background: linear-gradient(180deg, rgba(16, 26, 46, 0.94), rgba(11, 18, 32, 0.96));
+      border: 1px solid var(--ps-border);
+      border-radius: 1.25rem;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
+    }
+
+    .ps-subcard {
+      background: rgba(20, 31, 53, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1rem;
+    }
+
+    /* Console Selector Buttons */
+    .console-btn {
+      background: rgba(20, 31, 53, 0.8);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      color: var(--ps-text);
+      border-radius: 0.9rem;
+      padding: 0.75rem 1rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .console-btn:hover {
+      border-color: var(--ps-cyan);
+      background: rgba(0, 112, 209, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .console-btn.active {
+      background: linear-gradient(135deg, var(--ps-navy), var(--ps-blue));
+      border-color: var(--ps-cyan);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(0, 112, 209, 0.4);
+    }
+
+    /* Form Controls */
+    .ps-input {
+      background-color: #09101d;
+      border: 1.5px solid rgba(41, 163, 255, 0.24);
+      color: #fff;
+      border-radius: 0.85rem;
+      padding: 0.8rem 1rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .ps-input:focus {
+      background-color: #0b1424;
+      border-color: var(--ps-cyan);
+      box-shadow: 0 0 0 0.22rem rgba(0, 112, 209, 0.28);
+      color: #fff;
+    }
+
+    .ps-input::placeholder {
+      color: #6c80a1;
+      font-weight: 400;
+    }
+
+    /* Quick Chips */
+    .chip-btn {
+      background: rgba(0, 112, 209, 0.12);
+      border: 1px solid rgba(41, 163, 255, 0.26);
+      color: #b7dfff;
+      border-radius: 999px;
+      padding: 0.38rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      background: rgba(0, 112, 209, 0.32);
+      border-color: var(--ps-cyan);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Primary Button */
+    .btn-ps {
+      background: linear-gradient(135deg, var(--ps-blue), var(--ps-navy));
+      border: 1px solid rgba(121, 196, 255, 0.35);
+      color: #fff;
+      border-radius: 0.9rem;
+      font-weight: 700;
+      padding: 0.8rem 1.4rem;
+      box-shadow: 0 8px 24px rgba(0, 112, 209, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .btn-ps:hover {
+      background: linear-gradient(135deg, #1686ea, #0046b8);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Status Badges */
+    .status-banner {
+      border-radius: 1rem;
+      padding: 1.15rem 1.25rem;
+      border: 1px solid transparent;
+    }
+
+    .status-full {
+      background: rgba(25, 135, 84, 0.16);
+      border-color: rgba(32, 201, 151, 0.45);
+      color: #75f0c5;
+    }
+
+    .status-temp {
+      background: rgba(13, 110, 253, 0.18);
+      border-color: rgba(64, 169, 255, 0.45);
+      color: #96d1ff;
+    }
+
+    .status-conditional {
+      background: rgba(255, 193, 7, 0.14);
+      border-color: rgba(255, 193, 7, 0.45);
+      color: #ffe083;
+    }
+
+    .status-unsupported {
+      background: rgba(220, 53, 69, 0.16);
+      border-color: rgba(255, 107, 122, 0.45);
+      color: #ff9aa4;
+    }
+
+    /* Step List */
+    .step-item {
+      position: relative;
+      padding-right: 2.8rem;
+      padding-bottom: 1.1rem;
+    }
+
+    .step-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .step-item::before {
+      content: '';
+      position: absolute;
+      right: 1rem;
+      top: 2rem;
+      bottom: 0;
+      width: 2px;
+      background: rgba(41, 163, 255, 0.22);
+    }
+
+    .step-item:last-child::before {
+      display: none;
+    }
+
+    .step-num {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--ps-blue), var(--ps-navy));
+      border: 2px solid var(--ps-cyan);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Tabs */
+    .ps-tabs .nav-link {
+      color: var(--ps-muted);
+      font-weight: 700;
+      border-radius: 0.8rem;
+      border: 1px solid transparent;
+      padding: 0.65rem 1.1rem;
+      transition: all 0.2s ease;
+    }
+
+    .ps-tabs .nav-link:hover {
+      color: #fff;
+      background: rgba(0, 112, 209, 0.14);
+    }
+
+    .ps-tabs .nav-link.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--ps-navy), var(--ps-blue));
+      border-color: rgba(121, 196, 255, 0.4);
+      box-shadow: 0 6px 18px rgba(0, 112, 209, 0.35);
+    }
+
+    /* Custom Table */
+    .ps-table {
+      --bs-table-bg: transparent;
+      --bs-table-color: var(--ps-text);
+      --bs-table-border-color: rgba(255, 255, 255, 0.08);
+      --bs-table-striped-bg: rgba(255, 255, 255, 0.025);
+      margin-bottom: 0;
+    }
+
+    .ps-table thead th {
+      background: rgba(0, 55, 145, 0.35);
+      color: #cfe8ff;
+      font-weight: 700;
+      white-space: nowrap;
+      border-bottom: 1px solid rgba(41, 163, 255, 0.3);
+    }
+
+    /* Toast Message */
+    .ps-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: linear-gradient(135deg, #0b2447, #003791);
+      color: #fff;
+      border: 1px solid var(--ps-cyan);
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      z-index: 1080;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .ps-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .ltr-code {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.12rem 0.45rem;
+      border-radius: 0.4rem;
+      color: #8fd3ff;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #111 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .ps-card, .ps-subcard {
+        background: #fff !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        color: #111 !important;
+      }
+      .text-muted, .text-secondary {
+        color: #444 !important;
+      }
+      .ltr-code {
+        background: #f0f0f0 !important;
+        color: #000 !important;
+        border-color: #ccc !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar ps-navbar sticky-top no-print">
+    <div class="container py-1">
+      <a class="navbar-brand d-flex align-items-center gap-2 text-white fw-bold m-0" href="#">
+        <span class="ps-brand-badge"><i class="bi bi-controller"></i></span>
+        <span>
+<span class="d-block lh-1 fs-5">أكاديمية المعرفة | مفحَص ودليل  PlayStation</span>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="https://electronics.haythamzeidan.workers.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ps rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1" style="padding-top: 0.35rem; padding-bottom: 0.35rem;">
+          <i class="bi bi-house-door-fill"></i> الصفحة الرئيسية
+        </a>
+        <button class="btn btn-sm btn-outline-info rounded-pill px-3 fw-semibold" onclick="shareResult()">
+          <i class="bi bi-share-fill ms-1"></i> مشاركة
+        </button>
+        <button class="btn btn-sm btn-outline-light rounded-pill px-3 fw-semibold" onclick="window.print()">
+          <i class="bi bi-printer-fill ms-1"></i> طباعة / حفظ
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="container text-center">
+      <div class="hero-pill mb-3">
+        <i class="bi bi-patch-check-fill"></i>
+        محدّث حتى ديسمبر 2026 • يدعم PS2 / PS3 / PS4 / PS5
+      </div>
+      <h1 class="fw-black display-6 mb-2">
+        دليل ومفحَص تعديل <span style="color: var(--ps-cyan);">PlayStation</span>
+      </h1>
+      <p class="text-secondary mx-auto mb-0" style="max-width: 720px; font-size: 1.02rem;">
+        اختر جيل الجهاز أو أدخل رقم الموديل وإصدار النظام (Firmware) لمعرفة هل يقبل التعديل البرمجي (Softmod) أم لا، مع خطوات التثبيت التفصيلية، طرق تشغيل الألعاب، وأهم نصائح الأمان.
+      </p>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+
+    <!-- Interactive Checker Card -->
+    <section class="ps-card p-3 p-md-4 mb-4 no-print">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="h5 fw-bold m-0">
+          <i class="bi bi-search text-info ms-2"></i>أداة الفحص التفاعلية للموديل وإصدار النظام
+        </h2>
+        <span class="badge rounded-pill text-bg-dark border border-info border-opacity-25 px-3 py-2">
+          <i class="bi bi-cpu ms-1 text-info"></i> تعرف تلقائي على الموديل
+        </span>
+      </div>
+
+      <!-- Console Generation Selector -->
+      <div class="row g-2 mb-3">
+        <div class="col-6 col-md-3">
+          <button type="button" class="console-btn w-100 active" data-gen="PS2" onclick="selectGen('PS2')">
+            <i class="bi bi-disc-fill"></i> PS2
+          </button>
+        </div>
+        <div class="col-6 col-md-3">
+          <button type="button" class="console-btn w-100" data-gen="PS3" onclick="selectGen('PS3')">
+            <i class="bi bi-hdd-stack-fill"></i> PS3
+          </button>
+        </div>
+        <div class="col-6 col-md-3">
+          <button type="button" class="console-btn w-100" data-gen="PS4" onclick="selectGen('PS4')">
+            <i class="bi bi-playstation"></i> PS4
+          </button>
+        </div>
+        <div class="col-6 col-md-3">
+          <button type="button" class="console-btn w-100" data-gen="PS5" onclick="selectGen('PS5')">
+            <i class="bi bi-stars"></i> PS5
+          </button>
+        </div>
+      </div>
+
+      <!-- Inputs Form -->
+      <form id="checkerForm" onsubmit="event.preventDefault(); runCheck();">
+        <div class="row g-3 align-items-end">
+          <div class="col-12 col-md-5">
+            <label for="modelInput" class="form-label fw-semibold small text-info mb-1">
+              <i class="bi bi-upc-scan ms-1"></i> رقم الموديل (Model Number)
+            </label>
+            <input
+              type="text"
+              id="modelInput"
+              class="form-control ps-input text-uppercase"
+              dir="ltr"
+              placeholder="مثال: SCPH-70004 أو CECH-2004A أو CUH-1216A"
+            />
+          </div>
+
+          <div class="col-12 col-md-4" id="firmwareWrapper" style="display: none;">
+            <label for="firmwareInput" class="form-label fw-semibold small text-info mb-1">
+              <i class="bi bi-gear-wide-connected ms-1"></i> إصدار النظام (Firmware)
+            </label>
+            <input
+              type="text"
+              id="firmwareInput"
+              class="form-control ps-input"
+              dir="ltr"
+              placeholder="مثال: 11.00 أو 14.04 أو 4.03"
+            />
+          </div>
+
+          <div class="col-12 col-md-3" id="actionCol">
+            <button type="submit" class="btn btn-ps w-100">
+              <i class="bi bi-shield-check ms-1"></i> فحص التوافق
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Quick Chips -->
+      <div class="mt-3 pt-3 border-top border-white border-opacity-10">
+        <div class="small text-secondary fw-semibold mb-2">
+          <i class="bi bi-lightning-charge-fill text-warning ms-1"></i> أمثلة سريعة قابلة للنقر (جرّبها الآن):
+        </div>
+        <div id="quickChips" class="d-flex flex-wrap gap-2"></div>
+      </div>
+    </section>
+
+    <!-- Dynamic Result Card -->
+    <section id="resultSection" class="mb-4 fade-in" aria-live="polite"></section>
+
+    <!-- Reference Tabs Section -->
+    <section class="ps-card p-3 p-md-4">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="h5 fw-bold m-0">
+          <i class="bi bi-journal-bookmark-fill text-info ms-2"></i>الدليل المرجعي السريع والمقارنة الشاملة
+        </h2>
+      </div>
+
+      <ul class="nav nav-pills ps-tabs gap-2 mb-3 no-print" id="refTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="tab-ps2" data-bs-toggle="pill" data-bs-target="#pane-ps2" type="button" role="tab">
+            PlayStation 2
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-ps3" data-bs-toggle="pill" data-bs-target="#pane-ps3" type="button" role="tab">
+            PlayStation 3
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-ps4" data-bs-toggle="pill" data-bs-target="#pane-ps4" type="button" role="tab">
+            PlayStation 4
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-ps5" data-bs-toggle="pill" data-bs-target="#pane-ps5" type="button" role="tab">
+            PlayStation 5
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-tips" data-bs-toggle="pill" data-bs-target="#pane-tips" type="button" role="tab">
+            <i class="bi bi-wrench-adjustable-circle ms-1"></i> تفادي الأعطال
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- PS2 Tab -->
+        <div class="tab-pane fade show active" id="pane-ps2" role="tabpanel">
+          <div class="table-responsive rounded-3 border border-white border-opacity-10 mb-3">
+            <table class="table ps-table table-striped align-middle">
+              <thead>
+                <tr>
+                  <th>الطراز / السلسلة</th>
+                  <th>حالة التعديل</th>
+                  <th>طريقة الإقلاع</th>
+                  <th>أفضل وسيلة لتشغيل الألعاب</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Fat</strong> <span class="ltr-code">SCPH-3XXXX / 5XXXX</span></td>
+                  <td><span class="badge bg-success">مدعوم بالكامل</span></td>
+                  <td>FreeMcBoot (FMCB)</td>
+                  <td>هارد داخلي (HDD/SSD عبر Network Adapter) لأعلى سرعة</td>
+                </tr>
+                <tr>
+                  <td><strong>Slim</strong> <span class="ltr-code">SCPH-7XXXX</span></td>
+                  <td><span class="badge bg-success">مدعوم بالكامل</span></td>
+                  <td>FreeMcBoot (FMCB)</td>
+                  <td>الشبكة المحلية (SMB) أو محول MX4SIO</td>
+                </tr>
+                <tr>
+                  <td><strong>Slim المتأخر</strong> <span class="ltr-code">SCPH-9XXXX</span></td>
+                  <td><span class="badge bg-warning text-dark">مشروط / بديل</span></td>
+                  <td>FunTuna / Fortuna / OpenTuna</td>
+                  <td>SMB أو MX4SIO أو USB (بنظام FAT32)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="h6 fw-bold text-info mb-2">مقارنة وسائط تخزين الألعاب في OPL</h3>
+          <div class="table-responsive rounded-3 border border-white border-opacity-10">
+            <table class="table ps-table table-striped align-middle">
+              <thead>
+                <tr>
+                  <th>الوسيلة</th>
+                  <th>السرعة والتوافق</th>
+                  <th>الأنسب لمن؟</th>
+                  <th>ملاحظات</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>هارد داخلي SATA/IDE</strong></td>
+                  <td>ممتازة جداً (الأعلى)</td>
+                  <td>PS2 Fat</td>
+                  <td>يتطلب محول شبكة متوافق</td>
+                </tr>
+                <tr>
+                  <td><strong>الشبكة المحلية (SMB)</strong></td>
+                  <td>جيدة جداً</td>
+                  <td>Fat و Slim</td>
+                  <td>تقلل تقطيع عروض الفيديو FMV</td>
+                </tr>
+                <tr>
+                  <td><strong>MX4SIO (بطاقة SD)</strong></td>
+                  <td>متوسطة إلى جيدة</td>
+                  <td>Fat و Slim</td>
+                  <td>أسرع من منفذ USB 1.1 القديم</td>
+                </tr>
+                <tr>
+                  <td><strong>فلاشة USB</strong></td>
+                  <td>محدودة (USB 1.1)</td>
+                  <td>تجربة سريعة وخفيفة</td>
+                  <td>قد تسبب تقطيعاً في الألعاب الثقيلة</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PS3 Tab -->
+        <div class="tab-pane fade" id="pane-ps3" role="tabpanel">
+          <div class="table-responsive rounded-3 border border-white border-opacity-10 mb-3">
+            <table class="table ps-table table-striped align-middle">
+              <thead>
+                <tr>
+                  <th>الطراز / السلسلة</th>
+                  <th>نوع التعديل</th>
+                  <th>الاستمرارية</th>
+                  <th>الطريقة والأدوات</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Fat</strong> <span class="ltr-code">CECHA – CECHQ</span></td>
+                  <td><span class="badge bg-success">CFW (Evilnat)</span></td>
+                  <td>دائم</td>
+                  <td>PS3 Toolset (<span class="ltr-code">bgtoolset</span>) + Dump Flash + تحديث CFW</td>
+                </tr>
+                <tr>
+                  <td><strong>Slim</strong> <span class="ltr-code">CECH-20XX / 21XX</span> وبعض <span class="ltr-code">25XX</span></td>
+                  <td><span class="badge bg-success">CFW (Evilnat)</span></td>
+                  <td>دائم</td>
+                  <td>تحقق من التوافق عبر <span class="ltr-code">bgtoolset</span> قبل التثبيت</td>
+                </tr>
+                <tr>
+                  <td><strong>Slim المتأخر</strong> <span class="ltr-code">CECH-30XX</span> وبعض <span class="ltr-code">25XX</span></td>
+                  <td><span class="badge bg-primary">PS3HEN</span></td>
+                  <td>مؤقت (Enable HEN)</td>
+                  <td>تثبيت HFW ثم موقع PS3Xploit</td>
+                </tr>
+                <tr>
+                  <td><strong>Super Slim</strong> <span class="ltr-code">CECH-40XX – 43XX</span></td>
+                  <td><span class="badge bg-primary">PS3HEN</span></td>
+                  <td>مؤقت (Enable HEN)</td>
+                  <td>تثبيت HFW ثم موقع PS3Xploit</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ps-subcard p-3">
+            <strong class="text-info d-block mb-1"><i class="bi bi-box-seam-fill ms-1"></i>أهم برامج PS3 بعد التعديل:</strong>
+            <span class="text-secondary">webMAN MOD (إظهار الألعاب ومراقبة الحرارة وسرعة المروحة) • multiMAN / IRISMAN (إدارة الملفات ونسخ الألعاب) • Apollo Save Tool (إدارة ملفات الحفظ).</span>
+          </div>
+        </div>
+
+        <!-- PS4 Tab -->
+        <div class="tab-pane fade" id="pane-ps4" role="tabpanel">
+          <p class="small text-secondary mb-2">
+            في أجهزة PS4 (<span class="ltr-code">CUH-1XXX / 2XXX / 7XXX</span>) لا يهم الموديل إطلاقاً؛ العامل الوحيد هو <strong>إصدار النظام (Firmware)</strong>.
+          </p>
+          <div class="table-responsive rounded-3 border border-white border-opacity-10 mb-3">
+            <table class="table ps-table table-striped align-middle">
+              <thead>
+                <tr>
+                  <th>إصدار النظام (Firmware)</th>
+                  <th>الحالة (حتى ديسمبر 2026)</th>
+                  <th>طريقة التفعيل</th>
+                  <th>ملاحظات الإصدار</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="ltr-code">حتى 13.00</span> (أشهرها 9.00 / 11.00)</td>
+                  <td><span class="badge bg-primary">مدعوم (GoldHEN)</span></td>
+                  <td>المتصفح أو قرص Blu-ray (<span class="ltr-code">BD-JB / Lapse 1.2</span>)</td>
+                  <td>استقرار ممتاز ودعم واسع</td>
+                </tr>
+                <tr>
+                  <td><span class="ltr-code">13.02 – 13.52</span></td>
+                  <td><span class="badge bg-primary">مدعوم (GoldHEN)</span></td>
+                  <td>عبر متصفح الجهاز فقط</td>
+                  <td>استخدم DNS حجب التحديثات</td>
+                </tr>
+                <tr>
+                  <td><span class="ltr-code">14.00 – 14.02</span></td>
+                  <td><span class="badge bg-primary">مدعوم (منذ نوفمبر 2026)</span></td>
+                  <td>المتصفح + <span class="ltr-code">GoldHEN 2.4b18.13</span></td>
+                  <td>إلغاء التحديث التلقائي أولاً</td>
+                </tr>
+                <tr>
+                  <td><span class="ltr-code">14.04</span></td>
+                  <td><span class="badge bg-primary">مدعوم (منذ ديسمبر 2026)</span></td>
+                  <td>المتصفح + <span class="ltr-code">GoldHEN 2.4b19</span></td>
+                  <td>احفظ الصفحة Offline Cache إن أمكن</td>
+                </tr>
+                <tr>
+                  <td><span class="ltr-code">14.05 أو أحدث</span></td>
+                  <td><span class="badge bg-danger">غير مدعوم حالياً</span></td>
+                  <td>لا توجد ثغرة عامة منشورة</td>
+                  <td>أوقف التحديثات وانتظر</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ps-subcard p-3 small">
+            <strong class="text-info d-block mb-1"><i class="bi bi-shield-lock-fill ms-1"></i>إعدادات DNS الموصى بها لحجب تحديثات PS4:</strong>
+            الأساسي: <span class="ltr-code">62.210.38.117</span> • الثانوي: <span class="ltr-code">45.56.67.85</span>
+            — وتُثبت الألعاب بصيغة <span class="ltr-code">.pkg</span> عبر وسيط تخزين مهيأ بنظام <span class="ltr-code">exFAT</span>.
+          </div>
+        </div>
+
+        <!-- PS5 Tab -->
+        <div class="tab-pane fade" id="pane-ps5" role="tabpanel">
+          <p class="small text-secondary mb-2">
+            أجهزة PS5 (<span class="ltr-code">CFI-10XX / 11XX / 12XX / Slim CFI-20XX</span>) تعتمد كلياً على <strong>إصدار النظام (Firmware)</strong>.
+          </p>
+          <div class="table-responsive rounded-3 border border-white border-opacity-10 mb-3">
+            <table class="table ps-table table-striped align-middle">
+              <thead>
+                <tr>
+                  <th>إصدار النظام (Firmware)</th>
+                  <th>الحالة</th>
+                  <th>الطريقة / المحمّل</th>
+                  <th>ملاحظات</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="ltr-code">4.03 – 5.50</span></td>
+                  <td><span class="badge bg-primary">مدعوم (etaHEN)</span></td>
+                  <td>WebKit / BD-JB + <span class="ltr-code">etaHEN</span></td>
+                  <td>أفضل نطاق استقرار ودعم حالي للأدوات</td>
+                </tr>
+                <tr>
+                  <td><span class="ltr-code">5.51 – 7.61</span></td>
+                  <td><span class="badge bg-warning text-dark">دعم محدود / BD-JB</span></td>
+                  <td>ثغرات <span class="ltr-code">BD-JB</span> / <span class="ltr-code">etaHEN</span> حسب التوفر</td>
+                  <td>قد يتطلب قارئ أقراص مدمج</td>
+                </tr>
+                <tr>
+                  <td><span class="ltr-code">8.00 أو أحدث</span></td>
+                  <td><span class="badge bg-danger">غير مدعوم حالياً</span></td>
+                  <td>لا يوجد تعديل عام مستقر حالياً</td>
+                  <td>أوقف التحديثات التلقائية ولا ترقّ النظام</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ps-subcard p-3 small text-secondary">
+            <strong class="text-warning d-block mb-1"><i class="bi bi-exclamation-triangle-fill ms-1"></i>تنبيه هام لملاك PS5:</strong>
+            لا تقم بتحديث الجهاز إذا كنت تنتظر تعديلاً؛ كلما كان إصدار النظام أقدم زادت احتمالية دعم الثغرات المستقبلية.
+          </div>
+        </div>
+
+        <!-- Tips Tab -->
+        <div class="tab-pane fade" id="pane-tips" role="tabpanel">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="ps-subcard p-3 h-100">
+                <h3 class="h6 fw-bold text-info mb-2"><i class="bi bi-disc ms-1"></i>مشاكل PS2 الشائعة</h3>
+                <ul class="small text-secondary mb-0 pe-3">
+                  <li class="mb-1"><strong>عدم ظهور الألعاب في OPL:</strong> راجع أسماء مجلدات <span class="ltr-code">DVD</span> و<span class="ltr-code">CD</span>، وصيغة ISO، وتفعيل المصدر (<span class="ltr-code">HDD/ETH/BDM</span>).</li>
+                  <li class="mb-1"><strong>شاشة سوداء عند تشغيل لعبة:</strong> جرّب تفعيل خيارات التوافق (<span class="ltr-code">Modes</span>) أو تأكد من سلامة نسخة ISO.</li>
+                  <li><strong>بطاقات الذاكرة المقلدة:</strong> قد لا تقبل FMCB أو تفقد الملفات؛ البطاقة الأصلية <strong>8MB</strong> هي الأكثر استقراراً.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="ps-subcard p-3 h-100">
+                <h3 class="h6 fw-bold text-info mb-2"><i class="bi bi-shield-check ms-1"></i>الأمان في PS3 / PS4 / PS5</h3>
+                <ul class="small text-secondary mb-0 pe-3">
+                  <li class="mb-1"><strong>تجنب PSN:</strong> لا تسجل الدخول بحسابك الأساسي على جهاز معدّل لتفادي خطر الحظر (Ban).</li>
+                  <li class="mb-1"><strong>حجب التحديثات:</strong> استخدم DNS الحجب وألغِ التحميل التلقائي لتحديثات النظام دائماً.</li>
+                  <li><strong>وضع السكون (Rest Mode):</strong> في PS4، فعّل خيار دعم Rest Mode داخل GoldHEN لتفادي إعادة تشغيل الثغرة في كل جلسة.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Disclaimer -->
+    <footer class="mt-5 pt-4 pb-3 border-top border-info border-opacity-25">
+      <div class="ps-subcard p-3 p-md-4 text-center">
+        <p class="small text-secondary mb-3">
+          <i class="bi bi-info-circle ms-1 text-info"></i>
+          <strong>إخلاء مسؤولية تعليمي:</strong> هذا التطبيق مخصص لأغراض تعليمية وصيانة الأجهزة الشخصية، والنسخ الاحتياطي القانوني، وتشغيل التطبيقات المنزلية (Homebrew) فقط.
+        </p>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-center gap-2 mb-3 no-print">
+          <a href="https://github.com/wazefapress" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light rounded-pill px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2">
+            <i class="bi bi-github fs-6"></i>
+            <span>تابعني على GitHub</span>
+          </a>
+          <a href="https://me.haythamzeidan.workers.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-info rounded-pill px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2">
+            <i class="bi bi-globe2 fs-6"></i>
+            <span>الموقع الشخصي</span>
+          </a>
+        </div>
+
+        <div class="small text-light fw-semibold">
+          إعداد وتطوير:
+          <a href="https://me.haythamzeidan.workers.dev/" target="_blank" rel="noopener noreferrer" class="text-info text-decoration-none fw-bold">
+            فني/مهندس هيثم زيدان
+          </a>
+          <span class="text-secondary"> - طولكرم - فلسطين</span>
+        </div>
+        <div class="small text-secondary opacity-75 mt-1">
+          دليل ومفحَص تعديل PlayStation • إصدار 2026
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="psToast" class="ps-toast" role="status"></div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // =====================================================
+    // قاعدة البيانات المدمجة لأجهزة PlayStation (PS2–PS5)
+    // =====================================================
+    const QUICK_CHIPS = {
+      PS2: [
+        { label: 'Fat: SCPH-50004', model: 'SCPH-50004', fw: '' },
+        { label: 'Slim: SCPH-70004', model: 'SCPH-70004', fw: '' },
+        { label: 'Slim متأخر: SCPH-90004', model: 'SCPH-90004', fw: '' }
+      ],
+      PS3: [
+        { label: 'Fat: CECHA00', model: 'CECHA00', fw: '4.91' },
+        { label: 'Slim: CECH-2004A', model: 'CECH-2004A', fw: '4.91' },
+        { label: 'Slim: CECH-2504B', model: 'CECH-2504B', fw: '4.91' },
+        { label: 'Slim: CECH-3004A', model: 'CECH-3004A', fw: '4.91' },
+        { label: 'Super Slim: CECH-4004C', model: 'CECH-4004C', fw: '4.91' }
+      ],
+      PS4: [
+        { label: 'Fat: CUH-1216A (9.00)', model: 'CUH-1216A', fw: '9.00' },
+        { label: 'Slim: CUH-2216B (11.00)', model: 'CUH-2216B', fw: '11.00' },
+        { label: 'Pro: CUH-7216B (13.52)', model: 'CUH-7216B', fw: '13.52' },
+        { label: 'PS4 (14.02)', model: 'CUH-2116A', fw: '14.02' },
+        { label: 'PS4 (14.04)', model: 'CUH-1116A', fw: '14.04' },
+        { label: 'PS4 (14.05)', model: 'CUH-7016B', fw: '14.05' }
+      ],
+      PS5: [
+        { label: 'PS5 (4.03)', model: 'CFI-1016A', fw: '4.03' },
+        { label: 'PS5 (5.50)', model: 'CFI-1116A', fw: '5.50' },
+        { label: 'PS5 (7.61)', model: 'CFI-1216A', fw: '7.61' },
+        { label: 'Slim (10.20)', model: 'CFI-2016A', fw: '10.20' }
+      ]
+    };
+
+    let currentGen = 'PS2';
+    let lastSummaryText = '';
+
+    // مقارنة إصدارات النظام (Firmware) بدقة رقمية
+    function parseFw(str) {
+      if (!str) return null;
+      const cleaned = str.toString().trim().replace(/[^0-9.]/g, '');
+      if (!cleaned) return null;
+      const parts = cleaned.split('.').map(Number);
+      if (Number.isNaN(parts[0])) return null;
+      return {
+        major: parts[0],
+        minor: parts[1] || 0,
+        value: parts[0] * 100 + (parts[1] || 0)
+      };
+    }
+
+    function compareFw(aStr, bStr) {
+      const a = parseFw(aStr);
+      const b = parseFw(bStr);
+      if (!a || !b) return null;
+      return a.value - b.value;
+    }
+
+    // التعرف التلقائي على الجيل من رقم الموديل
+    function detectGenFromModel(model) {
+      const m = model.toUpperCase().trim();
+      if (m.startsWith('SCPH')) return 'PS2';
+      if (m.startsWith('CECH')) return 'PS3';
+      if (m.startsWith('CUH')) return 'PS4';
+      if (m.startsWith('CFI')) return 'PS5';
+      return null;
+    }
+
+    // تغيير الجيل المحدد في الواجهة
+    function selectGen(gen, skipReset = false) {
+      currentGen = gen;
+      document.querySelectorAll('.console-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.gen === gen);
+      });
+
+      const fwWrapper = document.getElementById('firmwareWrapper');
+      const actionCol = document.getElementById('actionCol');
+      if (gen === 'PS2') {
+        fwWrapper.style.display = 'none';
+        actionCol.className = 'col-12 col-md-7';
+      } else {
+        fwWrapper.style.display = 'block';
+        actionCol.className = 'col-12 col-md-3';
+      }
+
+      renderQuickChips(gen);
+
+      if (!skipReset) {
+        const first = QUICK_CHIPS[gen][0];
+        document.getElementById('modelInput').value = first.model;
+        document.getElementById('firmwareInput').value = first.fw;
+        runCheck();
+      }
+    }
+
+    function renderQuickChips(gen) {
+      const container = document.getElementById('quickChips');
+      container.innerHTML = QUICK_CHIPS[gen]
+        .map(chip => `
+          <button type="button" class="chip-btn" onclick="applyChip('${gen}', '${chip.model}', '${chip.fw}')">
+            ${chip.label}
+          </button>
+        `)
+        .join('');
+    }
+
+    function applyChip(gen, model, fw) {
+      if (gen !== currentGen) selectGen(gen, true);
+      document.getElementById('modelInput').value = model;
+      document.getElementById('firmwareInput').value = fw;
+      runCheck();
+    }
+
+    // منطق الفحص الرئيسي
+    function runCheck() {
+      let model = document.getElementById('modelInput').value.trim().toUpperCase();
+      let fw = document.getElementById('firmwareInput').value.trim();
+
+      const detected = detectGenFromModel(model);
+      if (detected && detected !== currentGen) {
+        selectGen(detected, true);
+      }
+
+      let result;
+      if (currentGen === 'PS2') result = checkPS2(model);
+      else if (currentGen === 'PS3') result = checkPS3(model, fw);
+      else if (currentGen === 'PS4') result = checkPS4(model, fw);
+      else result = checkPS5(model, fw);
+
+      renderResult(result);
+    }
+
+    // ---------------- فحص PS2 ----------------
+    function checkPS2(model) {
+      const m = model || 'SCPH-XXXXX';
+      if (/^SCPH-?9/i.test(m)) {
+        return {
+          gen: 'PS2',
+          model: m,
+          fw: 'لا يعتمد على Firmware',
+          statusClass: 'status-conditional',
+          statusIcon: 'bi-exclamation-diamond-fill',
+          statusLabel: 'مشروط / يحتاج بديل لـ FMCB',
+          modType: 'FunTuna / Fortuna / OpenTuna + OPL',
+          summary: 'بعض دفعات أجهزة PS2 Slim المتأخرة (SCPH-9XXXX خصوصاً ذات BIOS 2.30) لا تقلع منها نسخة FreeMcBoot التقليدية تلقائياً، لذا يُستخدم بديل مثل FunTuna أو OpenTuna للوصول إلى uLaunchELF ثم تشغيل OPL.',
+          requirements: [
+            'بطاقة ذاكرة رسمية (8MB الأكثر توافقاً)',
+            'فلاشة USB مهيأة بنظام FAT32',
+            'ملفات FunTuna / Fortuna / OpenTuna مع OPL (.ELF)'
+          ],
+          steps: [
+            'هيّئ فلاشة USB بنظام FAT32 وضع عليها ملفات FunTuna/OpenTuna ونسخة حديثة من OPL بصيغة .ELF.',
+            'استخدم وسيلة إقلاع أولية (بطاقة مهيأة مسبقاً أو قرص إقلاع) لفتح مدير الملفات wLaunchELF / uLaunchELF.',
+            'انسخ ملفات الاستغلال المناسبة لجهازك إلى بطاقة الذاكرة الأصلية 8MB.',
+            'ادخل إلى متصفح بطاقة الذاكرة في PS2 لتفعيل الثغرة وفتح OPL وتشغيل الألعاب.'
+          ],
+          gamesMethod: 'يُفضل تشغيل الألعاب عبر الشبكة المحلية (SMB) أو محول بطاقة الذاكرة (MX4SIO) لتقليل التقطيع مقارنة بمنفذ USB 1.1 البطيء. ضع ملفات ISO داخل مجلدات DVD أو CD حسب نوع اللعبة.',
+          tools: ['OPL (Open PS2 Loader)', 'wLaunchELF / uLaunchELF', 'FunTuna / OpenTuna'],
+          safety: ['استخدم بطاقة ذاكرة أصلية 8MB وتجنب البطاقات التجارية المقلدة التي قد تفقد ملفات النظام.', 'فعّل خيارات التوافق (Modes) داخل OPL إذا ظهرت شاشة سوداء في لعبة معينة.']
+        };
+      }
+
+      if (/^SCPH-?7/i.test(m)) {
+        return {
+          gen: 'PS2',
+          model: m,
+          fw: 'لا يعتمد على Firmware',
+          statusClass: 'status-full',
+          statusIcon: 'bi-check-circle-fill',
+          statusLabel: 'مدعوم بالكامل (تعديل دائم على البطاقة)',
+          modType: 'FreeMcBoot (FMCB) + OPL',
+          summary: 'أجهزة PS2 Slim من سلسلة SCPH-7XXXX تدعم FreeMcBoot بالكامل في معظم الإصدارات، وتعمل بكفاءة ممتازة مع الألعاب عبر الشبكة (SMB) أو محول MX4SIO.',
+          requirements: [
+            'بطاقة ذاكرة PS2 أصلية 8MB',
+            'فلاشة USB بنظام FAT32',
+            'حزمة FreeMcBoot Installer + برنامج OPL (.ELF)'
+          ],
+          steps: [
+            'هيّئ فلاشة USB بنظام FAT32 وضع عليها حزمة FreeMcBoot Installer ونسخة مستقرة من OPL.',
+            'أدخل بطاقة الذاكرة في المنفذ الأول وشغّل وسيلة الإقلاع الأولية للوصول إلى uLaunchELF / wLaunchELF.',
+            'افتح مثبت FreeMcBoot من mass:/ واختر Format MC فقط إذا كانت البطاقة فارغة، ثم اختر Multi Install أو Install.',
+            'بعد إعادة التشغيل ستظهر قائمة FMCB تلقائياً؛ افتح OPL، فعّل مصدر التخزين (ETH للشبكة أو BDM لـ USB/MX4SIO)، ثم اضغط Save Changes.'
+          ],
+          gamesMethod: 'أفضل أداء لسلسلة Slim يكون عبر الشبكة المحلية (SMB من الكمبيوتر أو الراوتر) أو محول MX4SIO. تُوضع الألعاب بصيغة ISO في مجلد DVD أو CD.',
+          tools: ['FreeMcBoot (FMCB)', 'Open PS2 Loader (OPL)', 'wLaunchELF / uLaunchELF'],
+          safety: ['أزل أي بطاقة ذاكرة أخرى لا ترغب في تعديلها أثناء التثبيت.', 'اضغط Save Changes داخل OPL حتى لا تضطر لإعادة ضبط الإعدادات كل مرة.']
+        };
+      }
+
+      // Default Fat (SCPH-3XXXX / 5XXXX)
+      return {
+        gen: 'PS2',
+        model: m,
+        fw: 'لا يعتمد على Firmware',
+        statusClass: 'status-full',
+        statusIcon: 'bi-check-circle-fill',
+        statusLabel: 'مدعوم بالكامل (الأفضل للألعاب)',
+        modType: 'FreeMcBoot (FMCB) + OPL + هارد داخلي',
+        summary: 'أجهزة PS2 Fat (SCPH-3XXXX وSCPH-5XXXX) تدعم FreeMcBoot بالكامل وتُعد الأفضل على الإطلاق بفضل إمكانية تركيب هارد داخلي (SATA/IDE) عبر محول الشبكة للحصول على أعلى سرعة تحميل.',
+        requirements: [
+          'بطاقة ذاكرة PS2 أصلية 8MB',
+          'محول شبكة (Network Adapter) + هارد داخلي SATA/IDE (موصى به)',
+          'فلاشة USB بنظام FAT32 مع FMCB و OPL'
+        ],
+        steps: [
+          'هيّئ فلاشة USB بنظام FAT32 وضع عليها FreeMcBoot Installer ونسخة حديثة من OPL ومدير الملفات uLaunchELF.',
+          'ادخل إلى uLaunchELF / wLaunchELF من وسيلة الإقلاع الأولية وبطاقة الذاكرة في المنفذ الأول.',
+          'شغّل مثبت FreeMcBoot من mass:/ واختر Install (أو Multi Install للعمل على أجهزة أخرى).',
+          'من داخل OPL، فعّل مصدر التخزين HDD (أو ETH/BDM حسب وسيلتك) ثم اختر Save Changes.'
+        ],
+        gamesMethod: 'الهارد الداخلي (HDD/SSD) عبر محول الشبكة يمنحك أعلى سرعة تحميل وأفضل توافق دون تقطيع في المقاطع السينمائية، كما يدعم الشبكة (SMB) وMX4SIO وUSB.',
+        tools: ['FreeMcBoot (FMCB)', 'Open PS2 Loader (OPL)', 'wLaunchELF / uLaunchELF'],
+        safety: ['إذا لم تظهر الألعاب في OPL، راجع مجلدات DVD وCD وتأكد من تفعيل HDD أو المصدر الصحيح.', 'استخدم بطاقة أصلية 8MB لتجنب تلف ملفات الإقلاع.']
+      };
+    }
+
+    // ---------------- فحص PS3 ----------------
+    function checkPS3(model, fw) {
+      const m = model || 'CECH-XXXX';
+      const fwText = fw || 'غير محدد';
+
+      // Fat CECHA - CECHQ
+      const isFat = /^CECH-?[A-Q]/i.test(m);
+      // Slim 20XX / 21XX
+      const isEarlySlim = /^CECH-?2[01]\d{2}/i.test(m);
+      // Slim 25XX (conditional)
+      const is25xx = /^CECH-?25\d{2}/i.test(m);
+
+      if (isFat || isEarlySlim) {
+        return {
+          gen: 'PS3',
+          model: m,
+          fw: fwText,
+          statusClass: 'status-full',
+          statusIcon: 'bi-check-circle-fill',
+          statusLabel: 'مدعوم بالكامل (تعديل دائم CFW)',
+          modType: 'CFW (Custom Firmware) مثل Evilnat',
+          summary: 'هذا الطراز يدعم التعديل الدائم الكامل (CFW) الذي يعمل تلقائياً بمجرد تشغيل الجهاز، مع وصول كامل للنظام ومراقبة الحرارة وتشغيل ألعاب PS2/PS1 مباشرة.',
+          requirements: [
+            'فلاشة USB مهيأة بنظام FAT32 ومخطط MBR',
+            'اتصال إنترنت على متصفح الـ PS3',
+            'ملف تحديث CFW (مثل Evilnat) باسم PS3UPDAT.PUP'
+          ],
+          steps: [
+            'هيّئ فلاشة USB بنظام FAT32 (مخطط تقسيم MBR) وتأكد من إصدار النظام على جهازك.',
+            'افتح متصفح الـ PS3 وتوجه إلى أداة PS3 Toolset (عبر bgtoolset) للتحقق من توافق الجهاز بشكل مؤكد.',
+            'خذ نسخة احتياطية من ذاكرة النظام (Dump Flash / NOR أو NAND) واحفظها على الفلاشة كخطوة أمان ضرورية.',
+            'نفّذ عملية Patch Flash Memory من داخل الأداة لتجهيز الجهاز لقبول التعديل.',
+            'ضع ملف Evilnat في الفلاشة بالمسار PS3/UPDATE/PS3UPDAT.PUP ثم ثبّته من System Update → Update via Storage Media.'
+          ],
+          gamesMethod: 'ثبّت أدوات إدارة الألعاب بصيغة .pkg من قائمة Package Manager → Install Package Files → Standard، ثم شغّل الألعاب مباشرة من الهارد الداخلي أو الخارجي عبر webMAN MOD أو multiMAN.',
+          tools: ['webMAN MOD (إظهار الألعاب ومراقبة الحرارة)', 'multiMAN / IRISMAN', 'Apollo Save Tool'],
+          safety: ['لا تسجل الدخول إلى حسابك الأساسي في PSN أثناء تفعيل الأدوات غير الرسمية لتجنب خطر الحظر (Ban).', 'استفد من webMAN MOD لضبط سرعة المروحة ومراقبة حرارة المعالج والرسوميات.']
+        };
+      }
+
+      if (is25xx) {
+        return {
+          gen: 'PS3',
+          model: m,
+          fw: fwText,
+          statusClass: 'status-conditional',
+          statusIcon: 'bi-exclamation-diamond-fill',
+          statusLabel: 'مشروط بالدفعة (CFW أو PS3HEN)',
+          modType: 'CFW (إن قبل الفحص) أو PS3HEN المؤقت',
+          summary: 'سلسلة CECH-25XX مقسمة؛ الدفعات الأولى منها تدعم CFW الدائم (Evilnat)، بينما الدفعات المتأخرة تقبل PS3HEN المؤقت فقط. يُحسم الأمر بفحصها عبر أداة bgtoolset.',
+          requirements: [
+            'فلاشة USB بنظام FAT32 (MBR)',
+            'أداة PS3 Toolset (bgtoolset) للتحقق من دعم CFW',
+            'ملف HFW (في حال عدم دعم CFW) أو Evilnat (إن كان مدعوماً)'
+          ],
+          steps: [
+            'افتح متصفح الـ PS3 وادخل إلى PS3 Toolset (bgtoolset) لمعرفة الحد الأدنى لإصدار المصنع (MinVerChk).',
+            'إذا أظهرت الأداة أن جهازك يدعم CFW: خذ نسخة احتياطية Dump Flash ثم Patch Flash وثبّت Evilnat عبر المسار PS3/UPDATE/PS3UPDAT.PUP.',
+            'إذا لم يدعم CFW: ثبّت تحديث HFW المطابق لإصدارك ثم ادخل موقع PS3Xploit واختر HEN Installer / Enabler.',
+            'أعد تشغيل الجهاز وفعّل Enable HEN (في حالة HEN) ثم ثبّت البرامج بصيغة .pkg.'
+          ],
+          gamesMethod: 'تُشغل الألعاب بسهولة عبر webMAN MOD أو multiMAN / IRISMAN من الهارد الداخلي أو الخارجي، وتُثبّت البرامج عبر Package Manager.',
+          tools: ['webMAN MOD', 'multiMAN / IRISMAN', 'Apollo Save Tool'],
+          safety: ['لا تقم بعمل Patch Flash قبل التأكد من توافق دفعة 25XX في bgtoolset.', 'تجنب تسجيل الدخول لحساب PSN الأساسي على جهاز معدّل.']
+        };
+      }
+
+      // Slim 30XX & Super Slim 40XX-43XX
+      return {
+        gen: 'PS3',
+        model: m,
+        fw: fwText,
+        statusClass: 'status-temp',
+        statusIcon: 'bi-toggle-on',
+        statusLabel: 'مدعوم بتعديل مؤقت (PS3HEN)',
+        modType: 'PS3HEN (Homebrew Enabler)',
+        summary: 'أجهزة Slim المتأخرة (CECH-30XX) وجميع أجهزة Super Slim (CECH-40XX إلى 43XX) لا تدعم CFW، لكنها تدعم PS3HEN المؤقت الآمن الذي يمنحك معظم مزايا CFW بعد الضغط على Enable HEN عند كل تشغيل.',
+        requirements: [
+          'فلاشة USB بنظام FAT32 ومخطط MBR',
+          'ملف HFW (Hybrid Firmware) مطابق لإصدار نظامك',
+          'اتصال إنترنت على متصفح الـ PS3'
+        ],
+        steps: [
+          'هيّئ فلاشة USB بنظام FAT32 (مخطط MBR).',
+          'حمّل ملف HFW المطابق لإصدار جهازك وضعه في المسار PS3/UPDATE/PS3UPDAT.PUP ثم ثبّته من System Update → Update via Storage Media.',
+          'افتح متصفح الـ PS3 وادخل إلى موقع PS3Xploit (صفحة تثبيت HEN) واختر HEN Installer / Enabler ثم اضغط تثبيت.',
+          'أعد تشغيل الجهاز؛ ستظهر أيقونة Enable HEN في قائمة الألعاب (Game). اضغط عليها لتفعيل التعديل في كل جلسة.'
+        ],
+        gamesMethod: 'بعد تفعيل HEN، ثبّت برامج .pkg عبر Package Manager → Install Package Files → Standard، واستخدم webMAN MOD أو multiMAN لإدارة وتشغيل الألعاب.',
+        tools: ['webMAN MOD', 'multiMAN / IRISMAN', 'Apollo Save Tool'],
+        safety: ['تجنب تسجيل الدخول إلى حسابك الأساسي في PSN أثناء تفعيل HEN.', 'راقب حرارة الجهاز باستخدام webMAN MOD للحفاظ على عمره الافتراضي.']
+      };
+    }
+
+    // ---------------- فحص PS4 ----------------
+    function checkPS4(model, fw) {
+      const m = model || 'CUH-XXXX';
+      const parsed = parseFw(fw);
+
+      if (!parsed) {
+        return {
+          gen: 'PS4',
+          model: m,
+          fw: 'غير محدد',
+          statusClass: 'status-conditional',
+          statusIcon: 'bi-question-circle-fill',
+          statusLabel: 'يرجى إدخال إصدار النظام (Firmware)',
+          modType: 'GoldHEN (يعتمد على إصدار النظام)',
+          summary: 'في أجهزة PS4 (Fat وSlim وPro)، لا يحدد رقم الموديل إمكانية التعديل؛ العامل الوحيد هو إصدار النظام (System Software). يمكنك معرفته من Settings → System → System Information.',
+          requirements: ['أوقف التحديثات التلقائية قبل الاتصال بالإنترنت', 'فلاشة أو هارد خارجي بنظام exFAT لتثبيت ملفات PKG'],
+          steps: ['افتح Settings → System → System Information وتحقق من رقم System Software.', 'أدخل الرقم في الحقل أعلاه (مثل 9.00 أو 11.00 أو 14.04) لمعرفة توافقه الدقيق.'],
+          gamesMethod: 'تُثبّت الألعاب بصيغة .pkg عبر وسيط تخزين مهيأ بنظام exFAT من قائمة GoldHEN → Debug Settings → Game → Package Installer.',
+          tools: ['Homebrew Store (PKG-Zone)', 'PS4-Xplorer', 'GoldHEN Cheats Manager / Patches'],
+          safety: ['استخدم DNS حجب التحديثات: 62.210.38.117 و 45.56.67.85.']
+        };
+      }
+
+      const v = parsed.value;
+      const fwDisplay = fw;
+
+      if (v >= 1405) {
+        return {
+          gen: 'PS4',
+          model: m,
+          fw: fwDisplay,
+          statusClass: 'status-unsupported',
+          statusIcon: 'bi-x-octagon-fill',
+          statusLabel: 'غير مدعوم حالياً',
+          modType: 'لا توجد ثغرة عامة منشورة حتى الآن',
+          summary: `إصدار النظام ${fwDisplay} (14.05 أو أحدث) غير مدعوم بتعديل GoldHEN حتى ديسمبر 2026. أوقف التحديثات التلقائية تماماً وانتظر نشر ثغرة جديدة لهذا الإصدار.`,
+          requirements: ['إيقاف System Software Update Files فوراً', 'ضبط DNS حجب التحديثات لحماية الجهاز'],
+          steps: [
+            'اذهب إلى Settings → System → Automatic Downloads وألغِ تفعيل System Software Update Files.',
+            'في Settings → Network → Set Up Internet Connection اختر Custom واضبط DNS يدوياً: الأساسي 62.210.38.117 والثانوي 45.56.67.85.',
+            'لا تقم بتحديث الجهاز مستقبلاً عند طلب أي لعبة أو نظام، وتابع أخبار إصدارات GoldHEN الجديدة.'
+          ],
+          gamesMethod: 'لا يمكن تشغيل ملفات PKG غير الرسمية حالياً على هذا الإصدار. حافظ على الجهاز بدون تحديثات حتى صدور ثغرة عامة.',
+          tools: ['إعدادات حجب التحديثات (DNS)', 'تخزين بدون إنترنت عند الإمكان'],
+          safety: ['الترقية لإصدار أحدث تبعدك أكثر عن الحصول على تعديل مستقبلاً.', 'لا تقبل أي تحديث للنظام عند تشغيل الألعاب.']
+        };
+      }
+
+      let methodNote = '';
+      let goldhenVer = 'GoldHEN';
+      if (v <= 1300) {
+        methodNote = 'عبر متصفح الجهاز (Browser Exploit) أو قرص Blu-ray مخصص (BD-JB / Lapse 1.2).';
+        goldhenVer = 'GoldHEN (الإصدارات الأقدم أشهرها 9.00 و11.00)';
+      } else if (v <= 1352) {
+        methodNote = 'عبر متصفح الجهاز فقط.';
+        goldhenVer = 'GoldHEN المتوافق مع 13.02 – 13.52';
+      } else if (v <= 1402) {
+        methodNote = 'عبر متصفح الجهاز (مدعوم منذ نوفمبر 2026).';
+        goldhenVer = 'GoldHEN 2.4b18.13';
+      } else {
+        methodNote = 'عبر متصفح الجهاز (مدعوم منذ ديسمبر 2026).';
+        goldhenVer = 'GoldHEN 2.4b19';
+      }
+
+      return {
+        gen: 'PS4',
+        model: m,
+        fw: fwDisplay,
+        statusClass: 'status-temp',
+        statusIcon: 'bi-check-circle-fill',
+        statusLabel: 'مدعوم بتعديل مؤقت (GoldHEN)',
+        modType: goldhenVer,
+        summary: `إصدار النظام ${fwDisplay} يقبل التعديل البرمجي! ${methodNote} التعديل مؤقت (Semi-Tethered) ويحتاج إعادة تفعيل عند إيقاف الجهاز بالكامل، أو يمكن استخدام وضع السكون (Rest Mode) لإبقائه مفعلاً.`,
+        requirements: [
+          'إلغاء التحديثات التلقائية وضبط DNS: 62.210.38.117 و 45.56.67.85',
+          'فلاشة أو هارد خارجي مهيأ بنظام exFAT (يدعم ملفات أكبر من 4GB)',
+          'اتصال مؤقت لفتح صفحة الاستضافة (أو استخدام Offline Cache لاحقاً)'
+        ],
+        steps: [
+          'اذهب إلى Settings → System → Automatic Downloads وألغِ تفعيل System Software Update Files.',
+          'اضبط DNS يدوياً من إعدادات الشبكة (Custom): الأساسي 62.210.38.117 والثانوي 45.56.67.85 لحجب خوادم تحديث سوني.',
+          `افتح متصفح الـ PS4 وتوجه إلى استضافة موثوقة (Host) مطابقة لإصدارك (${fwDisplay}) ثم فعّل ${goldhenVer}.`,
+          'عند ظهور إشعار GoldHEN Loaded أعلى الشاشة، احفظ الصفحة في المفضلة أو فعّل Offline Cache لتشغيلها دون إنترنت لاحقاً.'
+        ],
+        gamesMethod: 'ضع ملفات الألعاب والبرامج بصيغة .pkg مباشرة على فلاشة/هارد بنظام exFAT، ثم اذهب إلى: GoldHEN → Debug Settings → Game → Package Installer.',
+        tools: ['Homebrew Store (PKG-Zone)', 'PS4-Xplorer (مدير ملفات)', 'GoldHEN Cheats Manager / Patches (مثل فتح 60 إطار)'],
+        safety: [
+          'فعّل خيار Enable Rest Mode Support في إعدادات GoldHEN واستخدم Rest Mode لتجنب إعادة تشغيل الثغرة.',
+          'تجنب تسجيل الدخول إلى PSN على جهاز معدّل ولا تقبل أي تحديث يطلبه النظام.'
+        ]
+      };
+    }
+
+    // ---------------- فحص PS5 ----------------
+    function checkPS5(model, fw) {
+      const m = model || 'CFI-XXXX';
+      const parsed = parseFw(fw);
+
+      if (!parsed) {
+        return {
+          gen: 'PS5',
+          model: m,
+          fw: 'غير محدد',
+          statusClass: 'status-conditional',
+          statusIcon: 'bi-question-circle-fill',
+          statusLabel: 'يرجى إدخال إصدار النظام (Firmware)',
+          modType: 'PS5 Jailbreak / etaHEN (مشروط بالإصدار)',
+          summary: 'في أجهزة PS5 (CFI-10XX / 11XX / 12XX / Slim CFI-20XX) يعتمد التعديل كلياً على إصدار النظام (Firmware) وليس رقم الموديل.',
+          requirements: ['أوقف التحديثات التلقائية فوراً', 'تحقق من System Software في الإعدادات'],
+          steps: ['افتح Settings → System → System Software → Console Information لمعرفة رقم الإصدار.', 'أدخل الرقم في الحقل أعلاه لفحصه.'],
+          gamesMethod: 'يتطلب إصدارات قديمة مدعومة لتشغيل أدوات etaHEN ومديري الملفات.',
+          tools: ['etaHEN', 'Itemzflow'],
+          safety: ['لا تقم بترقية النظام إذا كنت تنتظر تعديلاً برمجياً.']
+        };
+      }
+
+      const v = parsed.value;
+      if (v <= 550) {
+        return {
+          gen: 'PS5',
+          model: m,
+          fw: fw,
+          statusClass: 'status-temp',
+          statusIcon: 'bi-check-circle-fill',
+          statusLabel: 'مدعوم بتعديل مؤقت (etaHEN)',
+          modType: 'WebKit / BD-JB + etaHEN',
+          summary: `إصدار النظام ${fw} يقع ضمن أفضل نطاق قديم مدعوم على PlayStation 5 لتشغيل استغلال WebKit أو BD-JB مع محمّل etaHEN وأدوات Homebrew.`,
+          requirements: [
+            'فصل الجهاز عن خوادم التحديث وضبط DNS حجب التحديثات',
+            'استخدام صفحة استضافة WebKit أو قرص BD-JB متوافق مع الإصدار',
+            'وحدة تخزين خارجية بنظام exFAT'
+          ],
+          steps: [
+            'أوقف التحديثات التلقائية فوراً من إعدادات النظام (Automatic Updates).',
+            'اضبط DNS حجب التحديثات لمنع أي تنزيل غير مقصود للنظام.',
+            'شغّل استغلال WebKit (من المتصفح) أو قرص BD-JB المتوافق مع إصدارك لتحميل etaHEN.',
+            'استخدم Itemzflow أو أدوات إدارة التطبيقات المنزلية لتشغيل النسخ الاحتياطية والتطبيقات.'
+          ],
+          gamesMethod: 'يتم التعامل مع الملفات والتطبيقات عبر etaHEN و Itemzflow باستخدام وحدات تخزين مهيأة بنظام exFAT.',
+          tools: ['etaHEN', 'Itemzflow Game Manager', 'PS5-Xplorer'],
+          safety: ['لا تقم بتحديث النظام أبداً لأن التحديثات الجديدة تغلق الثغرة نهائياً.', 'تجنب الاتصال بخدمات PSN الرسمية.']
+        };
+      }
+
+      if (v <= 761) {
+        return {
+          gen: 'PS5',
+          model: m,
+          fw: fw,
+          statusClass: 'status-conditional',
+          statusIcon: 'bi-exclamation-diamond-fill',
+          statusLabel: 'دعم محدود / مشروط بـ BD-JB',
+          modType: 'ثغرات BD-JB / etaHEN (حسب التوفر العام)',
+          summary: `إصدار النظام ${fw} يقع في نطاق يعتمد غالباً على ثغرات Blu-ray (BD-JB) ولا يتوفر له دائماً استغلال WebKit سهل كالإصدارات الأقدم. حافظ عليه بدون تحديث.`,
+          requirements: ['أوقف التحديثات التلقائية فوراً', 'غالباً يتطلب قارئ أقراص Blu-ray مدمج لثغرات BD-JB'],
+          steps: [
+            'أوقف التحديثات التلقائية من الإعدادات وافصل الجهاز عن الإنترنت إن أمكن.',
+            'تابع إصدارات etaHEN وأدوات BD-JB المخصصة لنطاق إصدارك.',
+            'لا تقبل أي تحديث للنظام عند تشغيل الألعاب.'
+          ],
+          gamesMethod: 'تعتمد طرق التشغيل على توفر محمّل etaHEN متوافق مع إصدارك تحديداً.',
+          tools: ['etaHEN', 'BD-JB Loader', 'Itemzflow'],
+          safety: ['إبقاء الجهاز على إصدار منخفض هو أهم خطوة لضمان دعم الثغرات المستقبلية.']
+        };
+      }
+
+      return {
+        gen: 'PS5',
+        model: m,
+        fw: fw,
+        statusClass: 'status-unsupported',
+        statusIcon: 'bi-x-octagon-fill',
+        statusLabel: 'غير مدعوم حالياً',
+        modType: 'لا يوجد تعديل عام متاح لهذا الإصدار',
+        summary: `إصدار النظام ${fw} أحدث من نطاق الاستغلالات العامة المستقرة على PlayStation 5 حالياً. الحل الأفضل هو إيقاف التحديثات التلقائية وانتظار تطورات المجتمع.`,
+        requirements: ['إيقاف التحديثات التلقائية (System Software Updates)', 'عدم ترقية النظام لأي إصدار أعلى'],
+        steps: [
+          'اذهب إلى Settings → System → System Software → System Software Update and Settings.',
+          'ألغِ تفعيل Download Update Files Automatically و Install Update Files Automatically.',
+          'احتفظ بالجهاز على هذا الإصدار وانتظر صدور استغلال عام جديد.'
+        ],
+        gamesMethod: 'لا يمكن تشغيل الألعاب أو البرامج غير الرسمية حالياً على هذا الإصدار.',
+        tools: ['إعدادات حجب التحديثات التلقائية'],
+        safety: ['تجنب قبول التحديثات الجديدة لأنها تؤخر إمكانية حصول جهازك على تعديل مستقبلاً.']
+      };
+    }
+
+    // عرض بطاقة النتيجة الشاملة
+    function renderResult(r) {
+      lastSummaryText = `نتيجة فحص ${r.gen} (${r.model}) - الإصدار: ${r.fw} | الحالة: ${r.statusLabel} | التعديل: ${r.modType}`;
+
+      const reqHtml = r.requirements.map(item => `<li class="mb-1">${item}</li>`).join('');
+      const stepsHtml = r.steps.map((step, i) => `
+        <div class="step-item">
+          <div class="step-num">${i + 1}</div>
+          <div class="pt-1 text-light">${step}</div>
+        </div>
+      `).join('');
+      const toolsHtml = r.tools.map(t => `<span class="badge rounded-pill bg-primary bg-opacity-25 border border-info border-opacity-25 text-info px-3 py-2 fw-semibold">${t}</span>`).join('');
+      const safetyHtml = r.safety.map(s => `<li class="mb-1">${s}</li>`).join('');
+
+      document.getElementById('resultSection').innerHTML = `
+        <div class="ps-card p-3 p-md-4 fade-in">
+          <!-- Status Banner -->
+          <div class="status-banner ${r.statusClass} d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <div class="d-flex align-items-center gap-3">
+              <i class="bi ${r.statusIcon} fs-2"></i>
+              <div>
+                <div class="small fw-semibold opacity-75">نتيجة الفحص لـ ${r.gen} • <span class="ltr-code text-white">${r.model}</span></div>
+                <h2 class="h4 fw-black m-0">${r.statusLabel}</h2>
+              </div>
+            </div>
+            <div class="text-md-start">
+              <div class="small opacity-75">إصدار النظام (Firmware)</div>
+              <div class="fw-bold fs-5">${r.fw}</div>
+            </div>
+          </div>
+
+          <!-- Summary & Mod Type -->
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-lg-8">
+              <div class="ps-subcard p-3 h-100">
+                <h3 class="h6 fw-bold text-info mb-2"><i class="bi bi-info-circle-fill ms-1"></i>الملخص والتقييم</h3>
+                <p class="mb-0 text-light lh-lg">${r.summary}</p>
+              </div>
+            </div>
+            <div class="col-12 col-lg-4">
+              <div class="ps-subcard p-3 h-100">
+                <h3 class="h6 fw-bold text-info mb-2"><i class="bi bi-cpu-fill ms-1"></i>نوع التعديل المناسب</h3>
+                <div class="fw-bold fs-6 text-white mb-2">${r.modType}</div>
+                <div class="small text-secondary fw-semibold mb-1">المتطلبات الأساسية:</div>
+                <ul class="small text-secondary mb-0 pe-3">${reqHtml}</ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step-by-step Guide -->
+          <div class="ps-subcard p-3 p-md-4 mb-3">
+            <h3 class="h6 fw-bold text-info mb-3"><i class="bi bi-list-check ms-1"></i>خطوات التعديل التفصيلية</h3>
+            <div>${stepsHtml}</div>
+          </div>
+
+          <!-- Games & Safety -->
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="ps-subcard p-3 h-100">
+                <h3 class="h6 fw-bold text-info mb-2"><i class="bi bi-controller ms-1"></i>طريقة تشغيل الألعاب وتجهيز التخزين</h3>
+                <p class="small text-light mb-3 lh-lg">${r.gamesMethod}</p>
+                <div class="small text-secondary fw-semibold mb-2">أهم البرامج والأدوات الإضافية:</div>
+                <div class="d-flex flex-wrap gap-2">${toolsHtml}</div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="ps-subcard p-3 h-100 border-warning border-opacity-25">
+                <h3 class="h6 fw-bold text-warning mb-2"><i class="bi bi-shield-exclamation ms-1"></i>نصائح الأمان وتفادي الأعطال</h3>
+                <ul class="small text-light mb-0 pe-3 lh-lg">${safetyHtml}</ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // نسخ / مشاركة النتيجة بدون أخطاء iFrame
+    function shareResult() {
+      const text = lastSummaryText || 'دليل ومفحَص تعديل PlayStation (PS2 / PS3 / PS4 / PS5)';
+      if (navigator.share) {
+        navigator.share({ title: document.title, text }).catch(() => copyFallback(text));
+      } else {
+        copyFallback(text);
+      }
+    }
+
+    function copyFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ ملخص الفحص إلى الحافظة!');
+      } catch (e) {
+        showToast('تعذّر النسخ التلقائي، يمكنك استخدام زر الطباعة / الحفظ.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('psToast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    // التشغيل الأولي عند فتح الصفحة
+    window.addEventListener('DOMContentLoaded', () => {
+      selectGen('PS2');
+    });
+  </script>
+</body>
+</html>
